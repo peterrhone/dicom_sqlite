@@ -1,0 +1,61 @@
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+\textbf{Organ} & \textbf{Model} & \textbf{DSC} & \textbf{sDSC\textsubscript{2\,mm}} & \textbf{HD95 [mm]} & \textbf{HD [mm]} & \textbf{MSD [mm]} & \textbf{$n$} \\
+\midrule
+Bladder & U-Net 2D & 0.87 $\pm$ 0.18 & 0.64 $\pm$ 0.24 & 9.37 $\pm$ 8.36 & 11.42 $\pm$ 8.83 & 3.22 $\pm$ 3.70 & 173 \\
+ & nnU-Net 2D & 0.92 $\pm$ 0.09 & 0.73 $\pm$ 0.20 & 7.05 $\pm$ 5.26 & 9.15 $\pm$ 5.96 & 2.21 $\pm$ 1.59 & 173 \\
+ & nnU-Net 3D & 0.93 $\pm$ 0.08 & 0.75 $\pm$ 0.20 & 5.75 $\pm$ 4.38 & 7.31 $\pm$ 4.71 & 1.95 $\pm$ 1.64 & 173 \\
+\midrule
+Rectum & U-Net 2D & 0.77 $\pm$ 0.15 & 0.51 $\pm$ 0.16 & 14.72 $\pm$ 8.17 & 17.16 $\pm$ 8.57 & 4.20 $\pm$ 2.56 & 167 \\
+ & nnU-Net 2D & 0.84 $\pm$ 0.10 & 0.63 $\pm$ 0.16 & 10.26 $\pm$ 5.47 & 12.88 $\pm$ 5.94 & 2.81 $\pm$ 1.59 & 167 \\
+ & nnU-Net 3D & 0.84 $\pm$ 0.11 & 0.64 $\pm$ 0.17 & 10.39 $\pm$ 5.83 & 12.55 $\pm$ 6.34 & 2.73 $\pm$ 1.56 & 167 \\
+\bottomrule
+\end{tabular}
+\caption{Segmentation metrics on the five medial sagittal slices per CBCT (mean $\pm$ SD over CBCTs; distances in mm), 30 test patients.}
+\label{tab:cmp-slices}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+& & \multicolumn{2}{c}{\textbf{Without hip prosthesis}} & \multicolumn{2}{c}{\textbf{With hip prosthesis}} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+\textbf{Organ} & \textbf{Model} & \textbf{DSC} & \textbf{HD95 [mm]} & \textbf{DSC} & \textbf{HD95 [mm]} \\
+\midrule
+Bladder & U-Net 2D & 0.92 $\pm$ 0.08 & 7.70 $\pm$ 5.99 & 0.70 $\pm$ 0.32 & 16.58 $\pm$ 12.36 \\
+ & nnU-Net 2D & 0.94 $\pm$ 0.05 & 6.27 $\pm$ 4.83 & 0.85 $\pm$ 0.14 & 10.16 $\pm$ 5.72 \\
+ & nnU-Net 3D & 0.95 $\pm$ 0.05 & 5.15 $\pm$ 3.93 & 0.87 $\pm$ 0.15 & 8.12 $\pm$ 5.18 \\
+\midrule
+Rectum & U-Net 2D & 0.80 $\pm$ 0.13 & 13.28 $\pm$ 7.14 & 0.65 $\pm$ 0.19 & 20.35 $\pm$ 9.41 \\
+ & nnU-Net 2D & 0.85 $\pm$ 0.10 & 10.05 $\pm$ 5.57 & 0.78 $\pm$ 0.11 & 11.09 $\pm$ 4.98 \\
+ & nnU-Net 3D & 0.86 $\pm$ 0.10 & 10.09 $\pm$ 5.84 & 0.78 $\pm$ 0.11 & 11.58 $\pm$ 5.63 \\
+\bottomrule
+\end{tabular}
+\caption{Five-slice DSC and HD95 per CBCT with and without hip endoprosthesis (6 test patients with prosthesis).}
+\label{tab:cmp-prosthesis}
+\end{table}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+\textbf{Organ} & \textbf{Model} & \textbf{DSC} & \textbf{sDSC\textsubscript{2\,mm}} & \textbf{HD95 [mm]} & \textbf{HD [mm]} & \textbf{MSD [mm]} & \textbf{$n$} \\
+\midrule
+Bladder & nnU-Net 2D & 0.91 $\pm$ 0.08 & 0.74 $\pm$ 0.19 & 6.33 $\pm$ 4.95 & 11.32 $\pm$ 8.17 & 1.87 $\pm$ 1.35 & 176 \\
+ & nnU-Net 3D & 0.92 $\pm$ 0.08 & 0.76 $\pm$ 0.18 & 5.14 $\pm$ 3.94 & 10.65 $\pm$ 18.03 & 1.67 $\pm$ 1.26 & 176 \\
+\midrule
+Rectum & nnU-Net 2D & 0.86 $\pm$ 0.05 & 0.70 $\pm$ 0.13 & 7.30 $\pm$ 3.87 & 12.53 $\pm$ 5.73 & 1.92 $\pm$ 0.80 & 176 \\
+ & nnU-Net 3D & 0.86 $\pm$ 0.05 & 0.71 $\pm$ 0.14 & 7.36 $\pm$ 4.46 & 12.04 $\pm$ 6.17 & 1.85 $\pm$ 0.86 & 176 \\
+\bottomrule
+\end{tabular}
+\caption{Segmentation metrics of nnU-Net on the whole CBCT volume (mean $\pm$ SD over CBCTs), 30 test patients.}
+\label{tab:cmp-3d}
+\end{table}

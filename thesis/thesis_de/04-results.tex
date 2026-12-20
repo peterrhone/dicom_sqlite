@@ -1,0 +1,445 @@
+% =====================================================================
+% Kapitel 4: Ergebnisse. Nur Befunde, keine Interpretation (diese gehört
+% in Kapitel 5). Alle Zahlen stammen vom 2D-U-Net für beide Organe
+% (Abschnitt \ref{sec:training}) auf den 30 Testpatienten der gemeinsamen
+% Aufteilung (Abschnitt \ref{sec:cv}). Abbildungen und Tabellen werden von
+% benchmark/make_figures.py und benchmark/make_qualitative_joint.py erzeugt
+% (LANG=de).
+% =====================================================================
+\chapter{Ergebnisse}
+\label{ch:results}
+
+\section{Datensatz}
+\label{sec:results-dataset}
+Nach Extraktion und Bereinigung enthielt der Datensatz 3\,906 mediale sagittale
+Schichten von 783 CBCTs von 141 Patienten (fünf Schichten pro CBCT); auf
+98,9\,\% der Schichten war eine verwertbare Referenz der Harnblase, auf
+92,4\,\% eine des Rektums vorhanden (Abschnitt~\ref{sec:preprocessing}). Die 94
+Patienten für die Anpassung lieferten 2\,577 Schichten von 516 CBCTs, die 17
+internen Validierungspatienten 460 Schichten von 92 CBCTs und die 30
+Testpatienten 869 Schichten von 175 CBCTs. Auf den Testschichten waren 859
+Referenzen der Harnblase (173 CBCTs) und 835 des Rektums (167 CBCTs)
+verwertbar. Das mittlere Organvolumen pro Patient unterschied sich zwischen den
+111 Trainings- und den 30 Testpatienten nicht signifikant (Harnblase 328
+gegenüber 299\,ml, $p=0{,}30$; Rektum 74 gegenüber 74\,ml, $p=0{,}96$;
+zweiseitiger t-Test).
+
+\draft Die Patientenmerkmale sind in Tabelle~\ref{tab:patients} zusammengefasst.
+
+Für den Vergleich mit nnU-Net wurden alle 787 vollständigen CBCT-Volumen der 141
+Patienten verwendet; die 30 Testpatienten hatten 176 CBCTs. Sechs der 30
+Testpatienten hatten eine Hüftendoprothese (35 CBCTs): P061, P063, P127,
+P141, P143 und P144. Die Organvolumina der Trainings- und Test-CBCTs deckten
+denselben Bereich ab (Abbildung~\ref{fig:organ-volumes}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{comparison/organ_volumes.png}
+\caption{Referenzvolumen von Harnblase (links) und Rektum (rechts) pro CBCT bei
+Trainings- und Testpatienten. Boxen: Median (Zahl) und Interquartilsabstand;
+Whisker: 1,5$\times$IQR; Punkte: einzelne CBCTs.}
+\label{fig:organ-volumes}
+\end{figure}
+
+\section{Training und Konvergenz}
+\label{sec:convergence}
+Der Trainingsverlust sank über die 150 Epochen stetig, während der DSC auf den
+internen Validierungspatienten schnell anstieg und danach nahezu konstant
+blieb: Nach 21 Epochen lag er innerhalb von 1\,\% seines Maximums
+(Abbildung~\ref{fig:loss_curves}). Der höchste mittlere Validierungs-DSC beider
+Organe wurde in Epoche 53 erreicht (Harnblase 0,90, Rektum 0,82); die Gewichte
+dieser Epoche wurden behalten. In der letzten Epoche betrug der
+Validierungs-DSC 0,88 und 0,79. Das Training des einen Netzes für beide Organe
+dauerte 97\,min auf der RTX 3090, wobei die Grafikkarte mit dem nnU-Net-3D-Lauf
+geteilt wurde (Abschnitt~\ref{sec:training-time}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{comparison/loss_curves_joint.png}
+\caption{Trainingsverlust (links; maskierte BCE + Soft-Dice) und DSC auf den
+internen Validierungspatienten pro Organ (rechts) des 2D-U-Nets. Gestrichelte
+Linie: Epoche mit dem höchsten mittleren Validierungs-DSC, deren Gewichte
+behalten wurden.}
+\label{fig:loss_curves}
+\end{figure}
+
+\section{Segmentierungsgüte im Testdatensatz}
+\label{sec:performance}
+Tabelle~\ref{tab:results} fasst die Segmentierungsmetriken des 2D-U-Nets auf den
+fünf medialen Schichten der 30 Testpatienten zusammen. Die Harnblase wurde in
+jeder Metrik genauer segmentiert als das Rektum. Pro Patient betrug der
+mittlere DSC $0{,}89 \pm 0{,}15$ für die Harnblase und $0{,}77 \pm 0{,}11$ für
+das Rektum.
+
+Die Ergebnisse sind getrennt für CBCTs ohne und mit Hüftendoprothese
+angegeben. Ein metallischer Hüftgelenkersatz liegt nahe an Harnblase und Rektum
+und verursacht im kV-CBCT Streifen- und Schattenartefakte, die das Becken
+durchziehen und den Weichteilkontrast genau dort verringern, wo die
+Organgrenzen verlaufen (Abbildung~\ref{fig:val_bladder}, P061). Die sechs
+Testpatienten mit Prothese lieferten nur ein Fünftel der Testbilder, aber die
+meisten schlechten Ergebnisse. Ohne Prothese betrug der mittlere DSC pro Bild
+0,92 für die Harnblase und 0,80 für das Rektum, mit Prothese 0,70 und 0,65.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+& \multicolumn{3}{c}{\textbf{Harnblase}} & \multicolumn{3}{c}{\textbf{Rektum}} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+\textbf{Metrik} & \textbf{Alle} & \textbf{Ohne} & \textbf{Mit} & \textbf{Alle} & \textbf{Ohne} & \textbf{Mit} \\
+ & & \textbf{Prothese} & \textbf{Prothese} & & \textbf{Prothese} & \textbf{Prothese} \\
+\midrule
+Bilder (Patienten) & 859 (30) & 684 (24) & 175 (6) & 835 (30) & 665 (24) & 170 (6) \\
+\midrule
+DSC & $0,88 \pm 0,19$ & $0,92 \pm 0,08$ & $0,70 \pm 0,33$ & $0,77 \pm 0,20$ & $0,80 \pm 0,17$ & $0,65 \pm 0,26$ \\
+ & 0,94 (0,89--0,96) & 0,95 (0,92--0,96) & 0,83 (0,62--0,94) & 0,84 (0,75--0,88) & 0,85 (0,79--0,88) & 0,72 (0,56--0,84) \\
+sDSC\textsubscript{2\,mm} & $0,64 \pm 0,25$ & $0,70 \pm 0,19$ & $0,41 \pm 0,28$ & $0,51 \pm 0,20$ & $0,54 \pm 0,18$ & $0,37 \pm 0,21$ \\
+sDSC\textsubscript{3\,mm} & $0,71 \pm 0,24$ & $0,77 \pm 0,18$ & $0,48 \pm 0,31$ & $0,61 \pm 0,21$ & $0,65 \pm 0,19$ & $0,47 \pm 0,23$ \\
+Präzision & $0,91 \pm 0,11$ & $0,92 \pm 0,08$ & $0,86 \pm 0,18$ & $0,78 \pm 0,21$ & $0,81 \pm 0,17$ & $0,65 \pm 0,28$ \\
+Sensitivität (Recall) & $0,89 \pm 0,20$ & $0,94 \pm 0,09$ & $0,70 \pm 0,36$ & $0,80 \pm 0,18$ & $0,82 \pm 0,16$ & $0,71 \pm 0,21$ \\
+HD [mm] & $11,1 \pm 8,7$ & $9,5 \pm 6,6$ & $18,2 \pm 12,6$ & $16,9 \pm 10,4$ & $15,4 \pm 9,3$ & $22,8 \pm 12,2$ \\
+HD95 [mm] & $9,1 \pm 8,2$ & $7,6 \pm 6,1$ & $15,7 \pm 12,2$ & $14,5 \pm 9,9$ & $13,0 \pm 8,8$ & $20,2 \pm 11,9$ \\
+ & 6,0 (4,0--10,8) & 5,9 (4,0--9,1) & 11,8 (6,0--23,5) & 11,9 (7,3--19,2) & 10,1 (6,7--16,6) & 17,2 (10,0--29,2) \\
+MSD [mm] & $3,1 \pm 3,4$ & $2,4 \pm 2,0$ & $5,9 \pm 6,0$ & $4,1 \pm 3,2$ & $3,6 \pm 2,8$ & $6,2 \pm 4,1$ \\
+\bottomrule
+\end{tabular}}
+\caption{Segmentierungsmetriken des 2D-U-Nets pro Bild auf den fünf medialen
+sagittalen Schichten der 30 Testpatienten, für alle Testbilder und getrennt
+für CBCTs ohne und mit Hüftendoprothese (Mittelwert $\pm$ SD; zweite Zeile bei
+DSC und HD95: Median (Interquartilsabstand)). Distanzen in mm berücksichtigen
+die anisotrope Pixelgröße; Bilder mit leerer Vorhersage sind von den Distanzen
+ausgeschlossen.}
+\label{tab:results}
+\end{table}
+
+\draft Die Verteilungen von DSC und Distanzen sind schief. Bei der Harnblase
+erreichten 73,5\,\% der Bilder einen DSC über 0,9; 73 Bilder (8,5\,\%) hatten
+einen DSC unter 0,7, davon 52 bei Patienten mit Prothese, und 26 (3,0\,\%)
+unter 0,1, davon 20 leere Vorhersagen. Die Verteilung beim Rektum ist breiter
+und hat ihren Gipfel zwischen 0,8 und 0,9: 164 Bilder (19,6\,\%) hatten einen
+DSC unter 0,7, davon 78 bei Patienten mit Prothese, und 30 (3,6\,\%) unter 0,1,
+davon 25 leere Vorhersagen.
+
+\section{Vergleich mit nnU-Net}
+\label{sec:cmp-results}
+Auf den fünf medialen sagittalen Schichten der 176 Test-CBCTs der 30
+Testpatienten waren beide nnU-Net-Konfigurationen genauer als das 2D-U-Net
+(Tabelle~\ref{tab:cmp-slices}, Abbildung~\ref{fig:cmp-slices}). Für die
+Harnblase betrug der mittlere DSC pro CBCT 0,87 beim 2D-U-Net, 0,92 bei
+nnU-Net 2D und 0,93 bei nnU-Net 3D; die HD95 sank von 9,4\,mm (2D-U-Net) auf
+7,1\,mm (nnU-Net 2D) und 5,7\,mm (nnU-Net 3D). Beim Rektum war der Unterschied
+größer: DSC 0,77 beim 2D-U-Net gegenüber 0,84 bei beiden nnU-Net-Modellen, und
+HD95 14,7\,mm gegenüber 10,3 und 10,4\,mm. Alle Unterschiede zwischen dem
+2D-U-Net und beiden nnU-Net-Modellen waren signifikant
+(Wilcoxon-Vorzeichen-Rang-Test auf Patientenmittelwerten, 30 Patienten pro
+Organ, $p < 0{,}001$). Die beiden nnU-Net-Konfigurationen unterschieden sich
+auf diesen Schichten wenig; das 3D-Modell hatte bei der Harnblase die kleinere
+HD95. Der Oberflächen-DSC bei 2\,mm zeigte dieselbe Rangfolge: 0,64
+(2D-U-Net), 0,73 (nnU-Net 2D) und 0,75 (nnU-Net 3D) für die Harnblase sowie
+0,51, 0,63 und 0,64 für das Rektum. Ein großer Teil des Unterschieds ging auf
+die CBCTs der sechs Patienten mit Hüftendoprothese zurück, deren
+Metallartefakte das 2D-U-Net am stärksten beeinträchtigten (siehe unten). Ohne
+Prothese betrug der DSC der Harnblase 0,92 (2D-U-Net), 0,94 (nnU-Net 2D) und
+0,95 (nnU-Net 3D) und der des Rektums 0,80, 0,85 und 0,86.
+
+\input{figures/comparison/tables_comparison.tex}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{comparison/metrics_slices.png}
+\caption{DSC (oben) und HD95 (unten) pro CBCT auf den fünf medialen sagittalen
+Schichten für das 2D-U-Net, nnU-Net 2D und nnU-Net 3D (173 Blasen- und 167
+Rektum-Test-CBCTs mit verwertbarer Referenz). Boxen: Median und
+Interquartilsabstand; Whisker: 1,5-facher Interquartilsabstand; Punkte:
+einzelne CBCTs.}
+\label{fig:cmp-slices}
+\end{figure}
+
+\paragraph{Hüftendoprothesen.}
+In CBCTs der sechs Testpatienten mit Hüftendoprothese waren alle Modelle
+weniger genau, weil die Metallartefakte den Weichteilkontrast um Harnblase und
+Rektum verringern (Tabelle~\ref{tab:cmp-prosthesis}). Der Rückgang war beim
+2D-U-Net am größten: Sein DSC für die Harnblase fiel von 0,92 auf 0,70 (HD95
+von 7,7 auf 16,6\,mm) und für das Rektum von 0,80 auf 0,65 (HD95 von 13,3 auf
+20,4\,mm). Bei nnU-Net 3D fiel der DSC der Harnblase von 0,95 auf 0,87 und der
+des Rektums von 0,86 auf 0,78.
+
+\paragraph{Gesamtvolumen.}
+Auf dem gesamten CBCT-Volumen erreichte nnU-Net einen volumetrischen DSC von
+0,91 (2D) und 0,92 (3D) für die Harnblase und 0,86 für das Rektum in beiden
+Konfigurationen, mit HD95-Werten von 6,3 und 5,1\,mm (Harnblase) sowie 7,3 und
+7,4\,mm (Rektum) und einem volumetrischen Oberflächen-DSC bei 2\,mm von 0,74
+und 0,76 (Harnblase) sowie 0,70 und 0,71 (Rektum) (Tabelle~\ref{tab:cmp-3d},
+Abbildung~\ref{fig:cmp-3d}). Das 2D-U-Net ist nur für die medialen Schichten
+ausgelegt und wurde nicht auf dem Gesamtvolumen evaluiert.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{comparison/metrics_3d.png}
+\caption{Volumetrischer DSC (oben) und HD95 (unten) pro CBCT für nnU-Net 2D
+und nnU-Net 3D (176 Test-CBCTs).}
+\label{fig:cmp-3d}
+\end{figure}
+
+\section{Qualitative Beurteilung}
+\label{sec:visual}
+Die Abbildungen~\ref{fig:val_bladder} und~\ref{fig:val_rectum} zeigen
+Originalschicht, Referenz und Vorhersage für die drei besten und die drei
+schlechtesten Testpatienten je Organ (nach mittlerem DSC pro Patient).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{bladder/segmentation_grid_joint.png}
+\caption{Segmentierung der Harnblase für die drei besten (P067 DSC 0,97, P047
+0,97, P038 0,96) und die drei schlechtesten Testpatienten (P061 0,23, P063
+0,64, P046 0,71) mit dem mittleren DSC des Patienten. P061 und P063 haben eine
+Hüftendoprothese. Links: Originalschicht; Mitte: Referenz; rechts: Vorhersage.
+Die Bilder sind in ihrem physikalischen Seitenverhältnis dargestellt.}
+\label{fig:val_bladder}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{rectum/segmentation_grid_joint.png}
+\caption{Segmentierung des Rektums für die drei besten (P135 DSC 0,90, P038
+0,90, P051 0,89) und die drei schlechtesten Testpatienten (P141 0,46, P143
+0,57, P045 0,61). P141 und P143 haben eine Hüftendoprothese. Links:
+Originalschicht; Mitte: Referenz; rechts: Vorhersage.}
+\label{fig:val_rectum}
+\end{figure}
+
+\draft In den gut segmentierten Fällen folgt die vorhergesagte Blasenkontur eng
+der Blasenwand und ist glatter als die Referenz, die in manchen Bildern durch
+die Interpolation der Konturen einen gestuften Verlauf zeigt. Die
+vorhergesagten Rektumkonturen erfassen das Lumen einschließlich Gas; das
+kraniale Ende des Rektums am Übergang ins Sigma ist jedoch der am wenigsten
+konsistente Bereich.
+
+Abbildung~\ref{fig:cmp-example} zeigt die drei Modelle auf derselben Schicht
+eines Testpatienten.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{comparison/model_comparison_slice.png}
+\caption{Zentrale sagittale Schicht eines CBCT eines Testpatienten
+(P137) mit Referenz (gestrichelt) und den von 2D-U-Net, nnU-Net 2D und nnU-Net
+3D vorhergesagten Konturen von Harnblase und Rektum.}
+\label{fig:cmp-example}
+\end{figure}
+
+\section{Analyse schlecht segmentierter Fälle}
+\label{sec:worst-cases}
+Vier der sechs schlechtesten Patienten hatten eine Hüftendoprothese. Bei der
+Harnblase hatte P061 den niedrigsten DSC (0,23): Streifenartefakte der Prothese
+durchziehen die Blasenregion, die Harnblase ist von ihrer Umgebung kaum zu
+unterscheiden, und das Modell sagte nur kleine Fragmente oder nichts vorher
+(leere Vorhersagen in den meisten Schichten). Bei P063, ebenfalls mit Prothese,
+wurde die Harnblase untersegmentiert. Bei P046 (ohne Prothese) war der Kontrast
+gering, und das Modell verfehlte den kranialen Teil der Harnblase. Beim Rektum
+hatten die beiden schlechtesten Patienten P141 und P143 eine Prothese; ihre
+CBCTs sind von Artefakten geprägt, und bei P141 ist schon die Referenzkontur
+auf den medialen Schichten klein und zerstückelt. Bei P045 umfasst die Referenz
+einen getrennten kranialen Abschnitt des Rektosigmoids, den das Modell nicht
+segmentierte, während das untere Rektum erfasst wurde. Bei der visuellen
+Durchsicht der Testbilder mit einem DSC unter 0,7 bei Patienten ohne Prothese
+(Tabelle~\ref{tab:error-classes}) zeigten die meisten Bewegungsartefakte, die
+die Organgrenzen verwischten.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Testbilder mit DSC $<0{,}7$} & \textbf{Harnblase, $n$} & \textbf{Rektum, $n$} \\
+\midrule
+Patienten mit Hüftendoprothese (6 Patienten) & 52 von 175 & 78 von 170 \\
+Patienten ohne Hüftendoprothese (24 Patienten) & 21 von 684 & 86 von 665 \\
+\midrule
+Gesamt & 73 von 859 & 164 von 835 \\
+\bottomrule
+\end{tabular}
+\caption{Testbilder des 2D-U-Nets mit einem DSC unter 0,7, nach Vorhandensein
+einer Hüftendoprothese.}
+\label{tab:error-classes}
+\end{table}
+
+\section{Gleichzeitige Segmentierung beider Organe}
+\label{sec:combined}
+Da ein Netz beide Organe auf derselben Schicht vorhersagt, ist seine Ausgabe
+eine gemeinsame Abgrenzung von Harnblase und Rektum
+(Abbildung~\ref{fig:overlays}). \draft In dieser kombinierten Überlagerung würde
+das Ergebnis dem Bedienpersonal an der Konsole angezeigt.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{comparison/overlay_joint.png}
+\caption{Vom 2D-U-Net vorhergesagte Harnblase (gelb) und Rektum (blau) auf der
+zentralen sagittalen Schicht dreier Testpatienten mit typischem (mediannahem)
+DSC: P119 (oben), P047 (Mitte) und P133 (unten). Feld: aus der vorhergesagten
+Mittellinienfläche mit der linearen Anpassung aus Abschnitt~\ref{sec:area-volume}
+geschätztes Harnblasenvolumen und 3D-Volumen der Referenzkontur.}
+\label{fig:overlays}
+\end{figure}
+
+\section{Mittellinienfläche und 3D-Organvolumen}
+\label{sec:area-volume}
+Bei der Harnblase hing die mittlere Fläche auf den fünf medialen Schichten eng
+mit dem 3D-Volumen zusammen (Abbildung~\ref{fig:area-volume}). Die lineare
+Anpassung an die 611 CBCTs der 111 Trainingspatienten,
+$V = 7{,}83 \cdot A - 69{,}3$ ($V$ in ml, $A$ in cm$^2$), sagte das Volumen der
+176 CBCTs der 30 Testpatienten mit $R^2 = 0{,}82$ vorher, mit einem mittleren
+absoluten Fehler von 44\,ml (systematische Abweichung $+9$\,ml,
+95-\%-Übereinstimmungsgrenzen $\pm 121$\,ml) und einem medianen absoluten
+prozentualen Fehler von 12\,\% (Mittelwert 20\,\%). Mit der vom 2D-U-Net
+vorhergesagten statt der Referenzfläche betrug $R^2$ 0,71, der mittlere absolute
+Fehler 59\,ml (systematische Abweichung $+9$\,ml) und der mediane prozentuale
+Fehler 16\,\%. Das Potenzgesetz $V = 3{,}48 \cdot A^{1{,}15}$ passte etwas besser
+zu den Test-CBCTs ($R^2$ 0,86 mit der Referenzfläche und 0,78 mit der
+vorhergesagten Fläche, medianer prozentualer Fehler 12\,\% und 16\,\%). Beim
+Rektum hingen Fläche und Volumen erwartungsgemäß nur schwach zusammen
+($V = 1{,}70 \cdot A + 36{,}7$, Test-$R^2 = 0{,}34$, medianer prozentualer
+Fehler 23\,\%; Potenzgesetz $R^2 = 0{,}12$): Das Rektum ist ein langer
+Schlauch und nicht annähernd kugelförmig, und sein kraniales Ende am Übergang
+zum Sigma ist schlecht definiert und hängt davon ab, wer konturiert.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{comparison/area_volume.png}
+\caption{3D-Volumen der Referenzkontur gegen die mittlere Referenzfläche auf den
+fünf medialen sagittalen Schichten, für die Harnblase (links) und das Rektum
+(rechts). Linie: lineare Anpassung an die 111 Trainingspatienten mit
+95-\%-Konfidenzband (dunkel) und 95-\%-Vorhersageband (hell); grau:
+Trainings-CBCTs; orange: CBCTs der 30 Testpatienten.}
+\label{fig:area-volume}
+\end{figure}
+
+\section{Inferenzzeit}
+\label{sec:runtime}
+Auf der Grafikkarte dauerte die vollständige 2D-Verarbeitungskette (Einlesen des
+CBCT, Extraktion der Schichten, Segmentierung beider Organe und Überlagerung)
+0,24\,s pro CBCT; das Netz benötigte für die fünf Schichten 18\,ms, d.\,h.\ etwa
+4\,ms pro Schicht (Tabelle~\ref{tab:runtime}). Ohne Grafikkarte dauerte
+dieselbe Verarbeitungskette 0,67\,s. Den größten Teil der GPU-Zeit beanspruchte
+das Einlesen der 88 DICOM-Dateien.
+
+nnU-Net benötigte auf der Grafikkarte mit der standardmäßigen
+Test-Time-Spiegelung 2,7\,s (2D) und 20,0\,s (3D) pro CBCT und ohne Spiegelung
+1,0\,s und 2,9\,s (Abbildung~\ref{fig:runtime}). Auf dem Prozessor ohne
+Spiegelung benötigte nnU-Net 18\,s (2D) und 119\,s (3D). Das 2D-U-Net auf fünf
+Schichten war damit auf der Grafikkarte etwa 80-mal schneller als nnU-Net 3D mit
+Spiegelung und auf dem Prozessor etwa 180-mal schneller als nnU-Net 3D ohne
+Spiegelung. Der maximale Grafikspeicherbedarf betrug 0,6\,GB für das 2D-U-Net
+sowie 0,6\,GB (2D) und 1,5\,GB (3D) für nnU-Net, jeweils weit unter den 24\,GB
+der Karte.
+
+Die angegebenen Zeiten umfassen nur die Inferenz. Sie enthalten weder das
+Modelltraining, das einmalig im Voraus erfolgt
+(Abschnitt~\ref{sec:convergence}), noch die Übertragung des CBCT vom
+Bildgebungssystem zum Auswerterechner. Im klinischen Einsatz erfordert diese
+Übertragung eine geeignete Netzwerkanbindung oder eine Integration in das
+Bestrahlungsplanungs- oder Verifikationssystem (zum Beispiel über ein
+Skript-Plug-in), deren Latenz von der lokalen Infrastruktur abhängt und hier
+nicht gemessen wurde.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}p{6.4cm}p{3.2cm}p{3.2cm}@{}}
+\toprule
+\textbf{Schritt (pro CBCT)} & \textbf{GPU} & \textbf{CPU} \\
+\midrule
+CBCT (88 DICOM-Dateien) von lokaler Festplatte laden & 0,19\,s & 0,16\,s \\
+Mediale sagittale Schichten extrahieren & 0,03\,s & 0,03\,s \\
+Harnblase und Rektum segmentieren, 5 Schichten & 0,018\,s & 0,49\,s \\
+Vorwärtsdurchlauf des Netzes, pro Schicht & 4\,ms & 97\,ms \\
+Überlagerung / Ausgabe erzeugen & 0,003\,s & 0,003\,s \\
+\midrule
+\textbf{Gesamte Inferenzzeit} & \textbf{0,24\,s} (0,22--0,26) & \textbf{0,67\,s} (0,65--0,71) \\
+Maximaler Speicher (Grafikspeicher / RAM) & 0,6\,GB / 1,5\,GB & -- / 3,6\,GB \\
+\midrule
+nnU-Net 2D, Gesamtvolumen (ohne / mit Spiegelung) & 1,0 / 2,7\,s & 18\,s / -- \\
+nnU-Net 3D, Gesamtvolumen (ohne / mit Spiegelung) & 2,9 / 20,0\,s & 119\,s / -- \\
+\bottomrule
+\end{tabular}
+\caption{Inferenzzeit pro CBCT für Harnblase und Rektum, Mittelwert (Spanne)
+über 20 (GPU) und 10 (CPU) CBCTs von Testpatienten für das 2D-U-Net und
+Median über 20 (GPU) und 3 (CPU) CBCTs für nnU-Net, auf einem handelsüblichen
+PC (Intel Core i9-14900K, 92\,GB RAM, NVIDIA GeForce RTX 3090, Ubuntu Linux,
+Python 3.14, PyTorch 2.11, CUDA 12.8). Die Zeiten umfassen nur die Inferenz,
+ohne Modelltraining und ohne Übertragung des CBCT vom Bildgebungssystem zum
+Rechner.}
+\label{tab:runtime}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{comparison/timing_comparison.png}
+\caption{Inferenzzeit pro CBCT für Harnblase und Rektum zusammen, auf der
+Grafikkarte und nur auf dem Prozessor (Median und Interquartilsabstand,
+logarithmische Skala).}
+\label{fig:runtime}
+\end{figure}
+
+\section{Trainingszeit}
+\label{sec:training-time}
+Das Training des 2D-U-Nets dauerte 97\,min für 150 Epochen (Median 40\,s pro
+Epoche). nnU-Net 2D benötigte auf der Laptop-GPU 5,2\,h für 250 Epochen.
+nnU-Net 3D benötigte auf der RTX 3090 im Median 74\,s pro Epoche, also 5,7\,h
+Training für 250 Epochen (Tabelle~\ref{tab:training-time}). Die Trainingszeit
+ist die Summe der Dauern der Epochen, aus denen das endgültige Modell
+hervorging, entnommen aus den Trainingsprotokollen. Alle Zeiten enthalten
+weder die Datenaufbereitung (Konvertierung und nnU-Net-Vorverarbeitung) noch
+die abschließende Vorhersage des Testdatensatzes. Das Training erfolgt einmalig
+im Voraus; das 2D-U-Net benötigte weniger als ein Drittel der GPU-Zeit jeder der
+beiden nnU-Net-Konfigurationen.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabular}{@{}lllrr@{}}
+\toprule
+\textbf{Modell} & \textbf{GPU} & \textbf{Epochen} & \textbf{Pro Epoche} & \textbf{Trainingszeit} \\
+\midrule
+2D-U-Net & RTX 3090 & 150 & 40\,s & 1,6\,h \\
+nnU-Net 2D & RTX 5080 Laptop & 250 & 74\,s & 5,2\,h \\
+nnU-Net 3D & RTX 3090 & 250 & 74\,s & 5,7\,h \\
+\bottomrule
+\end{tabular}
+\caption{Trainingszeit. Pro Epoche: Median der Epochendauer; Trainingszeit:
+Summe der Dauern aller Epochen des endgültigen Modells. Das 2D-U-Net teilte
+sich die GPU mit dem nnU-Net-3D-Lauf.}
+\label{tab:training-time}
+\end{table}
+
+\section{Lernkurve}
+\label{sec:learning-curve}
+Mit mehr Trainingspatienten verbesserte sich das Rektum stetig, während die
+Harnblase früh ein Plateau erreichte (Abbildung~\ref{fig:learning-curve}). Beim
+Rektum stieg der mittlere DSC pro CBCT von 0,67 mit 10 Patienten auf 0,72 mit
+20, 0,75 mit 45 und 0,77 mit 94 Patienten (ohne Hüftendoprothese von 0,70 auf
+0,80). Die angepasste Kurve sagt mit 300 Trainingspatienten 0,79
+(95-\%-Intervall 0,75--0,83) voraus, für Patienten ohne Prothese 0,83
+(0,80--0,86); nnU-Net 3D erreichte mit 111 Patienten 0,84 (alle) und 0,86 (ohne
+Prothese). Bei der Harnblase stieg der DSC nur von 0,85 mit 10 Patienten auf
+0,88 mit 94; ohne Prothese lag er bereits mit 20 Patienten bei 0,91 und ab 45
+Patienten bei 0,91--0,92 (angepasstes Plateau 0,92, 95-\%-Intervall
+0,89--0,95). Der verbleibende Abstand zu nnU-Net bei der Harnblase hing daher
+nicht von der Datenmenge ab, sondern konzentrierte sich auf die Patienten mit
+Prothese. Die Trainingszeit wuchs etwa proportional zur Zahl der Patienten, von
+7\,min (10 Patienten) auf 38\,min (75 Patienten) auf der nicht geteilten
+Grafikkarte.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{comparison/learning_curve.png}
+\caption{Lernkurve des 2D-U-Nets: mittlerer DSC pro CBCT auf den 30
+Testpatienten nach Training mit 10 bis 94 Patienten (gefüllte Kreise: alle
+Testpatienten; offene Quadrate: ohne Hüftendoprothese), mit dem angepassten
+inversen Potenzgesetz (durchgezogen und gestrichelt) und seiner Extrapolation
+bis 300 Patienten (gepunktet). Grau gestrichelt: nnU-Net 3D, trainiert mit 111
+Patienten. Logarithmische horizontale Achse.}
+\label{fig:learning-curve}
+\end{figure}

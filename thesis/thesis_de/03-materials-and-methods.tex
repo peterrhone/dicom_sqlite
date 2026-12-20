@@ -1,0 +1,596 @@
+% =====================================================================
+% Kapitel 3: Material und Methoden. Ziellänge: 12-18 Seiten.
+% Rote PRÜFEN-Hinweise markieren Stellen, an denen Entwürfe und Manuskript
+% voneinander abweichen oder eine Zahl noch fehlt.
+% =====================================================================
+\chapter{Material und Methoden}
+\label{ch:methods}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\footnotesize, node distance=4mm,
+  every node/.append style={execute at begin node={\hyphenpenalty=10000}},
+  sw/.style={draw, rounded corners, align=center, text width=100mm, fill=black!3, minimum height=7mm},
+  lw/.style={draw, rounded corners, align=center, text width=54mm, fill=blue!6, minimum height=7mm},
+  rw/.style={draw, rounded corners, align=center, text width=36mm, fill=orange!10, minimum height=7mm},
+  arr/.style={-{Stealth[length=2mm]}}]
+\node[sw] (a) {144 Patienten, P001--P144};
+\node[sw, below=of a] (b) {Export aus RayStation: Planungs-CT und $\geq$5 kV-CBCTs mit Konturen von Harnblase und Rektum};
+\node[lw, below=9mm of b.south west, anchor=north west] (c) {DICOM $\rightarrow$ SQLite: fünf mediale sagittale Schichten und Masken pro CBCT};
+\node[lw, below=of c] (d) {Bereinigung und Vorverarbeitung (3\,906 Schichten von 141 Patienten)};
+\node[lw, below=of d] (e) {Gemeinsame Aufteilung auf Patientenebene für alle Modelle: 111 Trainings-, 30 Testpatienten};
+\node[lw, below=of e] (f) {Augmentation während des Trainings (nur Trainingsschichten)};
+\node[lw, below=of f] (g) {Gemeinsames 2D-U-Net (Harnblase + Rektum) auf einer handelsüblichen GPU};
+\node[rw, below=9mm of b.south east, anchor=north east] (h) {Vollständige CBCT-Volumina als NIfTI (787 CBCTs, 141 Patienten)};
+\node[rw, below=of h |- e.north, anchor=north] (i) {Training von nnU-Net 2D und 3D};
+\node[sw, below=6mm of g.south west, anchor=north west] (j) {Evaluation an den 30 Testpatienten: fünf mediale Schichten, Gesamtvolumen, Laufzeit, Fläche-Volumen-Formel};
+\draw[arr] (a) -- (b);
+\draw[arr] (b.south -| c.north) -- (c.north);
+\draw[arr] (b.south -| h.north) -- (h.north);
+\draw[arr] (c) -- (d); \draw[arr] (d) -- (e); \draw[arr] (e) -- (f); \draw[arr] (f) -- (g);
+\draw[arr] (h) -- (i);
+\draw[arr] (g.south) -- (g.south |- j.north);
+\draw[arr] (i.south) -- (i.south |- j.north);
+\end{tikzpicture}
+\caption[Studienablauf]{Studienablauf. Links (blau): die in dieser Arbeit entwickelte 2D-Verarbeitungskette; rechts (orange): die nnU-Net-Referenz, trainiert auf den vollständigen Volumina derselben Patienten. Beide nutzen dieselbe Patientenaufteilung und werden gegen dieselben Referenzkonturen evaluiert.}
+\label{fig:study-workflow}
+\end{figure}
+
+\section{Ethikvotum und Studiendesign}
+\label{sec:ethics}
+Diese retrospektive, monozentrische Studie wurde von der Ethikkommission an der
+Medizinischen Fakultät der Universität Leipzig genehmigt (Aktenzeichen UID
+096/24-ek). Die Einwilligung in die Nutzung anonymisierter Behandlungsdaten für
+die Forschung ist Teil der Einwilligung bei der Krankenhausaufnahme; zusätzliche
+Untersuchungen wurden nicht durchgeführt.
+
+\draft Die Daten wurden beim Export aus dem Bestrahlungsplanungssystem
+pseudonymisiert; der Schlüssel zur Zuordnung der Studien-IDs zu den Patienten
+verblieb in der Klinik. Alle Auswertungen erfolgten mit anonymisierten Daten
+auf einem eigenen Offline-Arbeitsplatzrechner, ohne Weitergabe identifizierbarer
+Daten an Dritte oder Cloud-Dienste.
+
+\section{Patientenkollektiv}
+\label{sec:cohort}
+Das Kollektiv umfasst 144 konsekutive Patienten mit Prostatakarzinom niedrigen
+oder intermediären Risikos, die eine definitive, moderat hypofraktionierte
+Strahlentherapie erhielten und als P001--P144 pseudonymisiert wurden. Der
+Behandlungsbeginn lag zwischen November 2020 und Juli 2024. Einschlusskriterien waren cT1a--cT2b, PSA $\leq 20$\,ng/ml und
+Gleason-Score $\leq 7$; ein niedriges Risiko war definiert als cT1a--c oder
+cT2a, PSA $\leq 10$\,ng/ml und Gleason-Score $\leq 6$, ein intermediäres Risiko
+als cT $\leq$ 2b, Gleason-Score 7 oder PSA $>10$ bis $\leq 20$\,ng/ml. Patienten
+mit Hochrisikoprofil, Bestrahlung der pelvinen Lymphabflusswege oder
+Fernmetastasen wurden ausgeschlossen. Bei drei Patienten fehlten verwertbare
+Konturen von Harnblase und Rektum (P014, P130) bzw.\ exportierte Bilddaten
+(P108), sodass 141 Patienten mit 787 konturierten kV-CBCTs ausgewertet wurden
+(Abbildung~\ref{fig:patient-flow}). Tabelle~\ref{tab:patients} fasst die
+Patienten zusammen, für die klinische Daten dokumentiert waren.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{0.5\textwidth}cc@{}}
+\toprule
+\textbf{Merkmal} & \textbf{Wert} & \textbf{$n$ dok.} \\
+\midrule
+Patienten im Datensatz & 144 & \\
+Ausgewertete Patienten (konturierte CBCTs) & 141 & \\
+Alter bei Beginn der RT, Median (Spanne) [Jahre] & 72 (52--85) & 134 \\
+cT-Stadium T1a--c / T2a, $n$ (\%) & 89 (98) / 2 (2) & 91 \\
+Gleason-Score 6 / 7a / 7b, $n$ (\%) & 27 (30) / 44 (49) / 18 (20) & 89 \\
+Risikogruppe niedrig / intermediär, $n$ (\%) & 17 (22) / 61 (78) & 78 \\
+Hüftendoprothese, $n$ (\%) & 14 (10) & 144 \\
+Konturierte kV-CBCTs pro Patient, Median (Spanne) & 5 (4--12) & 141 \\
+\bottomrule
+\end{tabular}
+\caption{Patientencharakteristika. Prozentangaben beziehen sich auf die
+Patienten, für die das Merkmal dokumentiert war (rechte Spalte); für die übrigen
+Patienten lagen die klinischen Daten in der Tumordokumentation nicht vor.}
+\label{tab:patients}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\small, node distance=6mm,
+  every node/.append style={execute at begin node={\hyphenpenalty=10000}},
+  fb/.style={draw, rounded corners, align=center, text width=62mm, minimum height=9mm, fill=black!3},
+  ex/.style={draw, rounded corners, align=left, text width=48mm, fill=red!6, font=\footnotesize},
+  arr/.style={-{Stealth[length=2mm]}}]
+\node[fb] (all) {144 Patienten, P001--P144 (pseudonymisiert)};
+\node[fb, below=of all] (ana) {141 Patienten, 787 kV-CBCTs mit Konturen von Harnblase und Rektum};
+\node[ex, anchor=west] (exc) at ($(all.east)!0.5!(ana.east)+(8mm,0)$) {Ausgeschlossen: keine Konturen (P014, P130); keine exportierten Bilder (P108)};
+\node[fb, below left=10mm and -30mm of ana, text width=58mm] (coh) {111 Trainingspatienten aus P001--P132 (2D-U-Net: 94 zum Anpassen, 17 zur internen Validierung)};
+\node[fb, below right=10mm and -30mm of ana, text width=50mm] (new) {30 Testpatienten (18 aus P001--P132 sowie P133--P144)};
+\draw[arr] (all) -- (ana);
+\draw[arr] ($(all)!0.5!(ana)$) -- (exc.west);
+\draw[arr] (ana.south) -- ++(0,-3mm) -| (coh.north);
+\draw[arr] (ana.south) -- ++(0,-3mm) -| (new.north);
+\end{tikzpicture}
+\caption{Patientenfluss und die gemeinsame Aufteilung auf Patientenebene für
+2D-U-Net und nnU-Net (Abschnitt~\ref{sec:cv}).}
+\label{fig:patient-flow}
+\end{figure}
+
+\section{Bestrahlungsplanung und Behandlung}
+\label{sec:treatment}
+Die Patienten wurden in Rückenlage behandelt. Ein standardisiertes
+Trinkprotokoll (1\,l Wasser eine Stunde vor dem Planungs-CT und vor jeder
+Fraktion) und täglich milde Laxanzien zur Rektumentleerung wurden verordnet.
+Das Planungs-CT (PL-CT, Siemens Somatom Confidence) war die Grundlage für
+Konturierung und Planung. Die klinischen Zielvolumina wurden nach den ICRU-Berichten 50, 62
+und 83 konturiert \citep{ICRU50,ICRU62,ICRU83}; die Planungszielvolumina wurden
+mit asymmetrischen Sicherheitssäumen erzeugt. Die
+Planung erfolgte in RayStation (Versionen 10B--12A, RaySearch Laboratories).
+Eine Gesamtdosis von 58\,Gy auf das PTV1 (Prostata und Samenblasenbasis,
+2,32\,Gy pro Fraktion) und 68\,Gy auf das PTV2 (Prostata, 2,72\,Gy pro Fraktion)
+wurde als SIB in 25 Fraktionen mit VMAT appliziert, mit 6--10-MV-Photonen an
+einem TrueBeam-Linearbeschleuniger mit HD120-Multileaf-Kollimator (Varian
+Medical Systems).
+
+\draft Die Dosis-Volumen-Vorgaben für Harnblase und Rektum folgten dem
+Klinikprotokoll auf Grundlage der QUANTEC-Empfehlungen
+(Tabelle~\ref{tab:constraints}); wie viel dieser Organe im behandelten Bereich
+liegt, ist der stärkste Prädiktor der Dosis, die sie erhalten \citep{wall2018}.
+Diese Vorgaben beziehen sich auf die Anatomie im
+Planungs-CT; deshalb ist der Füllungszustand zum Zeitpunkt jeder Fraktion
+relevant.
+
+\section{Bildführung und Datenerhebung}
+\label{sec:acquisition}
+Zur Bildführung diente ein kV-CBCT (On-Board Imager, Flachdetektor PaxScan
+4030CB, Varian) \checkme{Aufnahmeprotokoll: kV, mAs, Rekonstruktionsvoxelgröße,
+Sichtfeld}. CBCTs mit Online-Lagekorrektur wurden mindestens in den ersten
+fünf Fraktionen und danach wöchentlich aufgenommen. Für jeden Patienten wurden
+das PL-CT und mindestens fünf kV-CBCTs pseudonymisiert aus dem TPS exportiert.
+
+Harnblase und Rektum wurden auf jedem CBCT von einem Medizinphysiker manuell
+konturiert und von einem Facharzt für Strahlentherapie geprüft. Diese Konturen
+bilden die Referenz (\emph{ground truth}) dieser Arbeit.
+
+\draft Diese Bildgebungsausstattung ist an Linearbeschleunigern der letzten 15
+Jahre Standard \checkme{verifizieren}; zusätzliche Hardware am
+Bestrahlungsgerät war für diese Studie nicht erforderlich.
+
+\section{Datenextraktion und Maskenerzeugung}
+\label{sec:extraction}
+Ein selbst entwickeltes Python-Programm \citep{rhone_repo} las die DICOM-Bilder
+und RT-Strukturdatensätze, sortierte die CBCT-Schichten nach ihrer
+kranio-kaudalen Position und rekonstruierte das CBCT-Volumen
+($512 \times 512 \times 88$ Voxel zu $0,91 \times 0,91 \times 1,99$\,mm). Aus
+jedem kV-CBCT wurden fünf sagittale 2D-Schichten um die zentrale Sagittalebene
+des Volumens (Bildspalte 256 von 512) extrahiert: die Spalten 251, 253, 256,
+259 und 261, d.\,h.\ bei $-4,5$, $-2,7$, $0$, $+2,7$ und $+4,5$\,mm. Für Harnblase
+und Rektum wurden dieselben fünf Schichten verwendet, sodass ein Netz beide
+Organe auf derselben Eingabe segmentieren kann. Binäre Masken wurden erzeugt, indem
+die Konturpolygone des RT-Strukturdatensatzes in jeder axialen Ebene gefüllt
+wurden (Scanline-Punkt-in-Polygon-Füllung, \texttt{skimage.draw.polygon})
+\citep{salomon1978}, und die Sagittalebene aus der so entstandenen 3D-Maske
+ausgelesen wurde. Schichten, Masken, Patienten-ID, Serien-UID und
+Schichtindex wurden in einer SQLite-Datenbank gespeichert. Ein zweites Werkzeug
+(\texttt{sqlite\_viewer.py}) ermöglichte die visuelle Prüfung und das Entfernen
+fehlerhafter Einträge, etwa von Schichten mit falsch zugeordneter Referenzkontur,
+einer nur in ihrer unteren Hälfte konturierten Harnblase oder einem auf der
+Schicht nicht sichtbaren Organ. Beide Werkzeuge sind im Projektrepositorium
+verfügbar (\url{https://github.com/peterrhone/dicom_sqlite}) \citep{rhone_repo}.
+
+\draft Die Verarbeitungskette nutzt ausschließlich freie, quelloffene Software
+(Python, NumPy, pydicom, scikit-image, SQLite, PyTorch). Die Speicherung der
+Schichten in einer einzigen SQLite-Datei hält den Datensatz portabel: Er kann
+ohne Datenbankserver kopiert, eingesehen und versioniert werden.
+
+Abbildung~\ref{fig:five-slices} zeigt die fünf extrahierten Schichten eines
+CBCT mit ihren Masken.
+
+\section{Vorverarbeitung}
+\label{sec:preprocessing}
+Für jedes CBCT wurden die fünf Schichten einmal pro Organ gespeichert, für das
+eine RT-Struktur vorlag (Harnblase: 3\,938 Schichten von 788 CBCTs; Rektum:
+3\,930 Schichten von 786 CBCTs; 141 Patienten). Für jede Schicht und jedes Organ
+hielt ein Kennzeichen fest, ob die Referenzkontur für das Training verwendet
+werden konnte. Schichten und Organe, die bei der visuellen Prüfung entfernt
+worden waren (Abschnitt~\ref{sec:extraction}), wurden als nicht verfügbar
+markiert, ebenso Organe ohne Kontur in diesem CBCT. 98,9\,\% der Schichten
+hatten eine verwendbare Blasen- und 92,4\,\% eine verwendbare Rektumkontur;
+32 Schichten ohne verwendbares Organ wurden verworfen, sodass 3\,906 Schichten
+verblieben.
+Jedes Eingabebild hat $88 \times 512$ Pixel
+mit einer Pixelgröße von 1,99\,mm (kranio-kaudal) $\times$ 0,91\,mm
+(anterior-posterior); die Bilder der zehn CBCTs mit weniger als 88 axialen
+Schichten (85 bzw.\ 76) wurden mit Nullen auf diese Größe aufgefüllt. Die Pixelwerte (CT-Zahl $+1000$) wurden durch die feste Konstante 8\,000
+geteilt, um sie näherungsweise auf $[0,1]$ zu skalieren \citep{stevens2020}. Da
+diese Konstante nicht von den Daten abhängt, wird jedes Bild gleich skaliert,
+und keine Information aus den Testbildern fließt in das Training ein.
+
+Harnblase und Rektum sind Mittellinienorgane und kreuzen bei normaler Anatomie
+die mediale Sagittalebene; die hier verwendeten medialen Schichten enthalten
+daher beide Organe.
+Patienten mit veränderter Anatomie, etwa mit Neoblase oder nach
+Rektumamputation, gehörten nicht zur Kohorte und müssten gesondert betrachtet
+werden.
+
+\section{Aufteilung des Datensatzes}
+\label{sec:cv}
+Alle Modelle dieser Arbeit, das 2D-U-Net und beide nnU-Net-Konfigurationen,
+nutzten dieselbe Aufteilung auf Patientenebene, sodass kein Patient Bilder zu
+Training und Test beitrug. Der Testdatensatz bestand aus 30 Patienten:
+P133--P144 und 18 Patienten aus P001--P132, die
+stratifiziert nach Quartilen des mittleren Blasenvolumens pro Patient gezogen
+wurden (Zufallsstartwert 42). Die übrigen 111 Patienten bildeten den
+Trainingsdatensatz. Für das 2D-U-Net wurden weitere 15\,\% der
+Trainingspatienten (17), ebenfalls nach Blasenvolumen stratifiziert, als
+interner Validierungsdatensatz zurückgehalten, der die endgültige Epoche
+auswählte; die übrigen 94 Patienten dienten dem Anpassen des Modells
+(Abbildung~\ref{fig:split}). Daraus ergaben sich 2\,577 Schichten von 516 CBCTs
+zum Anpassen, 460 Schichten von 92 CBCTs zur internen Validierung und 869
+Schichten von 175 CBCTs zum Testen. Die Testpatienten wurden nur für die
+abschließende Evaluation verwendet.
+
+\draft Die Aufteilung nach Patienten statt nach Bildern ist entscheidend: Die
+fünf Schichten eines CBCT und die CBCTs eines Patienten an verschiedenen Tagen
+sind einander sehr ähnlich. Eine zufällige Aufteilung nach Bildern würde das
+Modell in Training und Test nahezu identische Bilder sehen lassen und seine
+Genauigkeit überschätzen.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{comparison/patient_split.png}
+\caption{Aufteilung auf Patientenebene. Jeder Patient gehört genau einem Datensatz an. nnU-Net wurde an allen 111 Trainingspatienten trainiert; das 2D-U-Net nutzte 17 davon zur internen Validierung.}
+\label{fig:split}
+\end{figure}
+
+\section{Datenaugmentation}
+\label{sec:augmentation}
+Die Trainingsschichten wurden während des Trainings auf der GPU augmentiert,
+sodass jede Epoche neue zufällige Varianten sah: Rotation ($\pm10^\circ$),
+Scherung ($\pm0,1$), Skalierung ($0,9$--$1,1$), Verschiebung ($\pm5$\,\% der
+Bildgröße), Helligkeits- und Kontraständerungen ($\pm2$\,\% Versatz,
+$\pm10$\,\% Verstärkung) und bei der Hälfte der Schichten Gaußsches Rauschen
+(Tabelle~\ref{tab:augmentation}) \citep{shorten2019}. Bild und Masken wurden
+mit denselben Zufallsparametern transformiert; die Masken wurden mit
+Nächster-Nachbar-Interpolation neu abgetastet. Auf eine Spiegelung wurde
+verzichtet, da eine gespiegelte Sagittalschicht anterior und posterior
+vertauschen würde, was in den Daten nicht vorkommt. Interne Validierungs- und
+Testschichten wurden nicht augmentiert.
+
+\draft Die Augmentation simuliert Variationen, die in der Praxis auftreten:
+kleine Unterschiede in der Patientenlagerung (Rotation, Scherung),
+unterschiedliche Körpergrößen (Skalierung) und Bildrauschen. Sie vergrößert
+einen moderaten monozentrischen Datensatz ohne zusätzlichen
+Annotationsaufwand.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Augmentation} & \textbf{Parameter} \\
+\midrule
+Rotation & $-10^\circ$ bis $+10^\circ$ \\
+Scherung & $-0,1$ bis $0,1$ \\
+Skalierung & $0,9$ bis $1,1$ \\
+Verschiebung & $\pm5$\,\% der Bildgröße \\
+Helligkeit / Kontrast & Versatz $\pm0,02$, Verstärkung $0,9$ bis $1,1$ \\
+Gaußsches Rauschen & SD 0,03 (skalierte Intensitäten), 50\,\% der Schichten \\
+Spiegelung & -- \\
+\bottomrule
+\end{tabular}
+\caption{Auf die Trainingsschichten angewandte Datenaugmentation.}
+\label{tab:augmentation}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{comparison/augmentation.png}
+\caption{Eine Trainingsschicht mit den Konturen von Harnblase und Rektum und fünf zufällige augmentierte Varianten mit den Parametern aus Tabelle~\ref{tab:augmentation}.}
+\label{fig:augmentation}
+\end{figure}
+
+\section{Netzarchitektur}
+\label{sec:architecture}
+Ein U-Net \citep{ronneberger2015} wurde in PyTorch implementiert
+\citep{stevens2020}. Der Encoder besteht aus vier Blöcken mit je zwei
+$3\times3$-Faltungen, jeweils gefolgt von Batch-Normalisierung und
+ReLU-Aktivierung, sowie einem $2\times2$-Max-Pooling; der Decoder verwendet
+transponierte Faltungen zur Vergrößerung und verknüpft die entsprechenden
+Merkmalskarten des Encoders über Skip-Verbindungen
+(Abbildung~\ref{fig:unet}). Da sich 88 Zeilen nicht viermal ohne Rest halbieren
+lassen, werden die Merkmalskarten des Decoders vor der Verknüpfung mit Nullen
+auf die Größe der zugehörigen Encoder-Karte aufgefüllt. Eine abschließende
+$1\times1$-Faltung liefert zwei Ausgabekanäle, einen für die Harnblase und
+einen für das Rektum. Jeder wird mit einer Sigmoidfunktion in eine
+Wahrscheinlichkeit umgewandelt und bei 0,5 geschwellt, sodass ein Netz beide
+Organe in einem Durchlauf segmentiert.
+
+\draft Die Architektur wurde bewusst nah am ursprünglichen U-Net ohne
+zusätzliche Module gehalten, damit sie mit bescheidenen Ressourcen
+nachvollzogen, trainiert und betrieben werden kann. Das Netz hat vier
+Encoder-Ebenen und einen Engpass mit 64--128--256--512--1024 Filtern und 31,0
+Millionen trainierbare Parameter. Abbildung und Beschreibung entsprechen dem für
+das Training verwendeten Code (\texttt{unet2d.py} im Repositorium
+\citep{rhone_repo}).
+
+Tabelle~\ref{tab:arch-compare} vergleicht dieses Netz mit den Konfigurationen,
+die nnU-Net automatisch aus denselben Daten ableitete. nnU-Net nutzt denselben
+Grundaufbau aus Encoder und Decoder mit Skip-Verbindungen, aber tiefere Netze
+mit Instanznormalisierung, tiefer Überwachung (\emph{deep supervision}) und
+einem viel größeren Eingabefeld: ganze axiale Schichten mit $512 \times 512$
+Pixeln in 2D und Ausschnitte von $40 \times 224 \times 224$ Voxeln in 3D,
+gegenüber sagittalen Schichten mit $88 \times 512$ Pixeln beim U-Net dieser
+Arbeit.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+ & \textbf{2D-U-Net (diese Arbeit)} & \textbf{nnU-Net 2D} & \textbf{nnU-Net 3D} \\
+\midrule
+Eingabe & sagittal $88\times512$ & axial $512\times512$ & Patch $40\times224\times224$ \\
+Auflösungsebenen & 5 & 8 & 6 \\
+Filter pro Ebene & 64--1024 & 32--512 & 32--320 \\
+Normalisierung & Batch-Norm. & Instanz-Norm. & Instanz-Norm. \\
+Ausgabe & beide Organe, Sigmoid & beide Organe, Softmax & beide Organe, Softmax \\
+Tiefe Überwachung & nein & ja & ja \\
+Batchgröße & 16 & 12 & 2 \\
+Verlust & BCE + weicher Dice & CE + Dice & CE + Dice \\
+Training & 150 Ep., beste Epoche & 250 Epochen & 250 Epochen \\
+Inferenz & ein Durchlauf & Gleitfenster, Spiegelung & Gleitfenster, Spiegelung \\
+\bottomrule
+\end{tabular}
+\caption{Das 2D-U-Net dieser Arbeit im Vergleich mit den für denselben
+Datensatz automatisch geplanten nnU-Net-Konfigurationen.}
+\label{tab:arch-compare}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{unet.png}
+\caption{U-Net-Architektur zur Segmentierung von kV-CBCT-Schichten. Der
+kontrahierende Pfad (links) extrahiert Merkmale; der expandierende Pfad
+(rechts) stellt die räumliche Auflösung wieder her. Skip-Verbindungen übertragen
+hochaufgelöste Merkmale.}
+\label{fig:unet}
+\end{figure}
+
+\section{Training und Hardware}
+\label{sec:training}
+Das Netz wurde mit dem AdamW-Optimierer (Gewichtsabnahme $10^{-4}$) und einem
+One-Cycle-Lernratenplan trainiert: lineares Aufwärmen auf $10^{-3}$ in den
+ersten fünf Epochen, dann kosinusförmiges Absinken auf nahezu null bis Epoche
+150. Die Batchgröße betrug 16, mit Mixed-Precision-Arithmetik und
+Gradientenbegrenzung auf eine Norm von 1,0. Die Verlustfunktion war die Summe
+aus binärer Kreuzentropie und einem weichen Dice-Verlust, für jedes Organ
+getrennt berechnet und nur auf Schichten, auf denen die Referenzkontur dieses
+Organs verfügbar war; ein Organ ohne verwendbare Kontur zählte daher nicht als
+Hintergrund. Alle 150 Epochen wurden trainiert, damit der Lernratenplan bis zum
+Ende durchlaufen konnte, und die Gewichte der Epoche mit dem höchsten mittleren
+DSC beider Organe auf den internen Validierungspatienten wurden beibehalten
+(Epoche 53). Alle Zufallsstartwerte waren fest (Startwert 42).
+
+Das endgültige Modell wurde auf einem einzelnen handelsüblichen Desktop-PC
+(Intel Core i9-14900K, 92\,GB Arbeitsspeicher, NVIDIA GeForce RTX 3090 mit
+24\,GB Grafikspeicher, Ubuntu Linux) mit Python 3.14, PyTorch 2.11 und CUDA 12.8
+trainiert.
+
+\draft Weder Cloud-Computing noch Rechenzentrums-GPUs noch kommerzielle
+Softwarelizenzen wurden verwendet. Die Hardware ist eine einmalige Ausgabe von
+einigen tausend US-Dollar (Tabelle~\ref{tab:costs}), ohne Lizenz- oder
+Patientengebühren.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Parameter} & \textbf{Wert} \\
+\midrule
+Framework & Python 3.14, PyTorch 2.11, CUDA 12.8 \\
+Hardware & Desktop-PC, NVIDIA GeForce RTX 3090, 24\,GB \\
+Optimierer & AdamW, Gewichtsabnahme $10^{-4}$ \\
+Lernrate & One-Cycle, Maximum $1\times10^{-3}$, 5 Aufwärmepochen, Kosinus \\
+Batchgröße & 16 \\
+Epochen & 150, Epoche mit bestem Validierungs-DSC (53) \\
+Verlustfunktion & BCE mit Logits + weicher Dice, je Organ maskiert \\
+Schwellenwert der Ausgabe & 0,5 \\
+Trainingszeit & 97\,min (GPU geteilt mit einem nnU-Net-Lauf) \\
+\bottomrule
+\end{tabular}
+\caption{Trainingskonfiguration des 2D-U-Net.}
+\label{tab:hyperparameters}
+\end{table}
+
+\section{Vergleich mit nnU-Net und Evaluation in 3D}
+\label{sec:nnunet-methods}
+Um den einfachen 2D-Ansatz einzuordnen, wurde er mit nnU-Net
+\citep{isensee2021nnunet} verglichen, einem selbstkonfigurierenden Framework,
+das eine starke Referenz für die medizinische Bildsegmentierung ist. Dazu wurden
+die vollständigen CBCT-Volumina mit ihren Blasen- und Rektumkonturen in NIfTI
+umgewandelt (787 CBCTs von 141 Patienten mit einem einzigen
+Strukturdatensatz, der beide Organe enthält; CT-Zahlen in HU). nnU-Net v2
+(Version 2.9.0) wurde in der Konfiguration \texttt{2d} (axiale Schichten mit
+$512 \times 512$ Pixeln) und der Konfiguration \texttt{3d\_fullres}
+(Ausschnitte von $40 \times 224 \times 224$ Voxeln) mit einem Netz für beide
+Organe, 250 Epochen und ansonsten Standardeinstellungen trainiert. Statt der
+standardmäßigen fünffachen Kreuzvalidierung von nnU-Net wurde die gemeinsame
+Aufteilung aus Abschnitt~\ref{sec:cv} verwendet: Training an allen 111
+Trainingspatienten (611 CBCTs) und Test an den 30 Testpatienten (176 CBCTs).
+nnU-Net hat keinen separaten internen Validierungsdatensatz; verwendet wurde das
+Modell nach der letzten Epoche. Das nnU-Net-2D-Modell wurde auf einem Laptop mit
+einer NVIDIA GeForce RTX 5080 Laptop-GPU in etwa 5,2 Stunden trainiert, das
+3D-Modell auf dem RTX-3090-Desktop (Trainingszeiten in
+Abschnitt~\ref{sec:training-time}).
+
+Alle Modelle wurden auf zwei Arten gegen dieselben Referenzkonturen evaluiert.
+\emph{(a) Fünf mediale Schichten:} Die fünf vom 2D-U-Net verwendeten sagittalen
+Schichten wurden aus den 3D-Vorhersagen von nnU-Net entnommen und mit den
+2D-Referenzmasken verglichen. \emph{(b) Gesamtvolumen:} Bei nnU-Net wurde zusätzlich
+die 3D-Vorhersage mit der 3D-Referenzmaske verglichen. Das 2D-U-Net wurde nur
+für die medialen Schichten entwickelt und daher unter (a) verglichen. Die
+Ergebnisse werden für alle 30 Testpatienten berichtet. Da Hüftendoprothesen im CBCT starke
+Metallartefakte verursachen, wurden die Ergebnisse zusätzlich getrennt für
+Testpatienten mit und ohne Hüftendoprothese berichtet (identifiziert über den
+Anteil der Voxel über 2\,000\,HU und visuelle Prüfung).
+
+\section{Evaluationsmetriken}
+\label{sec:metrics}
+Für jedes Bild (bzw.\ Volumen) wurden Dice-Koeffizient (DSC), Präzision,
+Sensitivität (Recall) und drei Oberflächendistanzen zwischen Vorhersage $P$ und
+Referenz $G$ berechnet:
+\begin{align}
+\mathrm{DSC} &= \frac{2\,|P\cap G|}{|P|+|G|}, &
+\text{Präzision} &= \frac{|P\cap G|}{|P|}, &
+\text{Sensitivität} &= \frac{|P\cap G|}{|G|},
+\end{align}
+\begin{equation}
+\mathrm{HD}(P,G) = \max\Big\{\sup_{p\in\partial P}\inf_{g\in\partial G} d(p,g),\;
+\sup_{g\in\partial G}\inf_{p\in\partial P} d(p,g)\Big\}.
+\end{equation}
+Die HD95 ersetzt das Supremum durch das 95.~Perzentil der Randabstände in jeder
+Richtung und ist weniger empfindlich gegenüber einzelnen Ausreißerpixeln; die
+mittlere Oberflächendistanz (MSD) ist der Mittelwert aller Rand-zu-Rand-Abstände
+in beiden Richtungen. Die Distanzen wurden mit einer euklidischen
+Distanztransformation unter Berücksichtigung der anisotropen Pixelgröße
+berechnet und in Millimetern angegeben.
+Zusätzlich wurde der Oberflächen-DSC (sDSC) bei einer Toleranz $\tau$
+berechnet \citep{nikolov2021}: der Anteil der Randpunkte von $P$ und $G$, die
+höchstens $\tau$ vom jeweils anderen Rand entfernt liegen,
+\begin{equation}
+\mathrm{sDSC}_\tau = \frac{|\{p\in\partial P: d(p,\partial G)\le\tau\}| +
+|\{g\in\partial G: d(g,\partial P)\le\tau\}|}{|\partial P| + |\partial G|}.
+\end{equation}
+Anders als der flächenbasierte DSC misst der sDSC, welcher Anteil der Kontur von
+Hand korrigiert werden müsste, und liegt damit näher am klinischen Aufwand der
+Konturkorrektur. Er wird für $\tau = 2$\,mm, etwa ein Pixel in
+kranio-kaudaler Richtung, und $\tau = 3$\,mm angegeben. Alle Metriken wurden in
+Python mit SciPy (\texttt{scipy.ndimage.distance\_transform\_edt})
+implementiert; der Code ist Teil des veröffentlichten Repositoriums
+\citep{rhone_repo}.
+
+\draft Der DSC misst die Überlappung zweier Flächen und reicht von 0 (keine
+Überlappung) bis 1 (identisch). Die Präzision ist der korrekte Anteil der
+vorhergesagten Fläche, die Sensitivität der gefundene Anteil des tatsächlichen
+Organs. Die HD ist der größte Abstand zwischen den beiden Konturen und daher
+empfindlich gegenüber einzelnen Ausreißern; HD95 und MSD beschreiben den
+typischen Konturfehler, der für die Strahlentherapie relevant ist, weil
+Dosisgradienten über Millimeter wirken. Bei leeren Vorhersagen wurde der DSC auf
+0 gesetzt und die Distanzen wurden aus dem Mittelwert ausgeschlossen (45 von
+1\,694 Testschichten beim 2D-U-Net sowie 32 und 35 bei nnU-Net 2D und 3D auf
+denselben Schichten).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{comparison/metrics_schematic.png}
+\caption{Die Evaluationsmetriken an zwei synthetischen Formen, Referenz $G$
+(gelb) und Vorhersage $P$ (blau), mit einer kleinen falsch-positiven Insel. Von
+links nach rechts: DSC (Überlappung), Präzision und Sensitivität,
+Hausdorff-Distanz (die Insel allein bestimmt die HD, die HD95 ist deutlich
+kleiner) und Oberflächen-DSC (Anteil beider Konturen innerhalb der Toleranz
+$\tau$ der jeweils anderen Kontur).}
+\label{fig:metrics}
+\end{figure}
+
+\section{Mittellinienfläche und 3D-Organvolumen}
+\label{sec:area-volume-methods}
+In einer Nebenanalyse wurde untersucht, wie eng die Organfläche auf den medialen
+sagittalen Schichten dem 3D-Organvolumen folgt, und eine Formel abgeleitet, mit
+der sich das Volumen aus der Fläche schätzen lässt. Verwendet wurden die
+Referenzkonturen aller 787 CBCTs der 141 Patienten mit vollständigen
+3D-Konturen.
+
+\textbf{Fläche und Volumen.} Für jedes CBCT wurde die Fläche der Referenzmaske
+auf denselben fünf medialen sagittalen Schichten bestimmt, die das 2D-U-Net
+segmentiert (Spalten 251, 253, 256, 259 und 261; Abschnitt~\ref{sec:extraction}), als Anzahl der Maskenpixel mal
+Pixelfläche $1{,}988 \times 0{,}908\,\mathrm{mm}^2 = 0{,}0181\,\mathrm{cm}^2$,
+und über die fünf Schichten gemittelt ($A$, cm$^2$). Das Volumen $V$ (ml) war die
+Anzahl der Voxel der 3D-Referenzmaske mal dem Voxelvolumen
+$0{,}908 \times 0{,}908 \times 1{,}988\,\mathrm{mm}^3 = 1{,}64 \times
+10^{-3}\,\mathrm{ml}$.
+
+\textbf{Aufteilung.} Verwendet wurde die gemeinsame Aufteilung auf
+Patientenebene aus Abschnitt~\ref{sec:cv}: Die Formel wurde an den 111
+Trainingspatienten (611 CBCTs bei der Harnblase) abgeleitet und an den 30
+Testpatienten (176 CBCTs bei der Harnblase) geprüft. Alle CBCTs eines Patienten
+lagen somit im selben Datensatz, und die Formel konnte auch auf die vom
+2D-U-Net auf den Test-CBCTs vorhergesagten Flächen angewandt werden, die es im
+Training nicht gesehen hatte.
+
+\textbf{Modell.} Ein lineares Modell $V = a \cdot A + b$ wurde mit der Methode
+der kleinsten Quadrate an den Ableitungsdatensatz angepasst, wobei jedes CBCT
+eine Beobachtung war. Zum Vergleich wurde ein Potenzgesetz $V = c \cdot A^k$ per
+kleinster Quadrate auf den Logarithmen, $\ln V = \ln c + k \ln A$, angepasst.
+Für die Anpassung wurden ausschließlich Referenzflächen und -volumina
+verwendet.
+
+\textbf{Unsicherheit.} Mit $n$ Ableitungs-CBCTs, der Residuenstandardabweichung
+$s = \sqrt{\sum_i (V_i - \hat V_i)^2/(n-2)}$, der mittleren Fläche $\bar A$ und
+$S_{AA} = \sum_i (A_i - \bar A)^2$ ergeben sich das 95-\%-Konfidenzband der
+Regressionsgeraden und das 95-\%-Vorhersageband für ein einzelnes neues CBCT zu
+\begin{equation}
+\hat V(A) \pm t_{0{,}975;\,n-2}\, s \sqrt{\frac{1}{n} + \frac{(A-\bar A)^2}{S_{AA}}}
+\quad\text{und}\quad
+\hat V(A) \pm t_{0{,}975;\,n-2}\, s \sqrt{1 + \frac{1}{n} + \frac{(A-\bar A)^2}{S_{AA}}}.
+\end{equation}
+Das Konfidenzband beschreibt die Unsicherheit der Formel selbst, das
+Vorhersageband die zu erwartende Streuung eines einzelnen Volumens um sie.
+Da mehrere CBCTs desselben Patienten korreliert sind, sind beide Bänder etwas
+zu schmal.
+
+\textbf{Auswertung.} Die Formel wurde unverändert auf die Testpatienten
+angewandt, einmal mit der Referenzfläche und einmal mit der vom 2D-U-Net
+vorhergesagten Fläche. Mit dem Fehler $e = \hat V - V$ wurde die Übereinstimmung
+durch $R^2 = 1 - \sum e^2 / \sum (V - \bar V)^2$ auf den Test-CBCTs, die
+Pearson-Korrelation, den mittleren absoluten Fehler, die systematische
+Abweichung (Mittelwert von $e$) mit 95-\%-Übereinstimmungsgrenzen ($\pm 1{,}96$
+Standardabweichungen von $e$) sowie den mittleren und medianen absoluten
+prozentualen Fehler $|e|/V$ beschrieben.
+
+\section{Inferenzzeit}
+\label{sec:runtime-methods}
+Die Inferenzzeit wurde auf dem in Abschnitt~\ref{sec:training} beschriebenen
+RTX-3090-Desktop-PC gemessen (NVIDIA-Treiber 620, CUDA 12.8, PyTorch 2.11),
+einmal auf der Grafikkarte und einmal nur auf dem Prozessor (24 Threads), ohne
+andere laufende Aufgaben. Für jede Verarbeitungskette wurden nach einem
+Aufwärmdurchlauf 20 (GPU) und 10 (CPU) CBCTs von Testpatienten für das
+2D-U-Net sowie 20 (GPU) und 3 (CPU) für nnU-Net verarbeitet und die Zeit vom
+Einlesen des CBCT von der lokalen Festplatte bis zu den fertigen Masken von
+Harnblase und Rektum erfasst. Beim 2D-U-Net wurde die Zeit in die Schritte von
+Tabelle~\ref{tab:runtime} aufgeschlüsselt; nnU-Net lief mit seiner
+standardmäßigen Sliding-Window-Inferenz mit Gaußscher Gewichtung, mit und ohne
+Test-Time-Spiegelung (auf dem Prozessor nur ohne Spiegelung). Das 2D-U-Net las
+die 88 DICOM-Dateien eines CBCT aus dem exportierten Archiv, nnU-Net ein zuvor
+umgewandeltes NIfTI-Volumen; beides dauerte 0,1--0,2\,s. Modelltraining und
+die Übertragung des CBCT vom Bildgebungssystem zum Rechner wurden nicht
+einbezogen.
+
+\section{Lernkurve}
+\label{sec:lc-methods}
+Um abzuschätzen, wie die Genauigkeit des 2D-U-Nets von der Menge der
+Trainingsdaten abhängt, wurde das Modell auf geschachtelten Zufallsteilmengen
+von 10, 20, 30, 45, 60 und 75 der 94 Anpassungspatienten (zufällige Reihenfolge
+mit Startwert 42, 51 bis 416 CBCTs) neu trainiert, mit ansonsten identischen
+Daten, Augmentation, Lernratenverlauf (150 Epochen), internen
+Validierungspatienten und Auswahl der besten Epoche; das endgültige Modell (94
+Patienten) bildete den letzten Punkt. Jedes Modell wurde an den 30
+Testpatienten geprüft (mittlerer DSC pro CBCT auf den fünf medialen Schichten).
+An diese Punkte wurde je Organ, für alle Testpatienten und für die ohne
+Hüftendoprothese, ein inverses Potenzgesetz $\mathrm{DSC}(n) = a - b\,n^{-c}$
+angepasst, die übliche Form von Lernkurven neuronaler Netze
+\citep{hestness2017}, und bis 300 Patienten extrapoliert. 95-\%-Intervalle
+wurden durch Ziehen der Testpatienten mit Zurücklegen (2\,000
+Bootstrap-Stichproben) und erneute Anpassung bestimmt.
+
+\section{Statistische Auswertung}
+\label{sec:statistics}
+Die Auswertungen erfolgten in Python 3.14 mit NumPy 2.5, SciPy 1.18 und pandas
+3.1. Die Ausgewogenheit des Organvolumens zwischen Trainings- und Testpatienten
+wurde mit zweiseitigen t-Tests für unabhängige Stichproben auf
+Patientenmittelwerten geprüft. Die
+Segmentierungsmetriken wurden pro Bild berechnet, über die fünf Schichten eines
+CBCT gemittelt und als Mittelwert $\pm$ Standardabweichung über die CBCTs
+zusammengefasst, beim 2D-U-Net zusätzlich pro Bild als Mittelwert $\pm$
+Standardabweichung und Median mit Interquartilsabstand, für alle Testbilder
+und getrennt für CBCTs ohne und mit Hüftendoprothese. Modelle wurden mit dem zweiseitigen
+Wilcoxon-Vorzeichen-Rang-Test auf Patientenmittelwerten verglichen; das
+Signifikanzniveau betrug $\alpha = 0,05$.

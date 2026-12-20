@@ -1,0 +1,99 @@
+% =====================================================================
+% Anhang: Anlagen, danach die Teile, die PromO Anlage 5 zuletzt nennt:
+% Erklärung über die eigenständige Abfassung (Anlage 4), Lebenslauf,
+% Publikationen, Danksagung.
+% =====================================================================
+\appendix
+\chapter{Anlagen}
+\label{ch:appendix}
+
+\section{Trainingskonfiguration und Hyperparameter}
+Bilder und Masken wurden als PyTorch-Tensoren in einer eigenen Datensatzklasse im
+Arbeitsspeicher gehalten und mit einem \texttt{DataLoader} geladen (Batchgröße 8,
+in jeder Epoche neu gemischt, 4 Worker-Prozesse, gepinnter Speicher). In jeder
+Iteration wurde ein Batch auf die Grafikkarte übertragen, der Verlust mit
+automatischer Mixed-Precision-Arithmetik berechnet und rückpropagiert, und die
+Gewichte wurden mit Adam aktualisiert. Die Gewichte wurden mit den
+PyTorch-Standardwerten initialisiert; die Zufallsstartwerte von Python, NumPy
+und PyTorch waren auf 42 gesetzt. Software: Python 3.14, PyTorch 2.11 mit CUDA
+12.8, NumPy 2.5, SciPy 1.18 (Distanztransformationen für die
+Oberflächendistanzen), pandas 3.1, pydicom 3.0, scikit-image 0.26, nnU-Net
+2.9.0; Betriebssystem Ubuntu Linux 26.10.
+
+\section{Software und Verfügbarkeit des Codes}
+Die Software für Datenextraktion, Datenbankspeicherung, Durchsicht und
+Modelltraining ist unter \citep{rhone_repo} verfügbar.
+\draft Das Repository enthält: \texttt{sqlite\_dicom2.py}, das die
+DICOM-CBCT-Serien und RT-Strukturdatensätze liest, die sagittalen Schichten
+extrahiert, die binären Masken erzeugt und in eine SQLite-Datenbank schreibt;
+\texttt{sqlite\_viewer.py}, ein Betrachter zur Durchsicht und Bereinigung der
+Datenbankeinträge; sowie die Trainings- und Auswertungsnotebooks. Die für diese
+Arbeit verwendete Version ist \checkme{Commit-Hash oder Release-Tag}. Alle
+Komponenten sind quelloffen und laufen auf einem handelsüblichen Desktop-PC.
+
+\section{Weitere Abbildungen}
+\figidea{Beste und schlechteste Fälle in voller Größe}{Die CBCT-Schichten der
+besten und schlechtesten Testpatienten je Organ in voller Größe, zwei pro
+Seite, damit Details sichtbar werden, die die $6\times3$-Raster verkleinern.}
+
+\section{Ethikvotum}
+\checkme{Das Ethikvotum (UID 096/24-ek) beifügen, falls die Fakultät dies
+verlangt.}
+
+\setcounter{nappx}{\value{section}}
+
+% ---------------------------------------------------------------------
+\chapter*{Erklärung über die eigenständige Abfassung der Arbeit}
+\addcontentsline{toc}{chapter}{Erklärung über die eigenständige Abfassung der Arbeit}
+% Wortlaut nach PromO Medizin Anlage 4 (Fassung 01.10.2017). Vor dem Druck
+% mit der aktuellen Fassung abgleichen.
+Hiermit erkläre ich, dass ich die vorliegende Arbeit selbstständig und ohne
+unzulässige Hilfe oder Benutzung anderer als der angegebenen Hilfsmittel
+angefertigt habe. Ich versichere, dass Dritte von mir weder unmittelbar noch
+mittelbar eine Vergütung oder geldwerte Leistungen für Arbeiten erhalten
+haben, die im Zusammenhang mit dem Inhalt der vorgelegten Dissertation stehen,
+und dass die vorgelegte Arbeit weder im Inland noch im Ausland in gleicher oder
+ähnlicher Form einer anderen Prüfungsbehörde zum Zweck einer Promotion
+oder eines anderen Prüfungsverfahrens vorgelegt wurde. Alles aus anderen
+Quellen und von anderen Personen übernommene Material, das in der Arbeit
+verwendet wurde oder auf das direkt Bezug genommen wird, wurde als solches
+kenntlich gemacht. Insbesondere wurden alle Personen genannt, die direkt an der
+Entstehung der vorliegenden Arbeit beteiligt waren. Die aktuellen gesetzlichen
+Vorgaben in Bezug auf die Zulassung der klinischen Studien, die Bestimmungen des
+Tierschutzgesetzes, die Bestimmungen des Gentechnikgesetzes und die allgemeinen
+Datenschutzbestimmungen wurden eingehalten. Ich versichere, dass ich die
+Regelungen der Satzung der Universität Leipzig zur Sicherung guter
+wissenschaftlicher Praxis kenne und eingehalten habe.
+
+\vspace{2cm}
+\noindent\rule{5cm}{0.4pt}\hfill\rule{5cm}{0.4pt}\\
+Datum\hfill Unterschrift
+
+\writehere{Viele Fakultäten verlangen inzwischen zusätzlich eine Erklärung zur
+Nutzung von KI-Werkzeugen (z.\,B.\ für sprachliche Überarbeitung oder Code). Beim
+Promotionsbüro nachfragen und hier ergänzen, falls erforderlich.}
+
+% ---------------------------------------------------------------------
+\chapter*{Lebenslauf}
+\addcontentsline{toc}{chapter}{Lebenslauf}
+\writehere{Tabellarischer Lebenslauf. Hinweis: In der online veröffentlichten
+Fassung der Arbeit entfällt der Lebenslauf meist aus Datenschutzgründen.}
+
+\chapter*{Publikationen}
+\addcontentsline{toc}{chapter}{Publikationen}
+\writehere{Rhone P, Spautz S, Schlamann A, Kuhnt T, Nägler F.
+\emph{AI-based IGRT with 2D Image-Guided Evaluation of Rectum and Bladder in
+kV-CBCTs for Definitive Radiotherapy in Prostate Cancer}. 2025 bei Physics and
+Imaging in Radiation Oncology eingereicht, nicht angenommen; überarbeitete
+Fassung in Vorbereitung \checkme{Status aktualisieren}. Auch Kongressbeiträge und
+Poster aufführen.}
+
+\chapter*{Danksagung}
+\addcontentsline{toc}{chapter}{Danksagung}
+Ich danke Herrn Prof.\ Dr.\ med.\ Thomas Kuhnt für die Betreuung dieser Arbeit,
+Frau Dr.\ med.\ Franziska Nägler, Frau Dr.\ med.\ Annika Schlamann und Frau
+Saskia Spautz, M.Sc., sowie dem Team der Klinik und Poliklinik für
+Strahlentherapie des Universitätsklinikums Leipzig für ihre Unterstützung.
+Mein besonderer Dank gilt meiner Frau Christine und unseren Kindern Raphael,
+Linus, Hannah, Teddy und Quentin für ihre Geduld und Unterstützung während
+dieses Projekts.

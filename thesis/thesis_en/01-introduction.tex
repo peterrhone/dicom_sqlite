@@ -1,0 +1,552 @@
+% =====================================================================
+% Chapter 1: Introduction (Einfuehrung)
+% Paragraphs marked "draft" in the margin were written as filler for you
+% to review. Red [CHECK] = verify; red [cite] = reference still missing.
+% =====================================================================
+\chapter{Introduction}
+\label{ch:introduction}
+
+\section{Epidemiology and Clinical Significance of Prostate Cancer}
+\label{sec:epidemiology}
+
+% --- Your existing text, kept as written --------------------------------
+Prostate cancer represents one of the most significant health challenges facing
+men worldwide, establishing itself as the second most commonly diagnosed cancer
+and the fifth leading cause of cancer-related deaths among men globally
+\cite{rawla2019epidemiology}. The incidence of prostate cancer demonstrates
+considerable geographical variation, with higher rates observed in developed
+countries, particularly in North America and Western Europe, while Asian and
+African nations report comparatively lower incidence rates
+\cite{center2022cancer}. This disparity has been attributed to multiple factors,
+including differences in screening practices, genetic predisposition, lifestyle
+factors, and environmental influences.
+
+The clinical significance of prostate cancer extends beyond its mortality
+statistics. As men age, the likelihood of developing prostate cancer increases
+substantially, with approximately 60\% of cases diagnosed in men over 65 years
+of age \cite{siegel2023cancer}. The natural history of prostate cancer is
+remarkably heterogeneous, ranging from indolent tumors that may never cause
+clinical problems during a patient's lifetime to aggressive forms that progress
+rapidly and metastasize to distant sites, particularly bone
+\cite{klotz2010long}. This clinical spectrum presents substantial challenges in
+disease management, requiring careful consideration of treatment approaches that
+balance potential benefits against quality of life implications.
+
+The economic burden of prostate cancer on healthcare systems is substantial,
+encompassing costs associated with screening, diagnosis, treatment, and
+long-term follow-up care. Additionally, the psychosocial impact on patients and
+their families cannot be underestimated, as treatment-related side effects,
+particularly urinary incontinence and erectile dysfunction, significantly affect
+quality of life \cite{sanda2008quality}. As our understanding of prostate cancer
+biology continues to evolve, so too does our approach to personalized medicine,
+with emerging biomarkers and genetic testing offering the potential for more
+tailored treatment strategies based on individual risk profiles
+\cite{tomlins2016integrative}.
+% -------------------------------------------------------------------------
+
+In Germany, prostate cancer is the most frequently diagnosed cancer in men. In
+2023, 79{,}610 men were newly diagnosed, about 29\,\% of the 276{,}400 cancers
+diagnosed in men, which corresponds to an age-standardised incidence of 114.7
+per 100{,}000 (old European standard). The median age at diagnosis was 71
+years, and the lifetime risk of a man developing prostate cancer is 14.2\,\%.
+In the same year, 15{,}196 men died of the disease. The relative survival is
+92\,\% after five and 89\,\% after ten years, and about two thirds of the
+tumours are diagnosed at an early stage (UICC I/II) \citep{zfkd2025,krebsdaten2026}.
+Localised tumours are classified into risk groups according to clinical stage,
+PSA level and Gleason score (ISUP grade group); this classification guides the
+choice between active surveillance, radical prostatectomy and radiotherapy
+\citep{s3prostata2025}. The patients studied in this work belong to the low- and
+intermediate-risk groups (Section~\ref{sec:cohort}).
+
+\section{Definitive Radiotherapy of Localised Prostate Cancer}
+\label{sec:rt-concepts}
+
+\draft For low- and intermediate-risk prostate cancer, definitive external beam
+radiotherapy is an established curative alternative to radical prostatectomy
+\citep{s3prostata2025}. It can be delivered with conventional fractionation,
+moderate hypofractionation or ultrahypofractionation
+\citep{numakura2023,junius2007,dimuzio2009}. Because prostate cancer is thought
+to have a low $\alpha/\beta$ ratio, larger doses per fraction are biologically
+efficient. Large randomised trials showed that moderately hypofractionated
+schedules of 20 fractions are non-inferior to conventional schedules of 37--39
+fractions without an increase in late toxicity \citep{dearnaley2016,catton2017}.
+Hypofractionation also shortens overall treatment time and frees machine
+capacity, which matters most where radiotherapy capacity is scarce
+\citep{abdelwahab2024}.
+
+For more aggressive localised disease (intermediate and high risk) and for
+locally advanced disease, radiotherapy is combined with hormone therapy, i.e.\
+androgen deprivation therapy (ADT) for a limited period, shorter for
+intermediate risk and longer for high-risk and locally advanced tumours
+\citep{s3prostata2025}. Low-risk patients receive radiotherapy alone.
+
+In the regimen studied here, 25 fractions with a simultaneous integrated boost
+(SIB) deliver 58\,Gy to PTV1 (2.32\,Gy per fraction) and 68\,Gy to PTV2
+(2.72\,Gy per fraction) using volumetric modulated arc therapy (VMAT).
+
+\draft VMAT shapes the high-dose region closely around the target by
+continuously modulating gantry speed, dose rate and multileaf collimator
+positions during one or more arcs. The resulting dose distribution falls off
+steeply within a few millimetres of the planning target volume. This is the
+reason VMAT can spare bladder and rectum, and at the same time the reason why
+small daily changes in organ position or filling matter: an organ that moves a
+few millimetres towards the target moves into the high-dose gradient. With an
+SIB, two or more dose levels are delivered in the same fraction, so that no
+separate boost series is needed: the high-risk region, for example the
+prostate, receives the higher dose, and a region at lower risk, for example the
+local lymphatics, receives the lower dose. In the cohort studied here, the
+lymphatics were not irradiated; following the convention of the treating
+department, PTV1 (prostate and seminal vesicle base) received the lower and
+PTV2 (prostate) the higher dose (Section~\ref{sec:treatment}).
+
+Figure~\ref{fig:sib-dose} shows such a plan with a lymphatic SIB: the high dose
+covers the prostate and seminal vesicles, the lower dose the elective lymph
+nodes, and the steep dose fall-off runs through the bladder and the anterior
+rectal wall.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{external/schaldemose2025_fig1.jpg}
+\caption{Example of a prostate radiotherapy plan with a simultaneous
+integrated boost: 56\,Gy to the elective lymph nodes and 78\,Gy to the prostate
+and seminal vesicles, shown in (A) transversal, (B) sagittal and (C) coronal
+sections as a dose colour wash with target volumes and organs at risk. This is
+not a plan from the cohort of this work, whose regimen is 58/68\,Gy without
+lymphatics. Reproduced from \citet[Figure~1]{schaldemose2025}, licensed under
+CC BY 4.0 (\url{https://creativecommons.org/licenses/by/4.0/}); unchanged.}
+\label{fig:sib-dose}
+\end{figure}
+
+\section{Organs at Risk and Interfractional Variability}
+\label{sec:variability}
+
+Bladder and rectum lie directly adjacent to the prostate
+(Figure~\ref{fig:anatomy}). Their filling changes from day to day despite
+drinking and bowel protocols (Figure~\ref{fig:filling}). A small bladder pulls more bladder wall into the
+high-dose region; a distended or gas-filled rectum pushes the prostate
+anteriorly and increases the rectal volume exposed to high dose
+\citep{devlin2020}. Dose-volume constraints such as those of QUANTEC
+\citep{quantec} are defined on the planning CT, so a filling state that differs
+from the plan can violate them unnoticed.
+
+\draft Devlin et al.\ delineated bladder and rectum retrospectively on 205
+pre-treatment CBCTs of prostate patients and found that the dose actually
+received by both organs was higher than planned at most dose levels, with a
+significant share of fractions failing rectal and bladder constraints
+\citep{devlin2020}. Knowledge-based planning studies show that the volume of
+bladder and rectum lying within the treatment fields is the strongest
+predictor of their dose \citep{wall2018}. The filling state on the day of
+treatment is therefore not a cosmetic detail but a determinant of toxicity.
+Rectal dose is associated with late rectal bleeding and proctitis; the volume
+of rectum receiving 60\,Gy or more is consistently related to the risk of grade
+$\geq 2$ rectal toxicity \citep{michalski2010}. For the bladder, urinary
+frequency, urgency and haematuria occur, but a dose--volume relationship for
+late genitourinary toxicity after prostate radiotherapy has not been firmly
+established, partly because the bladder changes its shape and position during
+the course of treatment \citep{viswanathan2010}. Table~\ref{tab:constraints}
+lists the constraints that QUANTEC recommends for conventional fractionation.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Dose--volume constraints for rectum and bladder recommended by
+QUANTEC for conventionally fractionated (1.8--2\,Gy) radiotherapy of the
+prostate. $V_x$: percentage of the organ volume receiving at least $x$\,Gy. For
+hypofractionated regimens such as the one studied here (2.32/2.72\,Gy per
+fraction), the dose levels must be converted, e.g.\ to EQD2, or replaced by
+regimen-specific constraints.}
+\label{tab:constraints}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Organ & Constraint & Source \\
+\midrule
+Rectum & $V_{50} < 50\,\%$, $V_{60} < 35\,\%$, $V_{65} < 25\,\%$, & \citet{michalski2010} \\
+ & $V_{70} < 20\,\%$, $V_{75} < 15\,\%$ & \\
+Bladder & $V_{65} \leq 50\,\%$, $V_{70} \leq 35\,\%$, $V_{75} \leq 25\,\%$, & \citet{viswanathan2010}, \\
+ & $V_{80} \leq 15\,\%$ & after RTOG 0415 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{Risk_organs_in_sagittal_midline.png}
+\caption{Medial sagittal kV-CBCT slice of a patient from the study cohort (left)
+with bladder (yellow), rectum (blue) and prostate (red) contours (right). The
+three organs lie within a few millimetres of each other.}
+\label{fig:anatomy}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{comparison/filling_variation.png}
+\caption{Medial sagittal CBCT slice of the same patient (P059) in two fractions
+of the cohort, with the reference contours of bladder (yellow) and rectum
+(blue); cranial is at the top, anterior on the right. Left: full bladder and
+rectum without gas. Right: half the bladder volume and a gas-filled, distended
+rectum (dark lumen), which pushes the anterior rectal wall towards the
+prostate. The volumes are those of the 3D reference contours. Of all 787 CBCTs,
+this pair showed the largest combined change in bladder volume and rectal gas.}
+\label{fig:filling}
+\end{figure}
+
+\section{Image-Guided Radiotherapy: Methods and Limitations}
+\label{sec:igrt}
+
+\draft Image-guided radiotherapy (IGRT) verifies the position of target and
+organs at risk before each fraction \citep{kupelian2007,wang2022}. The options
+form a ladder of increasing information and cost: planar kV or MV images show
+bony anatomy only; implanted gold markers make the prostate itself visible on
+planar images; electromagnetic transponders track the prostate continuously
+\citep{kupelian2007}; kV-CBCT shows soft tissue in three dimensions; and
+MR-guided radiotherapy offers the best soft-tissue contrast \citep{dang2018}.
+Only volumetric imaging (CBCT or MRI) shows the filling of bladder and rectum.
+
+Online adaptive radiotherapy re-contours and re-plans on the daily image. It
+addresses filling changes directly but requires additional time and a
+radiation oncologist and medical physicist at the machine. Reported times for
+CBCT-based online adaptation of prostate treatments are about 17--19 minutes
+per fraction on average, with a range of roughly 11 to 35 minutes
+\citep{byrne2022,zwart2022}. In high-throughput departments it is therefore
+often replaced by an offline review, in which deviations are only recognised
+after the fraction has been delivered. Figure~\ref{fig:igrt-workflows} compares these
+workflows with the quick check proposed in this work.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\footnotesize, node distance=5mm,
+  every node/.append style={execute at begin node={\hyphenpenalty=10000}},
+  s/.style={draw, rounded corners, align=center, text width=27mm, minimum height=10mm, fill=black!3},
+  w/.style={s, fill=red!8}, g/.style={s, fill=green!8},
+  lane/.style={font=\small\bfseries, anchor=south west, inner sep=0pt},
+  t/.style={font=\footnotesize\itshape, anchor=north east, inner sep=0pt},
+  arr/.style={-{Stealth[length=1.8mm]}}]
+\def\W{14.3}
+% lane 1
+\node[s, anchor=north west] (a1) at (0,-0.2) {CBCT};
+\node[s, right=of a1] (a2) {Couch shift; filling judged by eye};
+\node[g, right=of a2] (a3) {Treat};
+\node[lane] at (0,0) {Standard IGRT}; \node[t] at (\W,-1.75) {no extra time; standard linac};
+\draw[arr] (a1)--(a2); \draw[arr] (a2)--(a3);
+% lane 2
+\node[s, anchor=north west] (b1) at (0,-2.9) {CBCT};
+\node[s, right=of b1] (b2) {Re-contour and re-plan};
+\node[s, right=of b2] (b3) {Physician and physics check};
+\node[g, right=of b3] (b4) {Treat};
+\node[lane] at (0,-2.7) {Online adaptive radiotherapy}; \node[t] at (\W,-4.45) {17--19\,min on average; dedicated team and platform};
+\draw[arr] (b1)--(b2); \draw[arr] (b2)--(b3); \draw[arr] (b3)--(b4);
+% lane 3
+\node[s, anchor=north west] (c1) at (0,-5.75) {CBCT};
+\node[s, right=of c1] (c2) {Import CBCT, segment, compare};
+\node[g, right=of c2] (c3) {Couch shift, treat};
+\node[w, right=of c3] (c4) {Patient drinks and waits 15--20\,min, new CBCT};
+\node[lane] at (0,-5.4) {Proposed quick check (this work)}; \node[t] at (\W,-7.75) {about 1--2\,min; PC next to the console};
+\draw[arr] (c1)--(c2); \draw[arr] (c2)--node[above]{ok}(c3);
+\draw[arr] (c2.south) -- ++(0,-3mm) -| node[pos=0.25, below]{warning} (c4.south);
+\draw[black!25] (0,-2.25) -- (\W,-2.25); \draw[black!25] (0,-4.95) -- (\W,-4.95);
+\end{tikzpicture}
+\caption{Three IGRT workflows for one fraction. Standard IGRT corrects the position but judges bladder and rectum filling only by eye. Online adaptive radiotherapy re-plans on the daily anatomy and takes about 17--19\,min on average \citep{byrne2022,zwart2022}. The quick check proposed here adds about 1--2\,min for import, inference (Section~\ref{sec:runtime}) and comparison; only after a warning does the patient drink, wait 15--20\,min and receive a new CBCT. Times other than those for online adaptation are estimates.}
+\label{fig:igrt-workflows}
+\end{figure}
+
+\section{Cost and Availability of Commercial AI Segmentation and Adaptive Software}
+\label{sec:cost}
+
+\draft Radiotherapy is needed by roughly half of all cancer patients, yet
+access to it is very unevenly distributed. The 2015 \emph{Lancet Oncology}
+Commission quantified the shortfall in low- and middle-income countries and
+estimated the cost of closing it by 2035 at US\$96.8--184.0 billion
+\citep{atun2015}. Its 2024 successor found that the gap in machines between
+high-income countries and low- and middle-income countries persists, and named
+the shortage of trained staff as a second major limiting factor
+\citep{abdelwahab2024}. Linacs in these settings also suffer more downtime,
+with failure rates in several subsystems more than twice as high as in a
+high-income centre, and high servicing costs \citep{wroe2020,ige2021}.
+Any additional cost per patient or per year competes directly with basic
+access to treatment.
+
+\draft The relevant comparison for this work is not the price of a linac but
+the price of the commercial software that performs automatic segmentation or
+plan adaptation. Two kinds of product exist:
+
+\begin{enumerate}
+\item \textbf{AI auto-contouring software} is typically sold as a licensed add-on, either
+as a fixed annual fee or per patient \citep{doolan2023}. In its 2023 early value
+assessment of nine such products (from Siemens Healthineers, TheraPanacea,
+Mirada Medical, Carina Medical, Limbus AI, MIM Software, Philips, MVision AI and
+RaySearch), NICE reported costs of \pounds4 to \pounds50 per treatment plan,
+including software and associated costs such as staff training
+\citep{nice2023hte11}. These products are designed to contour the planning CT
+once per patient, not the daily CBCT before every fraction; vendors do not
+publish their list prices.
+\item \textbf{Online adaptive radiotherapy} (automatic re-contouring and
+re-planning on the daily image) is offered in two ways. Some vendors sell it
+with a dedicated new machine: Varian's Ethos runs on its own ring-gantry
+platform, where the adaptive software is part of the purchase
+\citep{sor2021ethos}, Elekta's Evo is a new CT-linac launched in 2024
+\citep{elekta2024evo}, and MR-guided adaptation requires an MR-linac. Others
+offer it as a software upgrade for installed linacs: Elekta ONE Online can be
+added to existing Versa HD and Evo machines \citep{elektaone}, and in 2026 the
+first online adaptive treatment on a Varian TrueBeam was performed with the
+third-party planning and oncology information systems RayStation and RayCare
+\citep{raysearch2026}. Prices for these software upgrades are not published
+but are typically substantial. For the Elekta Unity MR-linac, a Canadian
+health technology assessment reported an acquisition cost of CAD\,8--11
+million and a ten-year incremental cost over a conventional linac of
+CAD\,11.7--20.1 million \citep{suarthana2021}; MR-linacs are estimated to cost
+two to four times as much as a CBCT-equipped linac \citep{alongi2025}.
+Whichever route is chosen, each adaptive fraction takes 17--19 minutes on
+average with a physician and physicist present \citep{byrne2022,zwart2022}.
+\end{enumerate}
+
+\draft By contrast, the method developed in this thesis needs no licence and
+no new machine. It runs on a standard consumer PC: the inference times in
+Section~\ref{sec:runtime} were measured on a desktop PC with an NVIDIA GeForce
+RTX 3090; such a PC costs about US\$3{,}000--5{,}000 (Table~\ref{tab:costs}), and
+the final model was trained on the same PC. Other consumer cards with 24\,GB
+of memory could be used instead and would be expected to perform similarly; an
+example is the AMD Radeon RX 7900 XTX, which PyTorch supports through ROCm and
+which was offered for about US\$1{,}200 in December 2026 \citep{gpupoet2026}.
+All software is open source, there is no per-patient fee, and the method uses
+only the CBCT images that existing linacs already produce.
+
+The same hardware is not limited to the quick check described here. A full 3D
+contouring pipeline, for example the nnU-Net 3D models evaluated in this work,
+which segment the whole CBCT volume in 3--20\,s on the GPU
+(Section~\ref{sec:runtime}), could be run on it as well and would provide a
+function similar to that of the commercial auto-contouring products. Such a PC
+could be connected to any linac with CBCT imaging without upgrading the linac,
+provided the CBCT images can be exported in DICOM format. The CBCT systems in
+common use store and send their images as DICOM, but sending them to an
+additional computer may require configuration by the vendor or the local IT
+department. For illustration: a department planning 1{,}000
+courses per year would pay roughly \pounds4{,}000--50{,}000 \emph{every year}
+for a commercial contouring licence at the NICE price range, against a one-off,
+low hardware cost for the approach presented here. The two tools do different
+jobs: commercial tools contour the planning CT in 3D, whereas this tool checks
+the daily filling on CBCT in 2D. For patient safety, however, the daily check
+covers a good part of what matters at the treatment machine, namely whether
+bladder and rectum are in the expected state before each fraction.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}p{4.6cm}p{4.4cm}p{4.2cm}@{}}
+\toprule
+\textbf{Solution} & \textbf{Cost model and approximate cost} & \textbf{Source} \\
+\midrule
+Commercial AI auto-contouring (planning CT) & licence add-on, annual or per patient; \pounds4--50 per plan & \citet{nice2023hte11,doolan2023} \\
+Online adaptive RT on a dedicated new machine (Ethos, Evo) & new linac incl.\ software; price not published & \citet{sor2021ethos,elekta2024evo} \\
+Online adaptive RT as upgrade of installed linacs (Elekta ONE Online; RayStation/RayCare on TrueBeam) & software upgrade; price not published & \citet{elektaone,raysearch2026} \\
+MR-guided online adaptive RT (Unity) & new MR-linac; CAD\,8--11\,million & \citet{suarthana2021} \\
+Online adaptive fraction & 17--19\,min, physician + physicist & \citet{byrne2022,zwart2022} \\
+\midrule
+This work & one-off: consumer PC with RTX 3090, $\approx$\,US\$3{,}000--5{,}000; open source, no per-patient fee & own purchase \\
+\bottomrule
+\end{tabular}
+\caption{Cost models of commercial segmentation and adaptive solutions compared
+with the approach of this work. Prices vary by country, configuration and
+contract; vendors do not publish list prices.}
+\label{tab:costs}
+\end{table}
+
+\section{Role of kV-CBCT in Daily Routine}
+\label{sec:cbct-routine}
+
+At the Department of Radiation Oncology, Leipzig University Hospital, kV-CBCT
+(PaxScan 4030CB, Varian) is acquired with online set-up correction for at least
+the first five fractions and weekly thereafter. The CBCT is used to judge
+prostate position and the filling state of bladder and rectum visually.
+
+\draft In practice, the radiation therapy technologist (RTT) at the console, a
+technical staff member and not the physician, registers the
+CBCT to the planning CT, applies the couch correction and decides whether the
+bladder and rectum look acceptable. If the bladder is clearly too small or the
+rectum distended by gas or stool, the patient is taken off the couch to drink
+or to empty the rectum, and the CBCT is repeated. This judgement is
+subjective, depends on the experience of the operator and is made under time
+pressure.
+
+\draft kV-CBCT images are noisier than the planning CT and contain more scatter
+and artefacts from gas and motion; soft-tissue contrast between prostate,
+bladder wall and rectum is limited. Automatic segmentation on CBCT is therefore
+harder than on CT, and models trained on CT perform worse on CBCT than models
+trained on CBCT itself \citep{radici2024}.
+
+\section{Manual and Semi-Automatic Contouring}
+\label{sec:manual-contouring}
+
+\draft Manual delineation of organs at risk is time-consuming and subject to
+inter-observer variability \citep{isaksson2023}. Commercial deep-learning
+auto-contouring tools for planning CT are now widely available. In one
+evaluation of such a tool on CT, bladder contours reached a mean DSC of 0.94
+and rectum contours 0.81, and pelvic contouring time was reduced by 83\,\%
+\citep{madurobustos2023}; in another, rectum contours still required editing in
+all cases and bladder contours in 60\,\% \citep{hu2023}. These tools are
+designed for treatment planning on CT and are typically sold as licensed add-ons.
+
+\section{Deep Learning for Medical Image Segmentation}
+\label{sec:deep-learning}
+
+\draft Convolutional neural networks (CNNs) learn image features directly from
+annotated examples rather than from hand-crafted rules
+\citep{litjens2017,yamashita2018}. A convolutional layer slides small filters
+(for example $3\times3$ pixels; Figure~\ref{fig:convolution}) across the image and produces feature maps that
+respond to edges, textures and, in deeper layers, to more complex shapes.
+Pooling layers reduce the image size so that later layers see a larger context.
+The filter weights are adjusted during training by backpropagation so that the
+network's output matches the ground truth as closely as possible.
+
+For segmentation, the U-Net \citep{ronneberger2015} combines a contracting
+encoder with an expanding decoder; skip connections pass high-resolution
+features from encoder to decoder so that organ boundaries are preserved.
+\draft The U-Net was designed for small biomedical datasets and remains the
+basis of most medical segmentation models. Variants include 3D U-Nets, residual
+and attention U-Nets and transformer-based architectures \citep{rayed2024}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{comparison/convolution_schematic.png}
+\caption{Principle of a convolutional layer, shown on a toy example (not
+patient data). (a) An $8\times8$ input image with a bright ``organ''; the
+orange frame marks the $3\times3$ region currently under the kernel. (b) A
+$3\times3$ kernel; here a fixed edge filter, whereas in a CNN the weights are
+learned during training. (c) The feature map: each value is the sum of the nine
+products of kernel and image values under it and is high at the organ's edge.
+(d) After further layers and training, the network outputs a segmentation mask.}
+\label{fig:convolution}
+\end{figure}
+
+\section{AI Segmentation of Bladder and Rectum on CBCT}
+\label{sec:related-work}
+
+\draft Radici et al.\ evaluated a commercial deep-learning auto-segmentation
+software on CBCT images of ten prostate patients against consensus contours of
+four radiation oncologists \citep{radici2024}. With the CBCT-trained model they
+obtained a DSC of $0.90 \pm 0.06$ for the bladder and $0.86 \pm 0.05$ for the
+rectum; the CT-trained model was slightly worse. Earlier studies summarised by
+the same authors report DSCs of about 0.87--0.93 for the bladder and 0.81--0.87
+for the rectum on CBCT. All of
+these are 3D approaches built for full re-contouring in adaptive workflows.
+Whole-body CT tools such as TotalSegmentator \citep{wasserthal2023} are trained
+on diagnostic CT and not designed for CBCT.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabular}{@{}llllll@{}}
+\toprule
+\textbf{Study} & \textbf{Image} & \textbf{Organs} & \textbf{Model} &
+\textbf{Dim.} & \textbf{DSC} \\
+\midrule
+Radici et al.\ 2024 & CBCT & B, R, P, SV & commercial DL & 3D & B 0.90, R 0.86 \\
+Maduro Bustos et al.\ 2023 & CT & pelvic OARs & commercial DL & 3D & B 0.94, R 0.81 \\
+Hu et al.\ 2023 & CT & pelvic OARs & commercial DL & 3D & B 0.90, R 0.72 \\
+Isaksson et al.\ 2023 & MRI & P & 6 methods & 2D/3D & P 0.91 (best) \\
+\textbf{This work} & kV-CBCT & B, R & 2D U-Net & 2D & B 0.87, R 0.77 \\
+\textbf{This work} & kV-CBCT & B, R & nnU-Net 2D & 2D & B 0.92, R 0.84 \\
+\textbf{This work} & kV-CBCT & B, R & nnU-Net 3D & 3D & B 0.93, R 0.84 \\
+\bottomrule
+\end{tabular}
+\caption{Published work on automatic pelvic segmentation (B = bladder,
+R = rectum, P = prostate, SV = seminal vesicles). For this work, the mean DSC
+per CBCT on the five medial sagittal slices is given for all three models
+(Section~\ref{sec:cmp-results}); a per-slice 2D DSC is not directly comparable
+with a volumetric 3D DSC.}
+\label{tab:related-work}
+\end{table}
+
+\section{2D versus 3D Approaches}
+\label{sec:2d-vs-3d}
+
+\draft 3D networks use the full volumetric context, but they need more GPU
+memory, more annotated volumes and longer training and inference. 2D networks
+treat each slice independently; they can be trained on smaller datasets and on
+consumer hardware, at the cost of losing information between slices. The
+self-configuring nnU-Net framework \citep{isensee2021nnunet} automatically
+adapts preprocessing, architecture and training to a dataset and is a strong
+baseline in segmentation challenges \citep{antonelli2022}; its 3D
+configurations, however, need several hours of training per model and
+considerably longer inference than a small 2D network. In this work, nnU-Net
+serves as the reference against which the simple 2D approach is measured.
+
+\draft For the narrow question asked here, whether bladder and rectum filling
+look acceptable before the beam is switched on, a full 3D contour is not
+necessary. The medial sagittal plane is the view in which RTTs
+already judge filling, because it shows bladder, prostate and rectum together.
+A few sagittal slices through the midline therefore contain most of the
+clinically relevant information and can be processed in a fraction of the time
+of a full volume.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{comparison/five_slices.png}
+\caption{The 2D input of this work for one CBCT of a patient with median
+bladder and rectum volume (P123, fraction~5). Left: axial slice with the
+positions of the five sagittal planes; right: the five medial sagittal slices
+($-4.5$ to $+4.5$\,mm) with the reference contours of bladder (yellow) and
+rectum (blue). Cranial is at the top, anterior on the right.}
+\label{fig:five-slices}
+\end{figure}
+
+\IfFileExists{figures/external/slicer_3d_P123_05.png}{%
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{external/slicer_3d_P123_05.png}
+\caption{The same CBCT as a 3D surface rendering of the reference contours
+(bladder yellow, rectum blue), created in 3D Slicer. A 3D network has to
+process this whole volume; the 2D approach uses only the five slices of
+Figure~\ref{fig:five-slices}.}
+\label{fig:slicer-3d}
+\end{figure}}{\checkme{3D Slicer screenshot of P123, fraction 5, goes here}}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabular}{@{}p{2.6cm}p{5.6cm}p{5.6cm}@{}}
+\toprule
+ & \textbf{2D, a few sagittal slices} & \textbf{3D, whole volume} \\
+\midrule
+Training data & every slice is a sample; works with a few hundred CBCTs & needs many contoured volumes \\
+GPU memory & small (one $88\times512$ image) & large; volumes are cut into patches \\
+Training time & about 1.5 hours on a consumer GPU & several hours to days \\
+Inference & well under one second & seconds to tens of seconds \\
+Context & no information between slices & full spatial context, smooth 3D contours \\
+Output & area on the midline; volume only estimated & true organ volume and shape \\
+Use & quick check of filling before beam-on & planning, dose accumulation, adaptive re-planning \\
+\bottomrule
+\end{tabular}
+\caption{Advantages and disadvantages of the 2D and 3D approaches for CBCT
+segmentation.}
+\label{tab:2d-vs-3d}
+\end{table}
+
+\draft A few slices do not give the organ volume directly. Because the bladder
+area on the medial slices follows its volume closely, a simple linear formula
+derived in this work estimates the bladder volume from the area with a median
+error of about 10\,\% (Sections~\ref{sec:area-volume-methods}
+and~\ref{sec:area-volume}); for the rectum the relationship is much weaker.
+
+\section{Research Gap}
+\label{sec:gap}
+
+\draft Existing AI segmentation for prostate radiotherapy targets full 3D
+contouring for treatment planning or online adaptation. These solutions are
+proprietary and licensed, and often bound to newer machine generations; they are
+beyond the reach of many departments, particularly in low- and middle-income
+countries and on older linacs. What is missing is a deliberately simple,
+``quick and dirty'' tool that answers only one question, in seconds and on
+cheap hardware: \emph{are bladder and rectum filled and positioned acceptably
+for today's fraction, or should the operator intervene before delivery?}
+A literature search in PubMed (December 2026; bladder or rectum, CBCT, deep
+learning, filling or volume, prostate) found no such tool. Published work uses
+CBCT auto-contours retrospectively to reconstruct the delivered dose
+\citep{smith2025,prunaretty2026}, to decide on adaptive re-planning after
+synthetic-CT generation \citep{wan2023}, or to predict positioning problems from
+the rectal volume \citep{kedves2026}. Smith et al.\ showed that visual
+decision trees at the console flagged only 23 of 59 under-filled bladders and
+called for automated tools \citep{smith2025}; Kedves et al.\ state that no AI
+tool exists that assesses the rectal volume before treatment
+\citep{kedves2026}. An automated check that measures the bladder on every CBCT
+could potentially catch most of the under-filled bladders that a visual check
+misses \citep{smith2025}; whether it does has to be shown prospectively. This gap motivates the aims in Chapter~\ref{ch:aims}.

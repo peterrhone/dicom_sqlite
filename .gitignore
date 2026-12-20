@@ -1,0 +1,14 @@
+# thesis build products and local-only material
+thesis/**/*.aux
+thesis/**/*.log
+thesis/**/*.pdf
+thesis/**/*.bbl
+thesis/**/*.blg
+thesis/**/*.fdb_latexmk
+thesis/**/*.fls
+thesis/**/*.out
+thesis/**/*.toc
+thesis/**/*.lof
+thesis/**/*.lot
+benchmark/results/
+__pycache__/

@@ -1,0 +1,68 @@
+% =====================================================================
+% Chapter 2: Aims (Aufgabenstellung) - required as its own chapter by
+% PromO Anlage 5. Target length: 1-2 pages.
+% =====================================================================
+\chapter{Aims of the Thesis}
+\label{ch:aims}
+
+\draft The aim of this work is to develop and evaluate a quick, low-cost,
+AI-based check of bladder and rectum filling and position on daily kV-CBCT
+before dose delivery in definitive radiotherapy of prostate cancer. The check
+segments bladder and rectum on a few medial sagittal CBCT slices and is meant
+to advise the machine operator whether an intervention (drinking, emptying the
+rectum, repeating the CBCT, calling a physician) is needed before the beam is
+switched on.
+
+\draft The method is deliberately ``quick and dirty'': it does not aim to
+replace full 3D contouring or online adaptive re-planning, but to provide a
+fast second opinion that runs on consumer-grade hardware, needs no vendor
+software licence and can be added to older linacs. It is therefore intended to
+be affordable for departments with limited budgets, including those in low- and
+middle-income countries.
+
+The following questions are addressed:
+
+\begin{enumerate}
+  \item \textbf{Accuracy:} Can a 2D U-Net trained on medial sagittal kV-CBCT
+  slices segment the bladder and the rectum accurately enough to judge their
+  filling state, measured by DSC, Hausdorff distance,
+  precision and recall, and how does this compare with published, more
+  resource-intensive 3D methods and with nnU-Net trained on the same data?
+  \item \textbf{Failure modes:} When and why does the model fail (image
+  quality, anatomy, gas, ground-truth errors), and are these failures
+  recognisable by the operator?
+  \item \textbf{Speed and cost:} Can training and inference be performed on a
+  single consumer PC, and is inference fast enough to be used at the console
+  between CBCT acquisition and beam-on?
+  \item \textbf{Clinical use:} How could the segmentation be turned into a
+  simple advisory signal for the operator, and what would be required before
+  routine use?
+\end{enumerate}
+
+\draft The ethics application (UID 096/24-ek) additionally foresaw a comparison
+of planning CT and daily CBCT and a validation against dose-volume histograms.
+These dosimetric analyses are outside the scope of this thesis and are
+discussed as the next step in Section~\ref{sec:outlook}.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\footnotesize, node distance=4mm,
+  every node/.append style={execute at begin node={\hyphenpenalty=10000}},
+  st/.style={draw, rounded corners, align=center, text width=25mm, minimum height=17mm, fill=black!3},
+  ok/.style={draw, rounded corners, align=center, text width=36mm, minimum height=11mm, fill=green!12},
+  wa/.style={draw, rounded corners, align=center, text width=46mm, minimum height=11mm, fill=orange!18},
+  arr/.style={-{Stealth[length=2mm]}}]
+\node[st] (a) {Daily kV-CBCT on the existing linac};
+\node[st, right=of a] (b) {Five medial sagittal slices};
+\node[st, right=of b, fill=blue!6] (c) {2D U-Net on a consumer PC\\(low cost, $<$1\,s)};
+\node[st, right=of c] (d) {Bladder and rectum outline, estimated bladder volume};
+\node[ok, below=10mm of b] (e) {Filling OK:\\deliver fraction};
+\node[wa, below=10mm of d] (f) {Advise operator:\\drink, empty rectum, repeat CBCT, call physician};
+\draw[arr] (a) -- (b); \draw[arr] (b) -- (c); \draw[arr] (c) -- (d);
+\draw[arr] (d.south) -- ++(0,-4mm) -| (e.north);
+\draw[arr] (d.south) -- (d.south |- f.north);
+\end{tikzpicture}
+\caption{Graphical overview of the study: the quick check runs between CBCT acquisition and beam-on and only advises the operator; the decision stays with the treatment team.}
+\label{fig:graphical-abstract}
+\end{figure}
+

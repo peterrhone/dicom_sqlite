@@ -1,0 +1,336 @@
+% =====================================================================
+% Kapitel 5: Diskussion. Ziellänge: 12-18 Seiten.
+% Reihenfolge: Hauptbefund -> Literatur -> warum "schnell und günstig" ->
+% Stärken -> Limitationen -> klinische Anwendung -> Ausblick.
+% =====================================================================
+\chapter{Diskussion}
+\label{ch:discussion}
+
+\section{Zusammenfassung der Hauptbefunde}
+\label{sec:main-findings}
+\draft Diese Arbeit zeigt, dass ein bewusst einfaches 2D-U-Net, auf medialen
+sagittalen kV-CBCT-Schichten auf einem einzelnen handelsüblichen PC trainiert,
+bei Testpatienten ohne Hüftendoprothese aus einer monozentrischen Kohorte von
+141 Patienten mit Prostatakarzinom die Harnblase mit hoher Genauigkeit (DSC
+$0,92 \pm 0,08$, HD95 7,6\,mm) und das Rektum mit mäßiger Genauigkeit (DSC
+$0,80 \pm 0,17$, HD95 13,0\,mm) abgrenzen kann. Die meisten der schlechtesten Ergebnisse traten
+bei Patienten mit Hüftendoprothese auf, deren Metallartefakte den DSC auf 0,70
+(Harnblase) und 0,65 (Rektum) senkten. Das dem Stand der Technik entsprechende
+nnU-Net, auf denselben Daten trainiert, war auf denselben Schichten genauer
+(DSC pro CBCT 0,92--0,93 gegenüber 0,87 für die Harnblase und 0,84 gegenüber
+0,77 für das Rektum) und wurde durch Metallartefakte deutlich weniger
+beeinträchtigt. Das einfache Modell trainiert jedoch in 97\,min statt in
+5--6\,h und benötigt nur 0,2\,s pro CBCT auf einer handelsüblichen
+Grafikkarte und 0,7\,s allein auf dem Prozessor, gegenüber 20\,s (2,9\,s
+ohne Test-Time-Spiegelung) bzw.\ etwa 2\,min für nnU-Net 3D. Das ist schnell
+genug, um das Bedienpersonal vor dem Einschalten des Strahls zu beraten. Das
+gesamte System läuft auf einem kostengünstigen handelsüblichen PC und erfordert
+keine Änderung am Bestrahlungsgerät.
+
+\section{Vergleich mit der Literatur}
+\label{sec:literature-comparison}
+\draft Das Ergebnis für die Harnblase liegt im Bereich eines kommerziellen, auf
+CBCT trainierten 3D-Modells, das Radici et al.\ evaluierten (DSC 0,90)
+\citep{radici2024}, und nahe an kommerziellen CT-Werkzeugen (0,94)
+\citep{madurobustos2023}. Das Ergebnis für das Rektum liegt unter den von
+Radici et al.\ im CBCT berichteten 0,86 \citep{radici2024} und den im CT
+berichteten 0,81 \citep{madurobustos2023}. Das in dieser Arbeit auf denselben
+Bildern trainierte nnU-Net erreichte für das Rektum einen volumetrischen DSC von
+0,86 (2D und 3D), im Einklang mit Radici et al.; das schwächere
+Rektumergebnis des 2D-U-Net ist daher vor allem eine Eigenschaft des einfachen
+Modells, nicht der Daten oder der Referenzkonturen. Drei Gründe sind
+wahrscheinlich. Erstens ändert das Rektum Form und Inhalt von Tag zu Tag, und
+Gas und Stuhl verändern sein Erscheinungsbild. Zweitens fehlt einem Modell, das
+nur wenige sagittale Schichten sieht, der laterale Kontext, der einem 3D-Modell
+hilft, das Rektum bis ins Sigma zu verfolgen. Drittens ist die Rektumwand im
+kV-CBCT kontrastarm, sodass selbst Expertenkonturen voneinander abweichen: Die
+Interobserver-Variabilität für das Rektum im CBCT ist selbst beträchtlich
+\citep{radici2024}.
+
+\draft Auf den fünf sagittalen Schichten betrug der Abstand zwischen 2D-U-Net
+und nnU-Net 0,05--0,06 DSC für die Harnblase und 0,07 für das Rektum sowie
+2--4\,mm bzw.\ etwa 4,5\,mm in der HD95. Ohne Hüftendoprothese schrumpfte der
+Abstand bei der Harnblase auf 0,02--0,03 DSC; für eine Füllungsprüfung der
+Harnblase ist er damit gering, für das Rektum (0,05--0,06 ohne Prothese) ist er
+relevant. nnU-Net 2D, das wie
+das U-Net einzelne Schichten verarbeitet, jedoch mit der automatischen
+Konfiguration von nnU-Net, längerem Training und umfangreicher Augmentation,
+war fast so genau wie nnU-Net 3D. Ein Großteil des Vorteils scheint daher eher
+aus dem Trainingsverfahren als aus der dritten Dimension zu stammen.
+
+\draft Diese Vergleiche sind mit Vorsicht zu lesen. Diese Arbeit berichtet einen
+schichtweisen DSC auf sagittalen 2D-Bildern, während die zitierten Studien einen
+volumetrischen 3D-DSC berichten. Ein schichtweiser DSC reagiert empfindlicher
+auf kleine Anschnitte am Organrand und fällt bei gleicher Segmentierungsqualität
+tendenziell niedriger aus als ein volumetrischer DSC. Auch die Referenzkonturen
+unterscheiden sich (hier ein einzelner Untersucher, bei Radici et al.\ der
+Konsens von vier Untersuchern).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{comparison/literature_dsc.png}
+\caption{Mittlerer DSC von Harnblase (links) und Rektum (rechts) in der
+Literatur (offene Symbole; volumetrischer 3D-DSC wie publiziert) und in dieser
+Arbeit (gefüllt; Mittelwert pro CBCT auf den fünf medialen sagittalen
+Schichten, für nnU-Net zusätzlich auf dem gesamten Volumen). Kreise: CBCT;
+Quadrate: CT. Die Werte sind wegen unterschiedlicher Bilder, Referenzkonturen
+und DSC-Definitionen nicht streng vergleichbar.}
+\label{fig:literature}
+\end{figure}
+
+\section{Einfach, aber zweckmäßig}
+\label{sec:fit-for-purpose}
+\draft Die Frage, die das Bedienpersonal vor jeder Fraktion beantworten muss,
+lautet nicht ``Wie verläuft die exakte 3D-Kontur des Rektums?'', sondern
+``Sind Harnblase und Rektum gut genug gefüllt und gelagert, um jetzt zu
+bestrahlen?''. Für diese Frage ist ein DSC von 0,9 für die Harnblase mehr als
+ausreichend, weil klinisch relevante Füllungsabweichungen die Blasenfläche um
+mehrere zehn Prozent verändern. Beim Rektum erfasst das Modell zuverlässig die Dehnung durch Gas oder
+Stuhl, den Hauptgrund für eine Intervention, auch wenn seine Kontur am
+kranialen Ende von der Referenz abweicht.
+
+\draft Kommerzielle adaptive Lösungen beantworten eine viel umfassendere Frage,
+nämlich wie die Behandlung für die heutige Anatomie neu zu planen ist, und
+bezahlen dafür mit einem neuen Bestrahlungsgerät für mehrere Millionen Euro
+oder wiederkehrenden Lizenzgebühren, Herstellerbindung und 17--19 Minuten
+zusätzlicher Zeit pro Fraktion mit Ärztin oder Arzt und Medizinphysik an der
+Konsole \citep{byrne2022,zwart2022,suarthana2021}. Für Abteilungen, die sie sich
+leisten können, sind sie das bessere Werkzeug. Für die vielen Abteilungen, die
+das nicht können, und für ältere Linearbeschleuniger, die eine solche Software
+nie erhalten werden, ist eine einfache beratende Prüfung eine realistische
+Verbesserung gegenüber der Beurteilung allein nach Augenmaß.
+
+\draft Je nach vorhandener Hardware kann eine Abteilung entweder das 2D-U-Net
+wählen, das in 97\,min trainiert und auch ohne Grafikkarte in unter einer
+Sekunde rechnet, oder das etwas genauere, aber aufwendigere nnU-Net, das
+5--6\,h Training und für praktikable Inferenzzeiten eine Grafikkarte benötigt
+(Tabellen~\ref{tab:runtime} und~\ref{tab:training-time}). Beide lassen sich
+auf dem abteilungseigenen PC neu trainieren, sobald weitere konturierte CBCTs
+vorliegen. Für das 2D-U-Net legt die Lernkurve nahe, dass das Rektum von mehr
+Trainingspatienten profitieren würde, die Harnblase dagegen vor allem von mehr
+Patienten mit Hüftendoprothese (Abschnitt~\ref{sec:learning-curve})
+\citep{hestness2017}.
+
+\section{Bedeutung für Einrichtungen mit begrenzten Ressourcen}
+\label{sec:lmic}
+\draft Der Zugang zur Strahlentherapie ist weltweit weiterhin ungleich, und die
+Lücke zwischen Ländern mit hohem und solchen mit niedrigem und mittlerem
+Einkommen besteht fort \citep{atun2015,abdelwahab2024}. Abteilungen in diesen
+Ländern haben mit hohen Wartungskosten, häufigen Ausfällen und einem Mangel an
+qualifiziertem Personal zu kämpfen \citep{wroe2020,ige2021}. Unter diesen
+Bedingungen wird sich Technik, die teure Lizenzen, die neueste
+Gerätegeneration oder Fachpersonal bei jeder Fraktion voraussetzt, kaum
+durchsetzen. Die hier vorgestellte Methode hat das umgekehrte Profil: Sie nutzt
+CBCT-Bilder, die vorhandene Geräte ohnehin erzeugen, läuft auf einem einmalig
+gekauften, kostengünstigen PC statt mit einer wiederkehrenden Lizenz
+oder einem neuen adaptiven Gerät (Tabelle~\ref{tab:costs}), stützt sich
+ausschließlich auf quelloffene Software und gibt den RTA eine einfache visuelle
+Hilfe, statt eine ärztliche Neukonturierung zu erfordern. Das Training kann mit
+derselben handelsüblichen Hardware lokal auf den eigenen Bildern einer
+Abteilung wiederholt werden.
+
+\draft Die Hypofraktionierung, die die \emph{Lancet Oncology}-Kommission von
+2024 als Weg empfiehlt, mit vorhandenen Geräten mehr Patienten zu behandeln
+\citep{abdelwahab2024}, erhöht die Dosis pro Fraktion und damit die Folgen einer
+einzelnen schlecht gefüllten Fraktion. Eine günstige Prüfung vor der
+Bestrahlung ist daher besonders dort relevant, wo die Hypofraktionierung zur
+Kapazitätserweiterung eingeführt wird.
+
+\section{Stärken}
+\label{sec:strengths}
+\draft Die wichtigsten Stärken dieser Arbeit sind Einfachheit und
+Zugänglichkeit. Das Training des einen Netzes für beide Organe dauerte auf
+einer handelsüblichen Grafikkarte 97\,min, und die Inferenz dauert 0,2\,s pro
+CBCT auf der Grafikkarte und 0,7\,s ohne Grafikkarte. Die Methode nutzt die mediale
+Sagittalebene, in der RTA die Füllung bereits beurteilen, sodass ihre Ausgabe
+leicht zu interpretieren ist.
+
+\draft Methodisch verhindert die Aufteilung auf Patientenebene eine
+Informationsübertragung zwischen Schichten desselben Patienten, einen häufigen
+Mangel von 2D-Studien, und das auf denselben Daten trainierte nnU-Net als
+Referenz zeigt, wie gut das einfache Modell absolut
+ist. Die Distanzen werden in Millimetern angegeben, was den Konturfehler mit
+den in der Strahlentherapie verwendeten Sicherheitssäumen in Beziehung setzt.
+Die Daten stammen aus der klinischen Routine über viereinhalb Jahre und
+enthalten auch unvollkommene Bilder, was die berichtete Leistung für den Alltag
+realistisch macht. Alle Werkzeuge wurden in quelloffenem Python geschrieben und
+sind öffentlich verfügbar \citep{rhone_repo}.
+
+\section{Limitationen}
+\label{sec:limitations}
+\draft \textbf{Ein Zentrum und ein CBCT-System.} Alle Bilder stammen aus einer
+Abteilung und einem Bildgebungssystem mit festem Protokoll. Die Leistung an
+anderen Geräten, insbesondere älteren mit anderer Bildqualität, ist unbekannt
+und muss vor einem Einsatz andernorts geprüft werden; ein lokales Nachtraining
+kann nötig sein.
+
+\draft \textbf{2D statt 3D.} Fünf sagittale Schichten bilden nicht das gesamte
+Organ ab. Laterale Anteile der Harnblase und das kraniale Rektum werden nur
+teilweise erfasst. Die Methode eignet sich daher als Prüfung von Füllung und
+Lage, nicht als Grundlage einer Dosisberechnung.
+
+\draft \textbf{Referenzkonturen.} Die Referenzkonturen wurden von einem
+Medizinphysiker manuell erstellt und von einem Facharzt geprüft; sie geben also
+eine Konturierung pro CBCT wieder, und einige von ihnen enthalten Fehler, die
+erst bei der Datenbereinigung auffielen. Die berichtete Genauigkeit ist durch
+die Qualität der Referenz begrenzt, und manche ``Fehler'' des Modells sind
+tatsächlich Korrekturen der Referenz. Die Interobserver-Variabilität wurde nicht
+gemessen; im CBCT ist sie selbst beträchtlich \citep{radici2024}, sodass die
+erreichbare Übereinstimmung unter 1 liegt.
+
+\draft \textbf{Noch keine dosimetrische Validierung.} Die
+Segmentierungsgenauigkeit wurde noch nicht mit der tatsächlich von Harnblase und
+Rektum erhaltenen Dosis verknüpft, obwohl dies im Ethikantrag vorgesehen war.
+Ohne sie lassen sich Schwellenwerte für die Beratung des Bedienpersonals noch
+nicht dosimetrisch begründen.
+
+\draft \textbf{Nur mediale Schichten.} Das Modell wurde nur auf
+mittelliniennahen Schichten trainiert, die stets das Organ enthalten. Es hat nie
+eine laterale Schicht ohne Harnblase oder Rektum gesehen und würde dort voraussichtlich organähnliche
+Strukturen vorhersagen. Es darf daher nur auf den Schichten verwendet werden,
+für die es trainiert wurde. Patienten mit veränderter Beckenanatomie
+(Neoblase, Rektumamputation) wurden nicht eingeschlossen und liegen außerhalb
+des Anwendungsbereichs der Methode.
+
+\draft \textbf{2D-Fläche als Ersatzgröße für das Volumen.} Hauptzweck der
+Prüfung ist es, das Bedienpersonal vor einer deutlichen Abweichung von Füllung
+oder Lage der Harnblase oder des Rektums zu warnen, nicht das Volumen zu messen.
+Die Nebenanalyse zeigt dennoch, dass die Mittellinienfläche der Harnblase ein
+guter Ersatz für das 3D-Volumen ist (Test-$R^2$ 0,82, medianer Fehler 12\,\%),
+die des Rektums dagegen nicht ($R^2$ 0,34). Das Rektumvolumen hängt von seiner
+Länge und seinem kranialen Verlauf ins Sigma ab, die die Mittellinienschichten
+nicht erfassen; beim Rektum sind Fläche und Form des Lumens in der Mittellinie
+(Dehnung durch Gas oder Stuhl) das relevante Signal. Dosis-Volumen-Grenzwerte
+lassen sich mit der 2D-Ausgabe nicht prüfen.
+
+\draft \textbf{Metallartefakte.} Bei den sechs Testpatienten mit
+Hüftendoprothese fiel der DSC des 2D-U-Net pro Bild für die Harnblase von 0,92
+auf 0,70 und für das Rektum von 0,80 auf 0,65, und diese Patienten machten die
+meisten schlechten Ergebnisse aus; nnU-Net verlor weniger. Solche CBCTs sollten
+dem Bedienpersonal gekennzeichnet oder mehr Patienten mit Endoprothesen in das
+Training aufgenommen werden (14 der 144 Patienten hatten eine).
+
+\draft \textbf{Fairness des Vergleichs.} nnU-Net wurde auf einer einzigen
+Aufteilung mit denselben 111 Trainingspatienten wie das 2D-U-Net (das 17 davon
+zur internen Validierung nutzte) und ohne sein übliches Ensemble aus fünf Modellen
+trainiert, das es etwas genauer und fünfmal langsamer machen würde; die
+2D-Konfiguration wurde auf einer anderen Grafikkarte trainiert. Die
+Inferenzzeiten wurden auf einem PC gemessen und hängen von Hardware und
+Einstellungen ab.
+
+\draft \textbf{Kein externer Testdatensatz und keine prospektive Anwendung.}
+Alle Ergebnisse sind retrospektiv und stammen aus einem Zentrum, und der
+Testdatensatz ist intern.
+
+\section{Klinische Bedeutung und Integration}
+\label{sec:clinical}
+\draft Vorgesehen ist eine automatische, beratende Prüfung an der
+Bestrahlungskonsole (Abbildung~\ref{fig:workflow}). Nach der Rekonstruktion wird
+das CBCT als DICOM vom Gerät exportiert und von einem kleinen Programm auf einem
+separaten PC eingelesen. Das Programm segmentiert Harnblase und Rektum auf den
+medialen sagittalen Schichten und vergleicht sie mit dem Planungs-CT. Dazu wird
+das CBCT wie beim IGRT-Abgleich zum Planungs-CT registriert, und der geplante
+Hochdosisbereich, etwa die Verschreibungsisodose des PTV2, wird auf denselben
+Schichten überlagert. Das Programm bestimmt dann, wie viel von Harnblase und
+Rektum im heutigen CBCT innerhalb des Hochdosisbereichs liegt, und vergleicht
+dies mit dem Planungs-CT. Liegt deutlich mehr eines Risikoorgans im
+Hochdosisbereich als geplant, erhält das Bedienpersonal eine Warnung. Mit einer
+Segmentierung der Prostata, die diese Arbeit nicht liefert und die eine eigene
+Validierung erfordern würde, könnte derselbe Vergleich auch ein Zielvolumen
+melden, das aus dem Hochdosisbereich herauswandert. Die geplante Dosis wird nur
+der Tagesanatomie überlagert und nicht neu berechnet; die Prüfung zeigt daher
+eine wahrscheinliche Abweichung an, quantifiziert aber keine Dosis.
+
+Zusätzlich zeigt das Programm das aus der Mittellinienfläche geschätzte
+Harnblasenvolumen mit der in Abschnitt~\ref{sec:area-volume} abgeleiteten Formel
+($V \approx 7{,}8\,A - 69$\,ml). Das Bedienpersonal kann damit dem Patienten
+sagen, ob er vor der nächsten Fraktion mehr trinken oder vor der Bestrahlung
+noch warten sollte. Da einzelne Volumina um etwa $\pm 150$\,ml um die Formel
+streuen, dient die Schätzung diesem praktischen Rat und nicht als
+Volumenmessung; für das Rektum ist keine solche Schätzung möglich.
+
+Eine solche Prüfung setzt an einer bekannten Schwäche der heutigen Praxis an: In
+einer Studie zur stereotaktischen Prostatabestrahlung erkannten visuelle
+Entscheidungsbäume an der Konsole nur 23 von 59 unzureichend gefüllten
+Harnblasen \citep{smith2025}. Eine automatische Messung auf jedem CBCT könnte
+einen Großteil davon erkennen; ob sie das tut, muss prospektiv im Vergleich mit
+der visuellen Prüfung untersucht werden.
+
+Die endgültige Entscheidung liegt immer bei den RTA oder der Ärztin bzw.\ dem
+Arzt; die Software berät nur. Die Schwellenwerte für eine ``deutliche''
+Abweichung sind noch nicht festgelegt und müssen aus der im Ausblick
+beschriebenen dosimetrischen Validierung abgeleitet werden. Alle Ergebnisse
+dieser Arbeit stammen aus einem Zentrum und von einem CBCT-System.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=5mm and 8mm, font=\small,
+  every node/.append style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+  box/.style={draw, rounded corners, align=center, text width=#1, minimum height=9mm, fill=black!3},
+  box/.default=58mm,
+  dec/.style={draw, diamond, aspect=2.4, align=center, inner sep=1pt, fill=black!3, font=\footnotesize},
+  opt/.style={box=50mm, dashed},
+  arr/.style={-{Stealth[length=2mm]}}]
+\node[box] (imp) {CBCT (DICOM) vom Gerät nach der Rekonstruktion};
+\node[box, below=of imp] (seg) {Harnblase und Rektum auf den medialen sagittalen Schichten segmentieren};
+\node[box, below=of seg] (cmp) {Geplanten Hochdosisbereich überlagern (CBCT zum Planungs-CT registriert); OAR-Fläche darin vs.\ Planungs-CT};
+\node[opt, right=of cmp] (tgt) {Optional, nach weiterer Validierung: Zielvolumen außerhalb des Hochdosisbereichs?};
+\node[box=50mm, right=of seg] (vol) {Geschätztes Harnblasenvolumen ($V \approx 7{,}8\,A - 69$\,ml): soll der Patient trinken?};
+\node[dec, below=7mm of cmp] (dev) {Deutliche\\Abweichung?};
+\node[box=36mm, below=8mm of dev, xshift=-24mm, fill=red!8] (warn) {Warnung an das Bedienpersonal (beratend)};
+\node[box=36mm, below=8mm of dev, xshift=24mm, fill=green!8] (ok) {Keine Warnung};
+\draw[arr] (imp) -- (seg);
+\draw[arr] (seg) -- (cmp);
+\draw[arr] (seg) -- (vol);
+\draw[arr, dashed] (cmp) -- (tgt);
+\draw[arr] (cmp) -- (dev);
+\draw[arr, dashed] (tgt) |- (dev);
+\draw[arr] (dev.west) -| node[pos=0.25, above, font=\footnotesize] {ja} (warn.north);
+\draw[arr] (dev.south) |- ++(0,-3mm) -| node[pos=0.25, above, font=\footnotesize] {nein} (ok.north);
+\end{tikzpicture}
+\caption{Vorgeschlagener Ablauf der CBCT-Prüfung an der Bestrahlungskonsole
+(Konzept). Durchgezogene Kästen: Schritte, die die Methoden dieser Arbeit
+abdecken oder die sich direkt aus ihnen ergeben; gestrichelt: Erweiterung, die
+eine Segmentierung des Zielvolumens und weitere Validierung erfordert.
+Schwellenwerte für eine ``deutliche'' Abweichung sind noch festzulegen
+(Abschnitt~\ref{sec:outlook}).}
+\label{fig:workflow}
+\end{figure}
+
+\draft Die Integrationsmöglichkeiten reichen von einem eigenständigen Skript,
+das den DICOM-Export des CBCT liest, bis zu einem Skript über die
+Python-Skriptschnittstelle von RayStation. Jeder Routineeinsatz
+müsste der EU-Medizinprodukteverordnung (MDR) entsprechen; innerhalb einer
+Gesundheitseinrichtung hergestellte und verwendete Software kann unter die
+Ausnahme nach Artikel~5 Absatz~5 MDR fallen, die dennoch Dokumentation,
+Risikomanagement und Qualitätssicherung erfordert.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{comparison/console_mockup.png}
+\caption{Konzept des Hinweises an das Bedienpersonal an einem realen Test-CBCT
+(P135): Das 2D-U-Net umrandet Harnblase und Rektum, und das aus der
+Mittellinienfläche geschätzte Blasenvolumen wird mit den früheren CBCTs des
+Patienten verglichen. Der Schwellenwert für die Warnung dient der
+Veranschaulichung und muss noch festgelegt werden.}
+\label{fig:mockup}
+\end{figure}
+
+\section{Ausblick}
+\label{sec:outlook}
+\draft Der nächste Schritt ist die dosimetrische Validierung: den vorhergesagten
+Füllungszustand mit der tatsächlich von Harnblase und Rektum erhaltenen Dosis zu
+verknüpfen, wie im Ethikantrag vorgesehen, um evidenzbasierte Schwellenwerte für
+das Hinweissignal festzulegen. Weitere Schritte sind eine prospektive Erprobung
+an der Konsole, eine externe Validierung an anderen und älteren CBCT-Systemen
+und ein Vergleich mit kommerzieller Autokonturierung. Da nnU-Net 2D fast so
+genau wie nnU-Net 3D war und auf der Grafikkarte nur 1--3\,s pro CBCT benötigt,
+ist ein nur auf die medialen Schichten angewandtes 2D-nnU-Net ein naheliegender
+Kandidat für eine genauere, aber weiterhin schnelle beratende Prüfung
+\citep{isensee2021nnunet}. Technisch würden die Segmentierung aller sagittalen
+Schichten (mit leeren Schichten in den Trainingsdaten) oder der Wechsel zu einem
+schlanken 3D-Modell direkte Volumenschätzungen ermöglichen, und Transfer
+Learning sowie stärkere Augmentation könnten die Robustheit verbessern,
+insbesondere gegenüber Metallartefakten. Schließlich könnten Code und
+trainierte Modelle zur Nutzung und zum lokalen Nachtraining durch Abteilungen in
+Einrichtungen mit begrenzten Ressourcen veröffentlicht werden.

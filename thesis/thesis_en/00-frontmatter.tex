@@ -1,0 +1,113 @@
+% =====================================================================
+% Front matter. Title page per PromO Anlage 2 (check the exact wording of
+% the current Anlage 2 with the Promotionsbuero before printing).
+% =====================================================================
+\begin{titlepage}
+\centering
+\vspace*{1cm}
+{\LARGE\bfseries AI-based 2D Image-Guided Evaluation of Bladder and Rectum in
+kV-CBCT for Definitive Radiotherapy in Prostate Cancer\par}
+\vspace{2cm}
+{\large Dissertation\\
+for the academic degree of\\
+Dr.\ med.\\
+at the Faculty of Medicine\\
+of Universit\"at Leipzig\par}
+\vspace{1.5cm}
+{\large submitted by:\\[0.3em]
+Peter Rhone\par}
+\vspace{1.5cm}
+{\large carried out at:\\
+Universit\"at Leipzig, Faculty of Medicine,\\
+Department of Radiation Oncology\par}
+\vspace{1cm}
+{\large Supervisor: Prof.\ Dr.\ med.\ Thomas Kuhnt\par}
+\vfill
+{\large Date of the decision on the award of the doctoral degree: \par}
+\end{titlepage}
+
+% === Bibliographische Beschreibung ======================================
+% Leipzig dissertations usually start with a "Bibliographische Beschreibung"
+% (name, title, faculty, year, page/figure/table/reference counts, abstract).
+\cleardoublepage
+\section*{Bibliographic Description}
+Rhone, Peter\\
+\textit{AI-based 2D Image-Guided Evaluation of Bladder and Rectum in kV-CBCT for
+Definitive Radiotherapy in Prostate Cancer}\\
+Universit\"at Leipzig, Dissertation\\
+\pageref*{LastPage} pages, \total{nrefs} references, \totalfigures\ figures,
+\totaltables\ tables, \total{nappx} appendices
+
+\paragraph{Abstract}
+\textbf{Background:} Daily changes in bladder and rectum filling during
+definitive radiotherapy of prostate cancer can push organs at risk into the
+high-dose region. On kV cone-beam CT (kV-CBCT) they are judged visually by the
+operator under time pressure. Commercial AI contouring and online adaptation are sold as
+licensed software or with new machines, which puts them out of reach for
+many departments worldwide. \textbf{Aim:} To develop a quick, low-cost AI check
+of bladder and rectum filling and position on daily kV-CBCT that advises the
+machine operator before dose delivery and runs on consumer hardware.
+\textbf{Methods:} In a retrospective single-centre cohort of 141 patients
+treated with moderately hypofractionated VMAT (25 fractions, SIB 58/68\,Gy),
+five medial sagittal slices were extracted from each of 783 kV-CBCTs. One 2D
+U-Net segmenting bladder and rectum together was trained on a single consumer
+GPU on 111 patients and tested on 30 further patients, twelve of whom had never
+been used during development. nnU-Net (2D and 3D), trained and tested on the
+same split, served as reference. \textbf{Results:} In test patients without a
+hip endoprosthesis, the mean Dice similarity coefficient (DSC) per image was
+$0.92 \pm 0.08$ for the bladder and $0.80 \pm 0.17$ for the rectum, with
+95th-percentile Hausdorff distances of $7.6 \pm 6.1$\,mm and $13.0 \pm 8.8$\,mm;
+metal artefacts in the six patients with a prosthesis lowered the DSC to 0.70
+and 0.65. nnU-Net was more accurate on the same slices (DSC per CBCT, all test
+patients: bladder 0.87 versus 0.92--0.93, rectum 0.77 versus 0.84). Training
+took 97\,min, compared with 5--6\,h for nnU-Net; inference took 0.2\,s per CBCT
+on a consumer GPU and 0.7\,s on the CPU alone, compared with 20\,s on the GPU
+for nnU-Net 3D.
+\textbf{Conclusions:} A deliberately simple 2D model delineates bladder and
+rectum on daily kV-CBCT within seconds on a low-cost consumer PC.
+It can serve as an advisory filling check on existing linacs and is a realistic
+option for resource-limited settings.
+
+\cleardoublepage
+\tableofcontents
+\cleardoublepage
+\listoffigures
+\listoftables
+\cleardoublepage
+
+\chapter*{List of Abbreviations}
+\addcontentsline{toc}{chapter}{List of Abbreviations}
+\begin{tabular}{@{}ll@{}}
+ADT & Androgen Deprivation Therapy \\
+AI & Artificial Intelligence \\
+BCE & Binary Cross-Entropy \\
+CBCT & Cone-Beam Computed Tomography \\
+CNN & Convolutional Neural Network \\
+CTV & Clinical Target Volume \\
+DSC & Dice Similarity Coefficient \\
+DICOM & Digital Imaging and Communications in Medicine \\
+DVH & Dose-Volume Histogram \\
+GT & Ground Truth \\
+HD & Hausdorff Distance \\
+HD95 & 95th-percentile Hausdorff Distance \\
+IGRT & Image-Guided Radiation Therapy \\
+IQR & Interquartile Range \\
+ITV & Internal Target Volume \\
+kV & Kilovoltage \\
+MRI & Magnetic Resonance Imaging \\
+MSD & Mean Surface Distance \\
+MV & Megavoltage \\
+nnU-Net & ``no-new-Net'' self-configuring segmentation framework \\
+OAR & Organ at Risk \\
+PL-CT & Planning Computed Tomography \\
+PSA & Prostate-Specific Antigen \\
+PTV & Planning Target Volume \\
+px & Pixel \\
+RTT & Radiation Therapy Technologist (technical staff at the console) \\
+SD & Standard Deviation \\
+sDSC & Surface Dice Similarity Coefficient \\
+SIB & Simultaneous Integrated Boost \\
+TPS & Treatment Planning System \\
+VMAT & Volumetric Modulated Arc Therapy \\
+VRAM & Video Random Access Memory \\
+\end{tabular}

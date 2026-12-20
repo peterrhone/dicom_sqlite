@@ -1,0 +1,587 @@
+% =====================================================================
+% Kapitel 1: Einführung
+% Mit "Entwurf" markierte Absätze sind zu prüfende Entwürfe.
+% Rot [PRÜFEN] = verifizieren; rot [Zitat] = Literaturangabe fehlt noch.
+% =====================================================================
+\chapter{Einführung}
+\label{ch:introduction}
+
+\section{Epidemiologie und klinische Bedeutung des Prostatakarzinoms}
+\label{sec:epidemiology}
+
+Das Prostatakarzinom gehört zu den bedeutendsten gesundheitlichen
+Herausforderungen für Männer weltweit: Es ist die zweithäufigste
+diagnostizierte Krebserkrankung und die fünfthäufigste krebsbedingte
+Todesursache bei Männern \cite{rawla2019epidemiology}. Die Inzidenz variiert
+geographisch erheblich, mit höheren Raten in entwickelten Ländern, insbesondere
+in Nordamerika und Westeuropa, während asiatische und afrikanische Länder
+vergleichsweise niedrigere Inzidenzen berichten \cite{center2022cancer}. Diese
+Unterschiede werden auf mehrere Faktoren zurückgeführt, darunter
+unterschiedliche Screening-Praktiken, genetische Prädisposition, Lebensstil und
+Umwelteinflüsse.
+
+Die klinische Bedeutung des Prostatakarzinoms reicht über die
+Mortalitätsstatistik hinaus. Mit zunehmendem Alter steigt die
+Wahrscheinlichkeit einer Erkrankung deutlich; etwa 60\,\% der Fälle werden bei
+Männern über 65 Jahren diagnostiziert \cite{siegel2023cancer}. Der natürliche
+Verlauf ist bemerkenswert heterogen und reicht von indolenten Tumoren, die
+zeitlebens keine klinischen Probleme verursachen, bis zu aggressiven Formen,
+die rasch fortschreiten und insbesondere in den Knochen metastasieren
+\cite{klotz2010long}. Dieses Spektrum stellt die Behandlung vor erhebliche
+Herausforderungen und erfordert eine sorgfältige Abwägung zwischen möglichem
+Nutzen und Auswirkungen auf die Lebensqualität.
+
+Die wirtschaftliche Belastung der Gesundheitssysteme durch das
+Prostatakarzinom ist beträchtlich und umfasst Kosten für Screening, Diagnostik,
+Therapie und langfristige Nachsorge. Hinzu kommt die psychosoziale Belastung
+von Patienten und Angehörigen, da therapiebedingte Nebenwirkungen, insbesondere
+Harninkontinenz und erektile Dysfunktion, die Lebensqualität erheblich
+beeinträchtigen \cite{sanda2008quality}. Mit dem wachsenden Verständnis der
+Tumorbiologie entwickelt sich auch die personalisierte Medizin weiter: Neue
+Biomarker und genetische Tests ermöglichen zunehmend auf das individuelle
+Risikoprofil zugeschnittene Therapiestrategien \cite{tomlins2016integrative}.
+
+In Deutschland ist das Prostatakarzinom die häufigste Krebsneuerkrankung des
+Mannes. Im Jahr 2023 erkrankten 79\,610 Männer neu, etwa 29\,\% der 276\,400
+Krebsneuerkrankungen bei Männern; dies entspricht einer altersstandardisierten
+Erkrankungsrate von 114,7 je 100\,000 (alter Europastandard). Das mediane
+Erkrankungsalter lag bei 71 Jahren, das Lebenszeitrisiko eines Mannes, an
+Prostatakrebs zu erkranken, beträgt 14,2\,\%. Im selben Jahr starben 15\,196
+Männer an der Erkrankung. Die relative Überlebensrate beträgt 92\,\% nach fünf
+und 89\,\% nach zehn Jahren, und gut zwei Drittel der Tumoren werden in einem
+frühen Stadium (UICC I/II) diagnostiziert \citep{zfkd2025,krebsdaten2026}. Lokal
+begrenzte Tumoren werden nach klinischem Stadium, PSA-Wert und Gleason-Score
+(ISUP-Gradgruppe) in Risikogruppen eingeteilt; diese Einteilung bestimmt die
+Wahl zwischen aktiver Überwachung, radikaler Prostatektomie und
+Strahlentherapie \citep{s3prostata2025}. Die
+in dieser Arbeit untersuchten Patienten gehören zur Niedrig- und
+intermediären Risikogruppe (Abschnitt~\ref{sec:cohort}).
+
+\section{Definitive Strahlentherapie des lokal begrenzten Prostatakarzinoms}
+\label{sec:rt-concepts}
+
+\draft Beim Prostatakarzinom mit niedrigem und intermediärem Risiko ist die
+definitive perkutane Strahlentherapie eine etablierte kurative Alternative zur
+radikalen Prostatektomie \citep{s3prostata2025}. Sie kann konventionell
+fraktioniert, moderat hypofraktioniert oder ultrahypofraktioniert erfolgen
+\citep{numakura2023,junius2007,dimuzio2009}. Da für das Prostatakarzinom ein
+niedriges $\alpha/\beta$-Verhältnis angenommen wird, sind höhere
+Einzeldosen biologisch effizient. Große randomisierte Studien zeigten, dass
+moderat hypofraktionierte Schemata mit 20 Fraktionen konventionellen Schemata
+mit 37--39 Fraktionen nicht unterlegen sind, ohne die Spättoxizität zu erhöhen
+\citep{dearnaley2016,catton2017}. Die Hypofraktionierung verkürzt zudem die
+Gesamtbehandlungszeit und schafft Gerätekapazität, was vor allem dort zählt, wo
+Strahlentherapiekapazitäten knapp sind \citep{abdelwahab2024}.
+
+Bei aggressiveren lokal begrenzten Tumoren (intermediäres und hohes Risiko)
+sowie beim lokal fortgeschrittenen Prostatakarzinom wird die Strahlentherapie
+mit einer Hormontherapie kombiniert, d.\,h.\ einer zeitlich begrenzten
+Androgendeprivationstherapie (ADT), die bei intermediärem Risiko kürzer und bei
+hohem Risiko und lokal fortgeschrittenen Tumoren länger gegeben wird
+\citep{s3prostata2025}. Patienten mit niedrigem Risiko werden allein bestrahlt.
+
+Im hier untersuchten Schema werden in 25 Fraktionen mit simultan integriertem
+Boost (SIB) 58\,Gy auf das PTV1 (2,32\,Gy pro Fraktion) und 68\,Gy auf das PTV2
+(2,72\,Gy pro Fraktion) mit volumenmodulierter Rotationsbestrahlung (VMAT)
+appliziert.
+
+\draft Die VMAT formt den Hochdosisbereich eng um das Zielvolumen, indem
+Gantrygeschwindigkeit, Dosisleistung und Lamellenpositionen des
+Multileaf-Kollimators während eines oder mehrerer Bögen kontinuierlich
+moduliert werden. Die Dosis fällt innerhalb weniger Millimeter um das
+Planungszielvolumen steil ab. Deshalb kann die VMAT Harnblase und Rektum
+schonen, und deshalb sind kleine tägliche Lage- oder Füllungsänderungen
+relevant: Ein Organ, das sich einige Millimeter auf das Zielvolumen zubewegt,
+gerät in den steilen Dosisgradienten. Beim SIB werden zwei oder mehr Dosisniveaus in
+derselben Fraktion appliziert, sodass keine separate Boost-Serie nötig ist: Die
+Hochrisikoregion, zum Beispiel die Prostata, erhält die höhere Dosis, eine
+Region mit geringerem Risiko, zum Beispiel die regionären Lymphabflusswege, die
+niedrigere. In der hier untersuchten Kohorte wurden die Lymphabflusswege nicht
+bestrahlt; nach der Konvention der behandelnden Klinik erhielt das PTV1
+(Prostata und Samenblasenbasis) die niedrigere und das PTV2 (Prostata) die
+höhere Dosis (Abschnitt~\ref{sec:treatment}).
+
+Abbildung~\ref{fig:sib-dose} zeigt einen solchen Plan mit SIB unter Einschluss
+der Lymphabflusswege: Die hohe Dosis umfasst Prostata und Samenblasen, die
+niedrigere die elektiven Lymphknoten, und der steile Dosisabfall verläuft
+durch die Harnblase und die Rektumvorderwand.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{external/schaldemose2025_fig1.jpg}
+\caption{Beispiel eines Bestrahlungsplans beim Prostatakarzinom mit simultan
+integriertem Boost: 56\,Gy auf die elektiven Lymphknoten und 78\,Gy auf
+Prostata und Samenblasen, dargestellt in (A) transversaler, (B) sagittaler und
+(C) koronarer Schnittführung als farbige Dosisverteilung mit Zielvolumina und
+Risikoorganen. Es handelt sich nicht um einen Plan aus der Kohorte dieser
+Arbeit, deren Schema 58/68\,Gy ohne Lymphabflusswege ist. Übernommen aus
+\citet[Abbildung~1]{schaldemose2025}, lizenziert unter CC BY 4.0
+(\url{https://creativecommons.org/licenses/by/4.0/}); unverändert.}
+\label{fig:sib-dose}
+\end{figure}
+
+\section{Risikoorgane und interfraktionelle Variabilität}
+\label{sec:variability}
+
+Harnblase und Rektum liegen der Prostata unmittelbar an
+(Abbildung~\ref{fig:anatomy}). Ihre Füllung ändert sich trotz Trink- und
+Darmprotokollen von Tag zu Tag (Abbildung~\ref{fig:filling}). Eine kleine Harnblase zieht mehr Blasenwand in
+den Hochdosisbereich; ein gedehntes oder gasgefülltes Rektum verschiebt die
+Prostata nach ventral und vergrößert das Rektumvolumen im Hochdosisbereich
+\citep{devlin2020}. Dosis-Volumen-Grenzwerte wie die von QUANTEC
+\citep{quantec} beziehen sich auf das Planungs-CT, sodass ein vom Plan
+abweichender Füllungszustand sie unbemerkt verletzen kann.
+
+\draft Devlin et al.\ konturierten Harnblase und Rektum retrospektiv auf 205
+Prä-Bestrahlungs-CBCTs von Prostatapatienten und fanden, dass die tatsächlich
+erhaltene Dosis beider Organe auf den meisten Dosisniveaus höher als geplant
+war und ein erheblicher Anteil der Fraktionen die Grenzwerte für Rektum und
+Harnblase verfehlte \citep{devlin2020}. Studien zur wissensbasierten Planung
+zeigen, dass das innerhalb der Bestrahlungsfelder liegende Volumen von Harnblase
+und Rektum der stärkste Prädiktor ihrer Dosis ist \citep{wall2018}. Der
+Füllungszustand am Behandlungstag ist daher kein kosmetisches Detail, sondern
+eine Determinante der Toxizität. Die Rektumdosis ist mit später rektaler
+Blutung und Proktitis assoziiert; das Volumen des Rektums, das 60\,Gy oder
+mehr erhält, hängt konsistent mit dem Risiko einer Rektumtoxizität Grad
+$\geq 2$ zusammen \citep{michalski2010}. An der Harnblase treten Pollakisurie,
+Harndrang und Hämaturie auf, ein Dosis-Volumen-Zusammenhang der urogenitalen
+Spättoxizität nach Bestrahlung der Prostata ist jedoch nicht gesichert, auch weil die Harnblase im Verlauf der Behandlung Form und Lage
+ändert \citep{viswanathan2010}. Tabelle~\ref{tab:constraints} führt die von
+QUANTEC für konventionelle Fraktionierung empfohlenen Grenzwerte auf.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Von QUANTEC empfohlene Dosis-Volumen-Grenzwerte für Rektum und
+Harnblase bei konventionell fraktionierter (1,8--2\,Gy) Bestrahlung der
+Prostata. $V_x$: Anteil des Organvolumens in Prozent, der mindestens $x$\,Gy
+erhält. Für hypofraktionierte Schemata wie das hier untersuchte (2,32/2,72\,Gy
+pro Fraktion) müssen die Dosiswerte umgerechnet werden, z.\,B.\ in EQD2, oder
+durch schemaspezifische Grenzwerte ersetzt werden.}
+\label{tab:constraints}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Organ & Grenzwert & Quelle \\
+\midrule
+Rektum & $V_{50} < 50\,\%$, $V_{60} < 35\,\%$, $V_{65} < 25\,\%$, & \citet{michalski2010} \\
+ & $V_{70} < 20\,\%$, $V_{75} < 15\,\%$ & \\
+Harnblase & $V_{65} \leq 50\,\%$, $V_{70} \leq 35\,\%$, $V_{75} \leq 25\,\%$, & \citet{viswanathan2010}, \\
+ & $V_{80} \leq 15\,\%$ & nach RTOG 0415 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{Risk_organs_in_sagittal_midline.png}
+\caption{Mediale sagittale kV-CBCT-Schicht eines Patienten der Studienkohorte
+(links) mit Konturen von Harnblase (gelb), Rektum (blau) und Prostata (rot)
+(rechts). Die drei Organe liegen wenige Millimeter voneinander entfernt.}
+\label{fig:anatomy}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{comparison/filling_variation.png}
+\caption{Mediale sagittale CBCT-Schicht desselben Patienten (P059) in zwei
+Fraktionen der Kohorte, mit den Referenzkonturen von Harnblase (gelb) und
+Rektum (blau); kranial ist oben, ventral rechts. Links: volle Harnblase und
+Rektum ohne Gas. Rechts: halbes Harnblasenvolumen und gasgefülltes, gedehntes
+Rektum (dunkles Lumen), das die Rektumvorderwand zur Prostata hin verlagert.
+Die Volumina sind die der 3D-Referenzkonturen. Unter allen 787 CBCTs zeigte
+dieses Paar die größte kombinierte Änderung von Harnblasenvolumen und
+Rektumgas.}
+\label{fig:filling}
+\end{figure}
+
+\section{Bildgeführte Strahlentherapie: Methoden und Grenzen}
+\label{sec:igrt}
+
+\draft Die bildgeführte Strahlentherapie (IGRT) überprüft vor jeder Fraktion
+die Lage von Zielvolumen und Risikoorganen \citep{kupelian2007,wang2022}. Die
+Verfahren bilden eine Stufenleiter mit zunehmender Information und zunehmenden
+Kosten: Planare kV- oder MV-Aufnahmen zeigen nur die knöcherne Anatomie;
+implantierte Goldmarker machen die Prostata selbst auf planaren Aufnahmen
+sichtbar; elektromagnetische Transponder verfolgen die Prostata kontinuierlich
+\citep{kupelian2007}; das kV-CBCT zeigt Weichteile dreidimensional; die
+MR-geführte Strahlentherapie bietet den besten Weichteilkontrast
+\citep{dang2018}. Nur volumetrische Bildgebung (CBCT oder MRT) zeigt die
+Füllung von Harnblase und Rektum.
+
+Die online-adaptive Strahlentherapie konturiert und plant auf dem Tagesbild
+neu. Sie adressiert Füllungsänderungen direkt, erfordert aber zusätzliche Zeit
+sowie Ärztin oder Arzt und Medizinphysik am Gerät. Für die CBCT-basierte
+Online-Adaptation von Prostatabehandlungen werden im Mittel etwa 17--19 Minuten
+pro Fraktion berichtet, mit einer Spanne von etwa 11 bis 35 Minuten
+\citep{byrne2022,zwart2022}. In Abteilungen mit hohem Patientendurchsatz wird
+sie daher oft durch eine Offline-Auswertung ersetzt, bei der Abweichungen erst
+nach der Bestrahlung erkannt werden. Abbildung~\ref{fig:igrt-workflows} vergleicht diese
+Abläufe mit der in dieser Arbeit vorgeschlagenen Schnellprüfung.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\footnotesize, node distance=5mm,
+  every node/.append style={execute at begin node={\hyphenpenalty=10000}},
+  s/.style={draw, rounded corners, align=center, text width=27mm, minimum height=10mm, fill=black!3},
+  w/.style={s, fill=red!8}, g/.style={s, fill=green!8},
+  lane/.style={font=\small\bfseries, anchor=south west, inner sep=0pt},
+  t/.style={font=\footnotesize\itshape, anchor=north east, inner sep=0pt},
+  arr/.style={-{Stealth[length=1.8mm]}}]
+\def\W{14.3}
+% lane 1
+\node[s, anchor=north west] (a1) at (0,-0.2) {CBCT};
+\node[s, right=of a1] (a2) {Tischkorrektur; Füllung nach Augenmaß};
+\node[g, right=of a2] (a3) {Bestrahlung};
+\node[lane] at (0,0) {Standard-IGRT}; \node[t] at (\W,-1.75) {keine Zusatzzeit; Standard-Linac};
+\draw[arr] (a1)--(a2); \draw[arr] (a2)--(a3);
+% lane 2
+\node[s, anchor=north west] (b1) at (0,-2.9) {CBCT};
+\node[s, right=of b1] (b2) {Neukonturierung und Neuplanung};
+\node[s, right=of b2] (b3) {Ärztliche und physikalische Prüfung};
+\node[g, right=of b3] (b4) {Bestrahlung};
+\node[lane] at (0,-2.7) {Online-adaptive Strahlentherapie}; \node[t] at (\W,-4.45) {im Mittel 17--19\,min; eigenes Team und Plattform};
+\draw[arr] (b1)--(b2); \draw[arr] (b2)--(b3); \draw[arr] (b3)--(b4);
+% lane 3
+\node[s, anchor=north west] (c1) at (0,-5.75) {CBCT};
+\node[s, right=of c1] (c2) {CBCT-Import, Segmentierung, Vergleich};
+\node[g, right=of c2] (c3) {Tischkorrektur, Bestrahlung};
+\node[w, right=of c3] (c4) {Patient trinkt und wartet 15--20\,min, neues CBCT};
+\node[lane] at (0,-5.4) {Vorgeschlagene Schnellprüfung (diese Arbeit)}; \node[t] at (\W,-7.75) {etwa 1--2\,min; PC neben der Konsole};
+\draw[arr] (c1)--(c2); \draw[arr] (c2)--node[above]{ok}(c3);
+\draw[arr] (c2.south) -- ++(0,-3mm) -| node[pos=0.25, below]{Warnung} (c4.south);
+\draw[black!25] (0,-2.25) -- (\W,-2.25); \draw[black!25] (0,-4.95) -- (\W,-4.95);
+\end{tikzpicture}
+\caption{Drei IGRT-Abläufe für eine Fraktion. Die Standard-IGRT korrigiert die Lage, beurteilt die Füllung von Harnblase und Rektum aber nur nach Augenmaß. Die online-adaptive Strahlentherapie plant auf der Tagesanatomie neu und dauert im Mittel etwa 17--19\,min \citep{byrne2022,zwart2022}. Die hier vorgeschlagene Schnellprüfung fügt etwa 1--2\,min für Import, Inferenz (Abschnitt~\ref{sec:runtime}) und Vergleich hinzu; nur nach einer Warnung trinkt der Patient, wartet 15--20\,min und erhält ein neues CBCT. Die Zeiten außer denen der Online-Adaption sind Schätzungen.}
+\label{fig:igrt-workflows}
+\end{figure}
+
+\section[Kosten und Verfügbarkeit kommerzieller KI-Software für Segmentierung und Adaptation]{Kosten und Verfügbarkeit kommerzieller\\ KI-Software für Segmentierung und Adaptation}
+\label{sec:cost}
+
+\draft Etwa die Hälfte aller Krebspatienten benötigt eine Strahlentherapie,
+doch der Zugang ist sehr ungleich verteilt. Die \emph{Lancet
+Oncology}-Kommission von 2015 bezifferte das Defizit in Ländern mit niedrigem
+und mittlerem Einkommen und schätzte die Kosten für seine Beseitigung bis 2035
+auf 96,8--184,0 Milliarden US-Dollar \citep{atun2015}. Die Nachfolgekommission
+von 2024 stellte fest, dass die Lücke bei der Geräteausstattung zwischen Ländern
+mit hohem und mit niedrigem bzw.\ mittlerem Einkommen fortbesteht, und nannte
+den Mangel an qualifiziertem Personal als zweiten wesentlichen limitierenden
+Faktor \citep{abdelwahab2024}. Linearbeschleuniger fallen in diesen Ländern
+zudem häufiger aus, mit Fehlerraten in mehreren Teilsystemen, die mehr als
+doppelt so hoch sind wie in einem Zentrum in einem Land mit hohem Einkommen,
+und die Wartungskosten sind hoch \citep{wroe2020,ige2021}. Jede zusätzliche
+Ausgabe pro Patient oder pro Jahr konkurriert unmittelbar mit dem
+grundlegenden Zugang zur Behandlung.
+
+\draft Maßgeblich für diese Arbeit ist nicht der Preis eines
+Linearbeschleunigers, sondern der Preis kommerzieller Software für die
+automatische Segmentierung oder Planadaptation. Es gibt zwei Arten von
+Produkten:
+
+\begin{enumerate}
+\item \textbf{KI-Autokonturierungssoftware} wird in der Regel als lizenzierte
+Zusatzsoftware verkauft, entweder gegen eine feste Jahresgebühr oder pro Patient
+\citep{doolan2023}. In seiner frühen Nutzenbewertung von neun solchen Produkten
+(von Siemens Healthineers, TheraPanacea, Mirada Medical, Carina Medical, Limbus
+AI, MIM Software, Philips, MVision AI und RaySearch) gab NICE 2023 Kosten von
+4 bis 50 Pfund pro Bestrahlungsplan an, einschließlich Software und
+zugehöriger Kosten wie Personalschulung \citep{nice2023hte11}. Diese Produkte
+sind dafür ausgelegt, das Planungs-CT einmal pro Patient zu konturieren, nicht
+das tägliche CBCT vor jeder Fraktion; Listenpreise veröffentlichen die
+Hersteller nicht.
+\item \textbf{Online-adaptive Strahlentherapie} (automatische Neukonturierung
+und Neuplanung auf dem Tagesbild) wird auf zwei Wegen angeboten. Einige
+Hersteller verkaufen sie mit einem eigenen neuen Gerät: Varians Ethos läuft auf
+einer eigenen Ringgantry-Plattform, deren Kaufpreis die Adaptationssoftware
+einschließt \citep{sor2021ethos}, Elektas Evo ist ein 2024 eingeführter neuer
+CT-Linearbeschleuniger \citep{elekta2024evo}, und die MR-geführte Adaptation
+erfordert einen MR-Linearbeschleuniger. Andere bieten sie als Software-Upgrade
+für installierte Geräte an: Elekta ONE Online kann bestehenden Versa-HD- und
+Evo-Geräten hinzugefügt werden \citep{elektaone}, und 2026 wurde die erste
+online-adaptive Behandlung an einem Varian TrueBeam mit den Planungs- und
+Onkologieinformationssystemen RayStation und RayCare eines Drittanbieters
+durchgeführt \citep{raysearch2026}. Preise für diese Software-Upgrades werden
+nicht veröffentlicht, sind aber in der Regel erheblich. Für den
+MR-Linearbeschleuniger Elekta Unity gab eine kanadische
+Technologiebewertung Anschaffungskosten von 8--11 Millionen kanadischen Dollar
+und zusätzliche Zehnjahreskosten gegenüber einem konventionellen
+Linearbeschleuniger von 11,7--20,1 Millionen kanadischen Dollar an
+\citep{suarthana2021}; MR-Linearbeschleuniger kosten schätzungsweise das Zwei-
+bis Vierfache eines Linearbeschleunigers mit CBCT \citep{alongi2025}. Welcher
+Weg auch gewählt wird: Jede adaptive Fraktion dauert im Mittel 17--19 Minuten
+in Anwesenheit von Ärztin oder Arzt und Medizinphysik
+\citep{byrne2022,zwart2022}.
+\end{enumerate}
+
+\draft Die in dieser Arbeit entwickelte Methode benötigt dagegen weder Lizenz
+noch neues Gerät. Sie läuft auf einem handelsüblichen PC: Die
+Inferenzzeiten in Abschnitt~\ref{sec:runtime} wurden auf einem Desktop-PC mit
+einer NVIDIA GeForce RTX 3090 gemessen; ein solcher PC kostet etwa
+3\,000--5\,000 US-Dollar (Tabelle~\ref{tab:costs}), und das endgültige Modell wurde auf
+demselben PC trainiert. Andere handelsübliche Grafikkarten mit 24\,GB Speicher
+könnten ebenso verwendet werden und dürften eine ähnliche Leistung erbringen;
+ein Beispiel ist die AMD Radeon RX 7900 XTX, die PyTorch über ROCm unterstützt
+und die im Dezember 2026 für etwa 1\,200 US-Dollar angeboten wurde
+\citep{gpupoet2026}. Die gesamte Software ist quelloffen, es fallen keine
+Gebühren pro Patient an, und die Methode nutzt nur die CBCT-Bilder, die
+vorhandene Linearbeschleuniger ohnehin erzeugen.
+
+Dieselbe Hardware ist nicht auf die hier beschriebene Schnellprüfung
+beschränkt. Auch eine vollständige 3D-Konturierung, etwa mit den in dieser
+Arbeit untersuchten nnU-Net-3D-Modellen, die das gesamte CBCT-Volumen auf der
+GPU in 3--20\,s segmentieren (Abschnitt~\ref{sec:runtime}), ließe sich
+darauf betreiben und böte eine ähnliche Funktion wie die kommerziellen
+Autokonturierungsprodukte. Ein solcher PC ließe sich ohne Nachrüstung des
+Linearbeschleunigers an jedes Gerät mit CBCT-Bildgebung anbinden, sofern die
+CBCT-Bilder im DICOM-Format exportiert werden können. Die gebräuchlichen
+CBCT-Systeme speichern und versenden ihre Bilder als DICOM; das Senden an einen
+zusätzlichen Rechner kann jedoch eine Konfiguration durch den Hersteller oder
+die lokale IT erfordern. Zur
+Veranschaulichung: Eine Abteilung mit 1\,000 Behandlungsserien pro
+Jahr würde für eine kommerzielle Konturierungslizenz zum NICE-Preisbereich
+\emph{jährlich} etwa 4\,000--50\,000 Pfund zahlen, gegenüber einmaligen,
+geringen Hardwarekosten für den hier vorgestellten Ansatz. Die beiden Werkzeuge
+erfüllen unterschiedliche Aufgaben: Kommerzielle Werkzeuge konturieren das
+Planungs-CT in 3D, dieses Werkzeug prüft die tägliche Füllung im CBCT in 2D.
+Für die Patientensicherheit deckt die tägliche Prüfung jedoch einen guten Teil
+dessen ab, worauf es am Bestrahlungsgerät ankommt, nämlich ob Harnblase und
+Rektum vor jeder Fraktion im erwarteten Zustand sind.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}p{4.6cm}p{4.4cm}p{4.2cm}@{}}
+\toprule
+\textbf{Lösung} & \textbf{Kostenmodell und ungefähre Kosten} & \textbf{Quelle} \\
+\midrule
+Kommerzielle KI-Autokonturierung (Planungs-CT) & Zusatzlizenz, jährlich oder pro Patient; 4--50 Pfund pro Plan & \citet{nice2023hte11,doolan2023} \\
+Online-adaptive Strahlentherapie auf eigenem neuem Gerät (Ethos, Evo) & neuer Linearbeschleuniger inkl.\ Software; Preis nicht veröffentlicht & \citet{sor2021ethos,elekta2024evo} \\
+Online-adaptive Strahlentherapie als Upgrade installierter Geräte (Elekta ONE Online; RayStation/RayCare am TrueBeam) & Software-Upgrade; Preis nicht veröffentlicht & \citet{elektaone,raysearch2026} \\
+MR-geführte online-adaptive Strahlentherapie (Unity) & neuer MR-Linearbeschleuniger; 8--11 Mio.\ kanadische Dollar & \citet{suarthana2021} \\
+Online-adaptive Fraktion & 17--19\,min, Ärztin/Arzt + Medizinphysik & \citet{byrne2022,zwart2022} \\
+\midrule
+Diese Arbeit & einmalig: handelsüblicher PC mit RTX 3090, $\approx$\,3\,000--5\,000 US-Dollar; quelloffen, keine Gebühr pro Patient & eigener Kauf \\
+\bottomrule
+\end{tabular}
+\caption{Kostenmodelle kommerzieller Segmentierungs- und Adaptationslösungen im
+Vergleich mit dem Ansatz dieser Arbeit. Preise variieren je nach Land,
+Konfiguration und Vertrag; die Hersteller veröffentlichen keine Listenpreise.}
+\label{tab:costs}
+\end{table}
+
+\section{Stellenwert des kV-CBCT in der täglichen Routine}
+\label{sec:cbct-routine}
+
+In der Klinik und Poliklinik für Strahlentherapie des Universitätsklinikums
+Leipzig wird ein kV-CBCT (PaxScan 4030CB, Varian) mit Online-Lagekorrektur
+mindestens in den ersten fünf Fraktionen und danach wöchentlich aufgenommen.
+Anhand des CBCT werden die Lage der Prostata und der Füllungszustand von
+Harnblase und Rektum visuell beurteilt.
+
+\draft In der Praxis registriert die radiologisch-technische Assistentin oder der
+radiologisch-technische Assistent (RTA; offizielle Berufsbezeichnung heute
+medizinische Technologin bzw.\ medizinischer Technologe für Radiologie, MTR) an
+der Konsole das CBCT auf das
+Planungs-CT, wendet die Tischkorrektur an und entscheidet, ob Harnblase und
+Rektum akzeptabel aussehen. Ist die Harnblase deutlich zu klein oder das Rektum
+durch Gas oder Stuhl gedehnt, verlässt der Patient den Tisch, um zu trinken
+oder das Rektum zu entleeren, und das CBCT wird wiederholt. Diese Beurteilung ist subjektiv, hängt von der Erfahrung ab und
+erfolgt unter Zeitdruck.
+
+\draft kV-CBCT-Bilder sind verrauschter als das Planungs-CT und enthalten mehr
+Streustrahlung sowie Artefakte durch Gas und Bewegung; der Weichteilkontrast
+zwischen Prostata, Blasenwand und Rektum ist begrenzt. Die automatische
+Segmentierung ist im CBCT daher schwieriger als im CT, und auf CT trainierte
+Modelle schneiden im CBCT schlechter ab als auf CBCT trainierte
+\citep{radici2024}.
+
+\section{Manuelle und halbautomatische Konturierung}
+\label{sec:manual-contouring}
+
+\draft Die manuelle Konturierung von Risikoorganen ist zeitaufwendig und
+unterliegt einer Interobserver-Variabilität \citep{isaksson2023}. Kommerzielle
+Deep-Learning-Werkzeuge zur Autokonturierung des Planungs-CT sind inzwischen
+weit verbreitet. In einer Evaluation eines solchen Werkzeugs auf CT erreichten
+die Blasenkonturen einen mittleren DSC von 0,94 und die Rektumkonturen 0,81,
+und die Konturierungszeit im Becken verringerte sich um 83\,\%
+\citep{madurobustos2023}; in einer anderen mussten die Rektumkonturen in allen
+und die Blasenkonturen in 60\,\% der Fälle nachbearbeitet werden
+\citep{hu2023}. Diese Werkzeuge sind für die Bestrahlungsplanung auf CT
+ausgelegt und werden in der Regel als lizenzierte Zusatzsoftware verkauft.
+
+\section{Deep Learning für die medizinische Bildsegmentierung}
+\label{sec:deep-learning}
+
+\draft Faltende neuronale Netze (CNNs) lernen Bildmerkmale direkt aus
+annotierten Beispielen statt aus handgeschriebenen Regeln
+\citep{litjens2017,yamashita2018}. Eine Faltungsschicht schiebt kleine Filter
+(zum Beispiel $3\times3$ Pixel; Abbildung~\ref{fig:convolution}) über das Bild und erzeugt Merkmalskarten, die
+auf Kanten, Texturen und in tieferen Schichten auf komplexere Formen
+ansprechen. Pooling-Schichten verkleinern das Bild, sodass spätere Schichten
+einen größeren Kontext sehen. Die Filtergewichte werden während des Trainings
+per Backpropagation so angepasst, dass die Ausgabe des Netzes der
+Referenzsegmentierung möglichst nahekommt.
+
+Für die Segmentierung kombiniert das U-Net \citep{ronneberger2015} einen
+verkleinernden Encoder mit einem vergrößernden Decoder; Skip-Verbindungen
+reichen hochaufgelöste Merkmale vom Encoder an den Decoder weiter, sodass
+Organgrenzen erhalten bleiben. \draft Das U-Net wurde für kleine biomedizinische
+Datensätze entwickelt und ist bis heute die Grundlage der meisten medizinischen
+Segmentierungsmodelle. Varianten sind 3D-U-Nets, Residual- und
+Attention-U-Nets sowie Transformer-basierte Architekturen \citep{rayed2024}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{comparison/convolution_schematic.png}
+\caption{Prinzip einer Faltungsschicht an einem Spielbeispiel (keine
+Patientendaten). (a) Ein $8\times8$-Eingabebild mit einem hellen ``Organ''; der
+orange Rahmen markiert den $3\times3$-Bereich, der gerade unter dem Kern liegt.
+(b) Ein $3\times3$-Kern; hier ein fester Kantenfilter, während die Gewichte in
+einem CNN im Training gelernt werden. (c) Die Merkmalskarte: Jeder Wert ist die
+Summe der neun Produkte aus Kern- und Bildwerten darunter und ist am Organrand
+hoch. (d) Nach weiteren Schichten und dem Training gibt das Netz eine
+Segmentierungsmaske aus.}
+\label{fig:convolution}
+\end{figure}
+
+\section{KI-Segmentierung von Harnblase und Rektum im CBCT}
+\label{sec:related-work}
+
+\draft Radici et al.\ evaluierten eine kommerzielle
+Deep-Learning-Autosegmentierungssoftware auf CBCT-Bildern von zehn
+Prostatapatienten gegenüber Konsensuskonturen von vier Radioonkologen
+\citep{radici2024}. Mit dem auf CBCT trainierten Modell erreichten sie einen DSC
+von $0,90 \pm 0,06$ für die Harnblase und $0,86 \pm 0,05$ für das Rektum; das auf
+CT trainierte Modell war etwas schlechter. Frühere, von denselben Autoren
+zusammengefasste Studien berichten DSC-Werte von etwa 0,87--0,93 für die
+Harnblase und 0,81--0,87 für das Rektum im CBCT. All dies sind 3D-Ansätze für die vollständige
+Neukonturierung in adaptiven Abläufen. Ganzkörper-CT-Werkzeuge wie
+TotalSegmentator \citep{wasserthal2023} sind auf diagnostischem CT trainiert und
+nicht für das CBCT ausgelegt.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabular}{@{}llllll@{}}
+\toprule
+\textbf{Studie} & \textbf{Bild} & \textbf{Organe} & \textbf{Modell} &
+\textbf{Dim.} & \textbf{DSC} \\
+\midrule
+Radici et al.\ 2024 & CBCT & B, R, P, SB & kommerz.\ DL & 3D & B 0,90, R 0,86 \\
+Maduro Bustos et al.\ 2023 & CT & Becken-OAR & kommerz.\ DL & 3D & B 0,94, R 0,81 \\
+Hu et al.\ 2023 & CT & Becken-OAR & kommerz.\ DL & 3D & B 0,90, R 0,72 \\
+Isaksson et al.\ 2023 & MRT & P & 6 Methoden & 2D/3D & P 0,91 (beste) \\
+\textbf{Diese Arbeit} & kV-CBCT & B, R & 2D-U-Net & 2D & B 0,87, R 0,77 \\
+\textbf{Diese Arbeit} & kV-CBCT & B, R & nnU-Net 2D & 2D & B 0,92, R 0,84 \\
+\textbf{Diese Arbeit} & kV-CBCT & B, R & nnU-Net 3D & 3D & B 0,93, R 0,84 \\
+\bottomrule
+\end{tabular}
+\caption{Publizierte Arbeiten zur automatischen Segmentierung im Becken
+(B = Harnblase, R = Rektum, P = Prostata, SB = Samenblasen). Für diese Arbeit
+ist für alle drei Modelle der mittlere DSC pro CBCT auf den fünf medialen
+sagittalen Schichten angegeben (Abschnitt~\ref{sec:cmp-results}); ein
+schichtweiser 2D-DSC ist mit einem volumetrischen 3D-DSC nicht direkt
+vergleichbar.}
+\label{tab:related-work}
+\end{table}
+
+\section{2D- gegenüber 3D-Ansätzen}
+\label{sec:2d-vs-3d}
+
+\draft 3D-Netze nutzen den vollständigen volumetrischen Kontext, benötigen aber
+mehr Grafikspeicher, mehr annotierte Volumina sowie längeres Training und
+längere Inferenz. 2D-Netze behandeln jede Schicht unabhängig; sie lassen sich
+mit kleineren Datensätzen und auf handelsüblicher Hardware trainieren, verlieren
+aber die Information zwischen den Schichten. Das selbstkonfigurierende
+nnU-Net-Framework \citep{isensee2021nnunet} passt Vorverarbeitung, Architektur
+und Training automatisch an einen Datensatz an und ist eine starke Referenz in
+Segmentierungswettbewerben \citep{antonelli2022}; seine 3D-Konfigurationen
+benötigen jedoch mehrere Stunden Training pro Modell und eine deutlich längere
+Inferenz als ein kleines 2D-Netz. In dieser Arbeit dient nnU-Net als Referenz,
+an der der einfache 2D-Ansatz gemessen wird.
+
+\draft Für die hier gestellte enge Frage, ob die Füllung von Harnblase und
+Rektum vor dem Einschalten des Strahls akzeptabel aussieht, ist eine
+vollständige 3D-Kontur nicht nötig. Die mediale Sagittalebene ist die Ansicht,
+in der RTA die Füllung bereits beurteilen, weil sie Harnblase, Prostata und
+Rektum gemeinsam zeigt. Einige sagittale Schichten durch die Mittellinie
+enthalten daher den Großteil der klinisch relevanten Information und lassen
+sich in einem Bruchteil der Zeit eines vollständigen Volumens verarbeiten.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{comparison/five_slices.png}
+\caption{Die 2D-Eingabe dieser Arbeit für ein CBCT eines Patienten mit medianem
+Blasen- und Rektumvolumen (P123, Fraktion~5). Links: axiale Schicht mit der
+Lage der fünf Sagittalebenen; rechts: die fünf medialen sagittalen Schichten
+($-4,5$ bis $+4,5$\,mm) mit den Referenzkonturen von Harnblase (gelb) und
+Rektum (blau). Kranial ist oben, anterior rechts.}
+\label{fig:five-slices}
+\end{figure}
+
+\IfFileExists{figures/external/slicer_3d_P123_05.png}{%
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{external/slicer_3d_P123_05.png}
+\caption{Dasselbe CBCT als 3D-Oberflächendarstellung der Referenzkonturen
+(Harnblase gelb, Rektum blau), erstellt in 3D Slicer. Ein 3D-Netz muss dieses
+gesamte Volumen verarbeiten; der 2D-Ansatz nutzt nur die fünf Schichten aus
+Abbildung~\ref{fig:five-slices}.}
+\label{fig:slicer-3d}
+\end{figure}}{\checkme{3D-Slicer-Bildschirmfoto von P123, Fraktion 5, hier einfügen}}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabular}{@{}p{2.6cm}p{5.6cm}p{5.6cm}@{}}
+\toprule
+ & \textbf{2D, wenige sagittale Schichten} & \textbf{3D, gesamtes Volumen} \\
+\midrule
+Trainingsdaten & jede Schicht ist eine Stichprobe; einige hundert CBCTs genügen & benötigt viele konturierte Volumina \\
+Grafikspeicher & gering (ein Bild mit $88\times512$ Pixeln) & groß; Volumina werden in Ausschnitte zerlegt \\
+Trainingszeit & etwa 1,5 Stunden auf einer handelsüblichen GPU & mehrere Stunden bis Tage \\
+Inferenz & deutlich unter einer Sekunde & Sekunden bis zehn Sekunden und mehr \\
+Kontext & keine Information zwischen den Schichten & voller räumlicher Kontext, glatte 3D-Konturen \\
+Ergebnis & Fläche in der Mittellinie; Volumen nur geschätzt & tatsächliches Organvolumen und -form \\
+Einsatz & schnelle Prüfung der Füllung vor dem Einschalten des Strahls & Planung, Dosisakkumulation, adaptive Neuplanung \\
+\bottomrule
+\end{tabular}
+\caption{Vor- und Nachteile des 2D- und des 3D-Ansatzes für die
+CBCT-Segmentierung.}
+\label{tab:2d-vs-3d}
+\end{table}
+
+\draft Wenige Schichten liefern das Organvolumen nicht direkt. Da die
+Blasenfläche auf den medialen Schichten eng mit dem Volumen zusammenhängt,
+schätzt eine in dieser Arbeit abgeleitete einfache lineare Formel das
+Blasenvolumen aus der Fläche mit einem medianen Fehler von etwa 10\,\%
+(Abschnitte~\ref{sec:area-volume-methods} und~\ref{sec:area-volume}); beim
+Rektum ist der Zusammenhang deutlich schwächer.
+
+\section{Forschungslücke}
+\label{sec:gap}
+
+\draft Bestehende KI-Segmentierung für die Strahlentherapie des
+Prostatakarzinoms zielt auf die vollständige 3D-Konturierung für die
+Bestrahlungsplanung oder die Online-Adaptation. Diese Lösungen sind proprietär
+und lizenzpflichtig und oft an neuere Gerätegenerationen gebunden; für viele
+Abteilungen, insbesondere in Ländern mit niedrigem und mittlerem Einkommen und
+an älteren Linearbeschleunigern, sind sie unerreichbar. Was fehlt, ist ein
+bewusst einfaches ``quick and dirty''-Werkzeug, das nur eine Frage beantwortet,
+in Sekunden und auf günstiger Hardware: \emph{Sind Harnblase und Rektum für die
+heutige Fraktion akzeptabel gefüllt und gelagert, oder sollte das
+Bedienpersonal vor der Bestrahlung eingreifen?} Eine Literaturrecherche in
+PubMed (Dezember 2026; Harnblase oder Rektum, CBCT, Deep Learning, Füllung oder
+Volumen, Prostata) ergab kein solches Werkzeug. Publizierte Arbeiten nutzen
+CBCT-Autokonturen retrospektiv, um die applizierte Dosis zu rekonstruieren
+\citep{smith2025,prunaretty2026}, um nach Erzeugung eines synthetischen CT über
+eine adaptive Neuplanung zu entscheiden \citep{wan2023}, oder um
+Lagerungsprobleme aus dem Rektumvolumen vorherzusagen \citep{kedves2026}. Smith
+et al.\ zeigten, dass visuelle Entscheidungsbäume an der Konsole nur 23 von 59
+unzureichend gefüllten Harnblasen erkannten, und forderten automatisierte
+Werkzeuge \citep{smith2025}; Kedves et al.\ stellen fest, dass kein KI-Werkzeug
+existiert, das das Rektumvolumen vor der Behandlung bewertet
+\citep{kedves2026}. Eine automatische Prüfung, die die Harnblase auf jedem CBCT
+vermisst, könnte einen Großteil der unzureichend gefüllten Harnblasen erkennen,
+die bei der visuellen Prüfung übersehen werden \citep{smith2025}; ob sie das tut, muss prospektiv
+gezeigt werden. Diese Lücke begründet die Ziele in Kapitel~\ref{ch:aims}.

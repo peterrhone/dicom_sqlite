@@ -1,0 +1,94 @@
+% =====================================================================
+% Back matter: Anlagen (appendix), then the items PromO Anlage 5 lists
+% last: Selbststaendigkeitserklaerung (Anlage 4), Lebenslauf,
+% Publikationen, Danksagung.
+% =====================================================================
+\appendix
+\chapter{Appendix}
+\label{ch:appendix}
+
+\section{Training Configuration and Hyperparameters}
+Images and masks were held in memory as PyTorch tensors in a custom dataset
+class and loaded with a \texttt{DataLoader} (batch size 8, shuffled every epoch,
+4 worker processes, pinned memory). In each iteration a batch was moved to the
+GPU, the loss was computed with automatic mixed precision and back-propagated,
+and the weights were updated with Adam. Weights were initialised with the
+PyTorch defaults; the random seeds of Python, NumPy and PyTorch were set to 42.
+Software: Python 3.14, PyTorch 2.11 with CUDA 12.8, NumPy 2.5, SciPy 1.18
+(distance transforms for the surface distances), pandas 3.1, pydicom 3.0,
+scikit-image 0.26, nnU-Net 2.9.0; operating system Ubuntu Linux 26.10.
+
+\section{Software and Code Availability}
+The software for data extraction, database storage, review and model training
+is available at \citep{rhone_repo}.
+\draft The repository contains: \texttt{sqlite\_dicom2.py}, which reads the
+DICOM CBCT series and RT structure sets, extracts the sagittal slices, creates
+the binary masks and writes them to an SQLite database;
+\texttt{sqlite\_viewer.py}, a viewer for reviewing and cleaning database
+entries; and the training and evaluation notebooks. The version used for this
+thesis is \checkme{commit hash or release tag}. All components are
+open-source and run on a standard desktop PC.
+
+\section{Additional Figures}
+\figidea{Best and worst cases, full size}{The CBCT slices of the best and worst
+test patients per organ at full size, two per page, so the reader can see
+details that the $6\times3$ grids shrink.}
+
+\section{Ethics Approval}
+\checkme{Attach the ethics vote (UID 096/24-ek) if the faculty requires it.}
+
+\setcounter{nappx}{\value{section}}
+
+% ---------------------------------------------------------------------
+\chapter*{Declaration of Independent Authorship}
+\addcontentsline{toc}{chapter}{Declaration of Independent Authorship}
+% English rendering of PromO Medizin Anlage 4 (version 01.10.2017). The German
+% wording is the legally binding one; check with the Promotionsbuero whether the
+% English version may be submitted or the German declaration must be signed.
+I hereby declare that I have written the present thesis independently and
+without unauthorised help or the use of aids other than those stated. I
+affirm that no third party has received from me, directly or indirectly, any
+payment or benefit in kind for work connected with the content of the submitted
+dissertation, and that the submitted thesis has not been presented, in the same
+or a similar form, to any other examining authority in Germany or abroad for
+the purpose of a doctorate or another examination procedure. All material taken
+from other sources and from other persons that was used in the thesis or to
+which direct reference is made has been identified as such. In particular, all
+persons who were directly involved in the preparation of the present thesis
+have been named. The current legal requirements regarding the approval of
+clinical studies, the provisions of the Animal Welfare Act, the provisions of
+the Genetic Engineering Act and the general data protection regulations have
+been complied with. I affirm that I know and have complied with the rules of
+the statutes of Leipzig University on safeguarding good scientific practice.
+
+\vspace{2cm}
+\noindent\rule{5cm}{0.4pt}\hfill\rule{5cm}{0.4pt}\\
+Date\hfill Signature
+
+\writehere{Many faculties now also ask for a statement on the use of AI tools
+(e.g.\ for language editing or code). Check with the Promotionsb\"uro and add
+it here if required.}
+
+% ---------------------------------------------------------------------
+\chapter*{Curriculum Vitae}
+\addcontentsline{toc}{chapter}{Curriculum Vitae}
+\writehere{Tabular CV. Note: the online (published) version of the thesis
+usually omits the CV for data protection.}
+
+\chapter*{Publications}
+\addcontentsline{toc}{chapter}{Publications}
+\writehere{Rhone P, Spautz S, Schlamann A, Kuhnt T, N\"agler F.
+\emph{AI-based IGRT with 2D Image-Guided Evaluation of Rectum and Bladder in
+kV-CBCTs for Definitive Radiotherapy in Prostate Cancer}. Submitted to Physics
+and Imaging in Radiation Oncology in 2025, not accepted; revised version in
+preparation \checkme{update status}. Also list conference abstracts and
+posters.}
+
+\chapter*{Acknowledgements}
+\addcontentsline{toc}{chapter}{Acknowledgements}
+I would like to thank Prof.\ Dr.\ med.\ Thomas Kuhnt for supervising this work,
+Dr.\ med.\ Franziska N\"agler, Dr.\ med.\ Annika Schlamann and Saskia Spautz,
+M.Sc., and the team of the Department of Radiation Oncology at Leipzig
+University Hospital for their support. My particular thanks go to my wife
+Christine and our children Raphael, Linus, Hannah, Teddy and Quentin for their
+patience and support during this project.

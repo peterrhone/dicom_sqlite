@@ -1,0 +1,116 @@
+% =====================================================================
+% Titelei. Titelblatt nach PromO Anlage 2 (genauen Wortlaut der aktuellen
+% Anlage 2 vor dem Druck mit dem Promotionsbuero abstimmen).
+% =====================================================================
+\begin{titlepage}
+\centering
+\vspace*{1cm}
+{\LARGE\bfseries KI-basierte 2D-bildgeführte Beurteilung von Harnblase und
+Rektum im kV-CBCT bei der definitiven Strahlentherapie des
+Prostatakarzinoms\par}
+\vspace{2cm}
+{\large Dissertation\\
+zur Erlangung des akademischen Grades\\
+Dr.\ med.\\
+an der Medizinischen Fakultät\\
+der Universität Leipzig\par}
+\vspace{1.5cm}
+{\large eingereicht von:\\[0.3em]
+Peter Rhone\par}
+\vspace{1.5cm}
+{\large angefertigt an:\\
+Universität Leipzig, Medizinische Fakultät,\\
+Klinik und Poliklinik für Strahlentherapie\par}
+\vspace{1cm}
+{\large Betreuer: Prof.\ Dr.\ med.\ Thomas Kuhnt\par}
+\vfill
+{\large Beschluss über die Verleihung des Doktorgrades vom: \par}
+\end{titlepage}
+
+% === Bibliographische Beschreibung ======================================
+\cleardoublepage
+\section*{Bibliographische Beschreibung}
+Rhone, Peter\\
+\textit{KI-basierte 2D-bildgeführte Beurteilung von Harnblase und Rektum im
+kV-CBCT bei der definitiven Strahlentherapie des Prostatakarzinoms}\\
+Universität Leipzig, Dissertation\\
+\pageref*{LastPage} Seiten, \total{nrefs} Literaturangaben, \totalfigures\ Abbildungen,
+\totaltables\ Tabellen, \total{nappx} Anlagen
+
+\paragraph{Referat}
+\textbf{Hintergrund:} Tägliche Veränderungen der Blasen- und Rektumfüllung
+während der definitiven Strahlentherapie des Prostatakarzinoms können
+Risikoorgane in den Hochdosisbereich verschieben. Im kV-Cone-Beam-CT (kV-CBCT)
+beurteilt das Bedienpersonal die Füllung visuell und unter Zeitdruck.
+Kommerzielle KI-Konturierung und Online-Adaptation werden als lizenzierte
+Software oder zusammen mit neuen Geräten verkauft und sind daher für viele
+Kliniken weltweit unerreichbar. \textbf{Ziel:} Entwicklung einer schnellen,
+kostengünstigen KI-Prüfung von Füllung und Lage von Harnblase und Rektum im
+täglichen kV-CBCT, die das Bedienpersonal vor der Bestrahlung berät und auf
+handelsüblicher Hardware läuft. \textbf{Methoden:} In einer retrospektiven,
+monozentrischen Kohorte von 141 Patienten, die mit moderat hypofraktionierter
+VMAT (25 Fraktionen, SIB 58/68\,Gy) behandelt wurden, wurden aus jedem von 783
+kV-CBCTs fünf mediale sagittale Schichten extrahiert. Ein 2D-U-Net, das
+Harnblase und Rektum gemeinsam segmentiert, wurde auf einer einzelnen
+handelsüblichen Grafikkarte an 111 Patienten trainiert und an 30 weiteren
+Patienten getestet, von denen zwölf während der Entwicklung nie verwendet
+worden waren. nnU-Net (2D und 3D), auf derselben Aufteilung trainiert und
+getestet, diente als Referenz. \textbf{Ergebnisse:} Bei Testpatienten ohne
+Hüftendoprothese betrug der mittlere Dice-Koeffizient (DSC) pro Bild
+$0,92 \pm 0,08$ für die Harnblase und $0,80 \pm 0,17$ für das Rektum, die
+Hausdorff-Distanz (95.~Perzentil) $7,6 \pm 6,1$\,mm bzw.\ $13,0 \pm 8,8$\,mm;
+Metallartefakte bei den sechs Patienten mit Prothese senkten den DSC auf 0,70
+und 0,65. nnU-Net war auf denselben Schichten genauer (DSC pro CBCT, alle
+Testpatienten: Harnblase 0,87 gegenüber 0,92--0,93, Rektum 0,77 gegenüber
+0,84). Das Training dauerte 97\,min gegenüber 5--6\,h bei nnU-Net; die Inferenz
+dauerte 0,2\,s pro CBCT auf einer handelsüblichen Grafikkarte und 0,7\,s allein
+auf dem Prozessor, verglichen mit 20\,s auf der Grafikkarte für nnU-Net 3D.
+\textbf{Schlussfolgerungen:} Ein bewusst einfaches 2D-Modell grenzt Harnblase
+und Rektum im täglichen kV-CBCT innerhalb von Sekunden auf einem
+kostengünstigen handelsüblichen PC ab. Es kann als beratende
+Füllungsprüfung an bestehenden Linearbeschleunigern dienen und ist eine
+realistische Option für Einrichtungen mit begrenzten Ressourcen.
+
+\cleardoublepage
+\tableofcontents
+\cleardoublepage
+\listoffigures
+\listoftables
+\cleardoublepage
+
+\chapter*{Abkürzungsverzeichnis}
+\addcontentsline{toc}{chapter}{Abkürzungsverzeichnis}
+\begin{tabular}{@{}ll@{}}
+ADT & Androgendeprivationstherapie \\
+BCE & Binäre Kreuzentropie (\emph{binary cross-entropy}) \\
+CBCT & Kegelstrahl-Computertomographie (\emph{cone-beam computed tomography}) \\
+CNN & Faltendes neuronales Netz (\emph{convolutional neural network}) \\
+CTV & Klinisches Zielvolumen (\emph{clinical target volume}) \\
+DSC & Dice-Koeffizient (\emph{Dice similarity coefficient}) \\
+DICOM & \emph{Digital Imaging and Communications in Medicine} \\
+DVH & Dosis-Volumen-Histogramm \\
+GT & Referenzkontur (\emph{ground truth}) \\
+HD & Hausdorff-Distanz \\
+HD95 & Hausdorff-Distanz, 95.~Perzentil \\
+IGRT & Bildgeführte Strahlentherapie (\emph{image-guided radiotherapy}) \\
+IQR & Interquartilsabstand \\
+ITV & Internes Zielvolumen (\emph{internal target volume}) \\
+KI & Künstliche Intelligenz \\
+kV & Kilovolt \\
+MRT & Magnetresonanztomographie \\
+MSD & Mittlere Oberflächendistanz (\emph{mean surface distance}) \\
+MV & Megavolt \\
+nnU-Net & selbstkonfigurierendes Segmentierungsframework (\emph{``no-new-Net''}) \\
+OAR & Risikoorgan (\emph{organ at risk}) \\
+PL-CT & Planungs-Computertomographie \\
+PSA & Prostataspezifisches Antigen \\
+PTV & Planungszielvolumen (\emph{planning target volume}) \\
+px & Pixel \\
+RTA & Radiologisch-technische Assistentin bzw.\ Assistent (heute MTR) \\
+SD & Standardabweichung \\
+sDSC & Oberflächen-Dice-Koeffizient (\emph{surface Dice similarity coefficient}) \\
+SIB & Simultan integrierter Boost \\
+TPS & Bestrahlungsplanungssystem (\emph{treatment planning system}) \\
+VMAT & Volumenmodulierte Rotationsbestrahlung (\emph{volumetric modulated arc therapy}) \\
+VRAM & Grafikspeicher (\emph{video random access memory}) \\
+\end{tabular}

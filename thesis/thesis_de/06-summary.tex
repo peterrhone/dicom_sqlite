@@ -1,0 +1,69 @@
+% =====================================================================
+% Kapitel 6: Zusammenfassung der Arbeit, PromO Anlage 3.
+% Max. 5 Seiten, kann in Thesenform sein. Anlage 3 verlangt einen eigenen
+% Kopfteil; der Text beginnt in der unteren Hälfte der ersten Seite.
+% Wird auch separat eingereicht und muss daher für sich allein stehen.
+% =====================================================================
+\chapter{Zusammenfassung}
+\label{ch:summary}
+
+\begin{center}
+\textbf{Zusammenfassung der Arbeit}\\[0.5em]
+Dissertation zur Erlangung des akademischen Grades Dr.\ med.\\[0.5em]
+\textit{KI-basierte 2D-bildgeführte Beurteilung von Harnblase und Rektum im
+kV-CBCT bei der definitiven Strahlentherapie des Prostatakarzinoms}\\[0.5em]
+eingereicht von: Peter Rhone\\
+angefertigt an: Universität Leipzig, Klinik und Poliklinik für
+Strahlentherapie\\
+betreut von: Prof.\ Dr.\ med.\ Thomas Kuhnt\\
+\checkme{Monat und Jahr der Einreichung}
+\end{center}
+\vspace*{0.3\textheight}
+
+\paragraph{Hintergrund.}
+\draft Die moderat hypofraktionierte Strahlentherapie ist eine kurative
+Standardbehandlung des lokal begrenzten Prostatakarzinoms. Tägliche
+Veränderungen der Blasen- und Rektumfüllung können diese Organe in den
+Hochdosisbereich verschieben und die Toxizität erhöhen. Im kV-Cone-Beam-CT
+(kV-CBCT) wird die Füllung nach Augenmaß, unter Zeitdruck und subjektiv
+beurteilt. Die online-adaptive Strahlentherapie löst das Problem, erfordert
+aber entweder ein eigenes neues Gerät oder ein lizenziertes Software-Upgrade des
+Herstellers sowie zusätzliche Personalzeit bei jeder Fraktion; sie ist für viele
+Abteilungen weltweit und an älteren Linearbeschleunigern nicht verfügbar.
+
+\paragraph{Ziel.}
+\draft Entwicklung einer schnellen, kostengünstigen KI-Prüfung, die Harnblase und
+Rektum im täglichen kV-CBCT segmentiert und das Bedienpersonal vor der
+Bestrahlung berät, ob eine Intervention nötig ist, unter Verwendung
+ausschließlich handelsüblicher Hardware.
+
+\paragraph{Methoden.}
+\draft Ausgewertet wurden 141 Patienten, die zwischen 2020 und 2024 am
+Universitätsklinikum Leipzig mit 25 Fraktionen VMAT (SIB 58/68\,Gy) behandelt
+wurden. Aus jedem von 783 kV-CBCTs wurden fünf mediale sagittale Schichten
+extrahiert (3\,906 Schichten). Ein 2D-U-Net für Harnblase und Rektum gemeinsam
+wurde in PyTorch auf einer handelsüblichen Grafikkarte an 111 Patienten mit
+Datenaugmentation während des Trainings trainiert und an 30 weiteren Patienten
+getestet, von denen zwölf während der Entwicklung nie verwendet worden waren;
+ein auf derselben Aufteilung trainiertes nnU-Net (2D und 3D) diente als
+Referenz. Ausgewertet wurden Dice-Koeffizient (DSC), Präzision, Sensitivität und
+Hausdorff-Distanzen in Millimetern.
+
+\paragraph{Ergebnisse.}
+\draft Testpatienten ohne Hüftendoprothese: Harnblase DSC $0,92 \pm 0,08$,
+HD95 $7,6 \pm 6,1$\,mm; Rektum DSC $0,80 \pm 0,17$, HD95 $13,0 \pm 8,8$\,mm (pro
+Bild). Mit Prothese senkten Metallartefakte den DSC auf 0,70 und 0,65. Pro CBCT
+über alle Testpatienten erreichte das 2D-U-Net 0,87 und 0,77 und nnU-Net
+0,92--0,93 und 0,84 auf denselben Schichten. Das Modell konvergierte innerhalb
+von etwa 20 Epochen; das Training dauerte 97\,min gegenüber 5--6\,h bei
+nnU-Net. Die Inferenz dauerte 0,2\,s pro CBCT auf einem handelsüblichen PC mit
+RTX 3090 und 0,7\,s ohne Grafikkarte, gegenüber 20\,s auf der Grafikkarte für
+nnU-Net 3D (ohne Training und Bildübertragung).
+
+\paragraph{Schlussfolgerungen.}
+\draft Ein bewusst einfaches 2D-Modell grenzt die Harnblase so genau ab wie
+publizierte kommerzielle 3D-Software und das Rektum ausreichend für eine
+Füllungsprüfung, innerhalb von Sekunden und auf kostengünstiger Hardware. Es kann bestehenden Linearbeschleunigern als beratendes Werkzeug für
+das Bedienpersonal hinzugefügt werden und ist eine realistische Option für
+Einrichtungen mit begrenzten Ressourcen. Dosimetrische Validierung, externe
+Erprobung und prospektiver Einsatz sind die nächsten Schritte.

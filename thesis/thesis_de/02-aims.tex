@@ -1,0 +1,73 @@
+% =====================================================================
+% Kapitel 2: Aufgabenstellung - nach PromO Anlage 5 als eigenes Kapitel
+% gefordert. Ziellänge: 1-2 Seiten.
+% =====================================================================
+\chapter{Aufgabenstellung}
+\label{ch:aims}
+
+\draft Ziel dieser Arbeit ist die Entwicklung und Evaluation einer schnellen,
+kostengünstigen, KI-basierten Prüfung von Füllung und Lage von Harnblase und
+Rektum im täglichen kV-CBCT vor der Bestrahlung bei der definitiven
+Strahlentherapie des Prostatakarzinoms. Die Prüfung segmentiert Harnblase und
+Rektum auf wenigen medialen sagittalen CBCT-Schichten und soll das
+Bedienpersonal beraten, ob vor dem Einschalten des Strahls eine Intervention
+(Trinken, Entleeren des Rektums, Wiederholung des CBCT, Hinzuziehen ärztlichen
+Personals) nötig ist.
+
+\draft Die Methode ist bewusst einfach gehalten (``\foreignlanguage{english}{quick and dirty}''). Sie soll weder die
+vollständige 3D-Konturierung noch die online-adaptive Neuplanung ersetzen,
+sondern eine schnelle Zweitmeinung liefern, die auf handelsüblicher Hardware
+läuft, keine Herstellerlizenz benötigt und an älteren Linearbeschleunigern
+nachgerüstet werden kann. Sie soll damit auch für Abteilungen mit begrenztem
+Budget erschwinglich sein, einschließlich solcher in Ländern mit niedrigem und
+mittlerem Einkommen.
+
+Folgende Fragen werden untersucht:
+
+\begin{enumerate}
+  \item \textbf{Genauigkeit:} Kann ein auf medialen sagittalen
+  kV-CBCT-Schichten trainiertes 2D-U-Net Harnblase und Rektum genau genug
+  segmentieren, um ihren Füllungszustand zu beurteilen, gemessen mit
+  DSC, Hausdorff-Distanz, Präzision und Sensitivität, und wie
+  schneidet es im Vergleich mit publizierten, ressourcenintensiveren
+  3D-Methoden und mit einem auf denselben Daten trainierten nnU-Net ab?
+  \item \textbf{Fehlermuster:} Wann und warum versagt das Modell
+  (Bildqualität, Anatomie, Gas, Fehler der Referenzkonturen), und sind diese
+  Fehler für das Bedienpersonal erkennbar?
+  \item \textbf{Geschwindigkeit und Kosten:} Lassen sich Training und Inferenz
+  auf einem einzelnen handelsüblichen PC durchführen, und ist die Inferenz
+  schnell genug für den Einsatz an der Konsole zwischen CBCT-Aufnahme und
+  Bestrahlungsbeginn?
+  \item \textbf{Klinische Anwendung:} Wie ließe sich die Segmentierung in ein
+  einfaches Hinweissignal für das Bedienpersonal umsetzen, und was wäre vor
+  einem Routineeinsatz erforderlich?
+\end{enumerate}
+
+\draft Der Ethikantrag (UID 096/24-ek) sah zusätzlich einen Vergleich von
+Planungs-CT und täglichem CBCT sowie eine Validierung anhand von
+Dosis-Volumen-Histogrammen vor. Diese dosimetrischen Analysen liegen außerhalb
+des Rahmens dieser Arbeit und werden in Abschnitt~\ref{sec:outlook} als
+nächster Schritt diskutiert.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\footnotesize, node distance=4mm,
+  every node/.append style={execute at begin node={\hyphenpenalty=10000}},
+  st/.style={draw, rounded corners, align=center, text width=25mm, minimum height=17mm, fill=black!3},
+  ok/.style={draw, rounded corners, align=center, text width=36mm, minimum height=11mm, fill=green!12},
+  wa/.style={draw, rounded corners, align=center, text width=46mm, minimum height=11mm, fill=orange!18},
+  arr/.style={-{Stealth[length=2mm]}}]
+\node[st] (a) {Tägliches kV-CBCT am vorhandenen Gerät};
+\node[st, right=of a] (b) {Fünf mediale sagittale Schichten};
+\node[st, right=of b, fill=blue!6] (c) {2D-U-Net auf einem handelsüblichen PC\\(kostengünstig, $<$1\,s)};
+\node[st, right=of c] (d) {Kontur von Harnblase und Rektum, geschätztes Blasenvolumen};
+\node[ok, below=10mm of b] (e) {Füllung in Ordnung:\\Fraktion applizieren};
+\node[wa, below=10mm of d] (f) {Hinweis an das Bedienpersonal:\\trinken, Rektum entleeren, CBCT wiederholen, Arzt rufen};
+\draw[arr] (a) -- (b); \draw[arr] (b) -- (c); \draw[arr] (c) -- (d);
+\draw[arr] (d.south) -- ++(0,-4mm) -| (e.north);
+\draw[arr] (d.south) -- (d.south |- f.north);
+\end{tikzpicture}
+\caption{Grafische Übersicht der Studie: Die schnelle Prüfung läuft zwischen CBCT-Aufnahme und Einschalten des Strahls und gibt dem Bedienpersonal nur einen Hinweis; die Entscheidung bleibt beim Behandlungsteam.}
+\label{fig:graphical-abstract}
+\end{figure}
+

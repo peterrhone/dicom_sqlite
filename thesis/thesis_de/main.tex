@@ -1,0 +1,67 @@
+% =====================================================================
+%  Dissertation skeleton (Dr. med., Medizinische Fakultaet, Universitaet Leipzig)
+%  Structure follows PromO Medizin, Anlage 5 (monografische Dissertation):
+%   Titelblatt - Inhaltsverzeichnis - Abkuerzungsverzeichnis - Einfuehrung -
+%   Aufgabenstellung - Material und Methoden - Ergebnisse - Diskussion -
+%   Zusammenfassung (Anlage 3, max. 5 S.) - Literaturverzeichnis - Anlagen -
+%   Selbststaendigkeitserklaerung (Anlage 4), Lebenslauf, Publikationen, Danksagung
+%
+%  Deutsche Fassung. Abbildungen aus figures/, Literatur aus references.bib.
+%  Jede inhaltliche Aenderung muss auch in ../thesis_en gespiegelt werden.
+% =====================================================================
+\documentclass[12pt,a4paper,twoside]{report}
+
+\input{preamble}
+\usepackage[most]{tcolorbox}
+\usepackage{todonotes}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,calc}
+\graphicspath{{figures/}}
+
+% --- Skeleton helpers (delete once the thesis is final) -------------------
+% \figidea{short title}{what to show, where it comes from}
+\newtcolorbox{figideabox}[1]{colback=blue!4,colframe=blue!50!black,
+  fonttitle=\bfseries\small,title={Abbildungsidee: #1},fontupper=\small}
+\newcommand{\figidea}[2]{\begin{figideabox}{#1}#2\end{figideabox}}
+% \writehere{what to write} : grey box with writing instructions
+\newtcolorbox{writebox}{colback=black!4,colframe=black!40,fontupper=\small\itshape}
+\newcommand{\writehere}[1]{\begin{writebox}#1\end{writebox}}
+% \checkme{...} : inline red note for facts that must be verified
+\newcommand{\checkme}[1]{\textcolor{red}{[PRÜFEN: #1]}}
+% \citeneeded : placeholder for a reference still to add to references.bib
+\newcommand{\citeneeded}[1][]{\textcolor{red}{[Zitat#1]}}
+% \draft : margin flag for paragraphs drafted by Claude, to be reviewed
+\newcommand{\draft}{\marginpar{\raggedright\scriptsize\textcolor{orange!80!black}{\textbf{Entwurf}}}}
+% -------------------------------------------------------------------------
+
+% Automatic counts for the Bibliographic Description (pages, references,
+% figures, tables, appendices); they update on every build.
+\usepackage{lastpage}
+\usepackage[figure,table]{totalcount}
+\usepackage{totcount}
+\newtotcounter{nrefs}
+\newtotcounter{nappx}
+\makeatletter
+\AtBeginEnvironment{thebibliography}{%
+  \pretocmd{\@lbibitem}{\stepcounter{nrefs}}{}{}%
+  \pretocmd{\@bibitem}{\stepcounter{nrefs}}{}{}}
+\makeatother
+\begin{document}
+
+\input{00-frontmatter}
+
+\include{01-introduction}
+\include{02-aims}
+\include{03-materials-and-methods}
+\include{04-results}
+\include{05-discussion}
+\include{06-summary}
+
+\cleardoublepage
+\phantomsection
+\addcontentsline{toc}{chapter}{Literaturverzeichnis}
+\bibliographystyle{dinat}
+\bibliography{references}
+
+\include{07-backmatter}
+
+\end{document}
