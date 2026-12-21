@@ -21,7 +21,7 @@ supervised by: Prof.\ Dr.\ med.\ Thomas Kuhnt\\
 \vspace*{0.3\textheight}
 
 \paragraph{Background.}
-\draft Moderately hypofractionated radiotherapy is a standard curative
+Moderately hypofractionated radiotherapy is a standard curative
 treatment for localised prostate cancer. Daily changes in bladder and rectum
 filling can move these organs into the high-dose region and increase toxicity.
 On kV cone-beam CT (kV-CBCT) the filling is judged by eye, under time pressure
@@ -30,12 +30,12 @@ either a dedicated new machine or a licensed vendor software upgrade, plus addit
 fraction; it is unavailable to many departments worldwide and on older linacs.
 
 \paragraph{Aim.}
-\draft To develop a quick, low-cost AI check that segments bladder and rectum on
+To develop a quick, low-cost AI check that segments bladder and rectum on
 daily kV-CBCT and advises the machine operator before dose delivery whether an
 intervention is needed, using only consumer-grade hardware.
 
 \paragraph{Methods.}
-\draft 141 patients treated between 2020 and 2024 at Leipzig University
+141 patients treated between 2020 and 2024 at Leipzig University
 Hospital with 25 fractions of VMAT (SIB 58/68\,Gy) were analysed. Five medial
 sagittal slices were extracted from each of 783 kV-CBCTs (3{,}906 slices). One
 2D U-Net for bladder and rectum together was trained in PyTorch on one consumer
@@ -45,7 +45,7 @@ nnU-Net (2D and 3D) trained on the same split served as reference. Dice similari
 Hausdorff distances in millimetres were evaluated.
 
 \paragraph{Results.}
-\draft Test patients without a hip endoprosthesis: bladder DSC $0.92 \pm 0.08$,
+Test patients without a hip endoprosthesis: bladder DSC $0.92 \pm 0.08$,
 HD95 $7.6 \pm 6.1$\,mm; rectum DSC $0.80 \pm 0.17$, HD95 $13.0 \pm 8.8$\,mm
 (per image). With a prosthesis, metal artefacts lowered the DSC to 0.70 and
 0.65. Per CBCT over all test patients, the 2D U-Net reached 0.87 and 0.77 and
@@ -56,7 +56,7 @@ without a GPU, compared with 20\,s on the GPU for nnU-Net 3D (excluding
 training and image transfer).
 
 \paragraph{Conclusions.}
-\draft A deliberately simple 2D model delineates the bladder as accurately as
+A deliberately simple 2D model delineates the bladder as accurately as
 published commercial 3D software and the rectum acceptably for a filling
 check, within seconds and on low-cost hardware. It can be
 added to existing linacs as an advisory tool for the operator and is a

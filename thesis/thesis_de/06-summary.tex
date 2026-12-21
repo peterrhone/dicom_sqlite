@@ -21,7 +21,7 @@ betreut von: Prof.\ Dr.\ med.\ Thomas Kuhnt\\
 \vspace*{0.3\textheight}
 
 \paragraph{Hintergrund.}
-\draft Die moderat hypofraktionierte Strahlentherapie ist eine kurative
+Die moderat hypofraktionierte Strahlentherapie ist eine kurative
 Standardbehandlung des lokal begrenzten Prostatakarzinoms. Tägliche
 Veränderungen der Blasen- und Rektumfüllung können diese Organe in den
 Hochdosisbereich verschieben und die Toxizität erhöhen. Im kV-Cone-Beam-CT
@@ -32,13 +32,13 @@ Herstellers sowie zusätzliche Personalzeit bei jeder Fraktion; sie ist für vie
 Abteilungen weltweit und an älteren Linearbeschleunigern nicht verfügbar.
 
 \paragraph{Ziel.}
-\draft Entwicklung einer schnellen, kostengünstigen KI-Prüfung, die Harnblase und
+Entwicklung einer schnellen, kostengünstigen KI-Prüfung, die Harnblase und
 Rektum im täglichen kV-CBCT segmentiert und das Bedienpersonal vor der
 Bestrahlung berät, ob eine Intervention nötig ist, unter Verwendung
 ausschließlich handelsüblicher Hardware.
 
 \paragraph{Methoden.}
-\draft Ausgewertet wurden 141 Patienten, die zwischen 2020 und 2024 am
+Ausgewertet wurden 141 Patienten, die zwischen 2020 und 2024 am
 Universitätsklinikum Leipzig mit 25 Fraktionen VMAT (SIB 58/68\,Gy) behandelt
 wurden. Aus jedem von 783 kV-CBCTs wurden fünf mediale sagittale Schichten
 extrahiert (3\,906 Schichten). Ein 2D-U-Net für Harnblase und Rektum gemeinsam
@@ -50,7 +50,7 @@ Referenz. Ausgewertet wurden Dice-Koeffizient (DSC), Präzision, Sensitivität u
 Hausdorff-Distanzen in Millimetern.
 
 \paragraph{Ergebnisse.}
-\draft Testpatienten ohne Hüftendoprothese: Harnblase DSC $0,92 \pm 0,08$,
+Testpatienten ohne Hüftendoprothese: Harnblase DSC $0,92 \pm 0,08$,
 HD95 $7,6 \pm 6,1$\,mm; Rektum DSC $0,80 \pm 0,17$, HD95 $13,0 \pm 8,8$\,mm (pro
 Bild). Mit Prothese senkten Metallartefakte den DSC auf 0,70 und 0,65. Pro CBCT
 über alle Testpatienten erreichte das 2D-U-Net 0,87 und 0,77 und nnU-Net
@@ -61,7 +61,7 @@ RTX 3090 und 0,7\,s ohne Grafikkarte, gegenüber 20\,s auf der Grafikkarte für
 nnU-Net 3D (ohne Training und Bildübertragung).
 
 \paragraph{Schlussfolgerungen.}
-\draft Ein bewusst einfaches 2D-Modell grenzt die Harnblase so genau ab wie
+Ein bewusst einfaches 2D-Modell grenzt die Harnblase so genau ab wie
 publizierte kommerzielle 3D-Software und das Rektum ausreichend für eine
 Füllungsprüfung, innerhalb von Sekunden und auf kostengünstiger Hardware. Es kann bestehenden Linearbeschleunigern als beratendes Werkzeug für
 das Bedienpersonal hinzugefügt werden und ist eine realistische Option für

@@ -44,7 +44,7 @@ Medizinischen Fakultät der Universität Leipzig genehmigt (Aktenzeichen UID
 die Forschung ist Teil der Einwilligung bei der Krankenhausaufnahme; zusätzliche
 Untersuchungen wurden nicht durchgeführt.
 
-\draft Die Daten wurden beim Export aus dem Bestrahlungsplanungssystem
+Die Daten wurden beim Export aus dem Bestrahlungsplanungssystem
 pseudonymisiert; der Schlüssel zur Zuordnung der Studien-IDs zu den Patienten
 verblieb in der Klinik. Alle Auswertungen erfolgten mit anonymisierten Daten
 auf einem eigenen Offline-Arbeitsplatzrechner, ohne Weitergabe identifizierbarer
@@ -128,7 +128,7 @@ wurde als SIB in 25 Fraktionen mit VMAT appliziert, mit 6--10-MV-Photonen an
 einem TrueBeam-Linearbeschleuniger mit HD120-Multileaf-Kollimator (Varian
 Medical Systems).
 
-\draft Die Dosis-Volumen-Vorgaben für Harnblase und Rektum folgten dem
+Die Dosis-Volumen-Vorgaben für Harnblase und Rektum folgten dem
 Klinikprotokoll auf Grundlage der QUANTEC-Empfehlungen
 (Tabelle~\ref{tab:constraints}); wie viel dieser Organe im behandelten Bereich
 liegt, ist der stärkste Prädiktor der Dosis, die sie erhalten \citep{wall2018}.
@@ -148,7 +148,7 @@ Harnblase und Rektum wurden auf jedem CBCT von einem Medizinphysiker manuell
 konturiert und von einem Facharzt für Strahlentherapie geprüft. Diese Konturen
 bilden die Referenz (\emph{ground truth}) dieser Arbeit.
 
-\draft Diese Bildgebungsausstattung ist an Linearbeschleunigern der letzten 15
+Diese Bildgebungsausstattung ist an Linearbeschleunigern der letzten 15
 Jahre Standard \checkme{verifizieren}; zusätzliche Hardware am
 Bestrahlungsgerät war für diese Studie nicht erforderlich.
 
@@ -174,7 +174,7 @@ einer nur in ihrer unteren Hälfte konturierten Harnblase oder einem auf der
 Schicht nicht sichtbaren Organ. Beide Werkzeuge sind im Projektrepositorium
 verfügbar (\url{https://github.com/peterrhone/dicom_sqlite}) \citep{rhone_repo}.
 
-\draft Die Verarbeitungskette nutzt ausschließlich freie, quelloffene Software
+Die Verarbeitungskette nutzt ausschließlich freie, quelloffene Software
 (Python, NumPy, pydicom, scikit-image, SQLite, PyTorch). Die Speicherung der
 Schichten in einer einzigen SQLite-Datei hält den Datensatz portabel: Er kann
 ohne Datenbankserver kopiert, eingesehen und versioniert werden.
@@ -226,7 +226,7 @@ zum Anpassen, 460 Schichten von 92 CBCTs zur internen Validierung und 869
 Schichten von 175 CBCTs zum Testen. Die Testpatienten wurden nur für die
 abschließende Evaluation verwendet.
 
-\draft Die Aufteilung nach Patienten statt nach Bildern ist entscheidend: Die
+Die Aufteilung nach Patienten statt nach Bildern ist entscheidend: Die
 fünf Schichten eines CBCT und die CBCTs eines Patienten an verschiedenen Tagen
 sind einander sehr ähnlich. Eine zufällige Aufteilung nach Bildern würde das
 Modell in Training und Test nahezu identische Bilder sehen lassen und seine
@@ -253,7 +253,7 @@ verzichtet, da eine gespiegelte Sagittalschicht anterior und posterior
 vertauschen würde, was in den Daten nicht vorkommt. Interne Validierungs- und
 Testschichten wurden nicht augmentiert.
 
-\draft Die Augmentation simuliert Variationen, die in der Praxis auftreten:
+Die Augmentation simuliert Variationen, die in der Praxis auftreten:
 kleine Unterschiede in der Patientenlagerung (Rotation, Scherung),
 unterschiedliche Körpergrößen (Skalierung) und Bildrauschen. Sie vergrößert
 einen moderaten monozentrischen Datensatz ohne zusätzlichen
@@ -302,7 +302,7 @@ einen für das Rektum. Jeder wird mit einer Sigmoidfunktion in eine
 Wahrscheinlichkeit umgewandelt und bei 0,5 geschwellt, sodass ein Netz beide
 Organe in einem Durchlauf segmentiert.
 
-\draft Die Architektur wurde bewusst nah am ursprünglichen U-Net ohne
+Die Architektur wurde bewusst nah am ursprünglichen U-Net ohne
 zusätzliche Module gehalten, damit sie mit bescheidenen Ressourcen
 nachvollzogen, trainiert und betrieben werden kann. Das Netz hat vier
 Encoder-Ebenen und einen Engpass mit 64--128--256--512--1024 Filtern und 31,0
@@ -374,7 +374,7 @@ Das endgültige Modell wurde auf einem einzelnen handelsüblichen Desktop-PC
 24\,GB Grafikspeicher, Ubuntu Linux) mit Python 3.14, PyTorch 2.11 und CUDA 12.8
 trainiert.
 
-\draft Weder Cloud-Computing noch Rechenzentrums-GPUs noch kommerzielle
+Weder Cloud-Computing noch Rechenzentrums-GPUs noch kommerzielle
 Softwarelizenzen wurden verwendet. Die Hardware ist eine einmalige Ausgabe von
 einigen tausend US-Dollar (Tabelle~\ref{tab:costs}), ohne Lizenz- oder
 Patientengebühren.
@@ -468,7 +468,7 @@ Python mit SciPy (\texttt{scipy.ndimage.distance\_transform\_edt})
 implementiert; der Code ist Teil des veröffentlichten Repositoriums
 \citep{rhone_repo}.
 
-\draft Der DSC misst die Überlappung zweier Flächen und reicht von 0 (keine
+Der DSC misst die Überlappung zweier Flächen und reicht von 0 (keine
 Überlappung) bis 1 (identisch). Die Präzision ist der korrekte Anteil der
 vorhergesagten Fläche, die Sensitivität der gefundene Anteil des tatsächlichen
 Organs. Die HD ist der größte Abstand zwischen den beiden Konturen und daher

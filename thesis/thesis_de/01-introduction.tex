@@ -60,7 +60,7 @@ intermediären Risikogruppe (Abschnitt~\ref{sec:cohort}).
 \section{Definitive Strahlentherapie des lokal begrenzten Prostatakarzinoms}
 \label{sec:rt-concepts}
 
-\draft Beim Prostatakarzinom mit niedrigem und intermediärem Risiko ist die
+Beim Prostatakarzinom mit niedrigem und intermediärem Risiko ist die
 definitive perkutane Strahlentherapie eine etablierte kurative Alternative zur
 radikalen Prostatektomie \citep{s3prostata2025}. Sie kann konventionell
 fraktioniert, moderat hypofraktioniert oder ultrahypofraktioniert erfolgen
@@ -85,7 +85,7 @@ Boost (SIB) 58\,Gy auf das PTV1 (2,32\,Gy pro Fraktion) und 68\,Gy auf das PTV2
 (2,72\,Gy pro Fraktion) mit volumenmodulierter Rotationsbestrahlung (VMAT)
 appliziert.
 
-\draft Die VMAT formt den Hochdosisbereich eng um das Zielvolumen, indem
+Die VMAT formt den Hochdosisbereich eng um das Zielvolumen, indem
 Gantrygeschwindigkeit, Dosisleistung und Lamellenpositionen des
 Multileaf-Kollimators während eines oder mehrerer Bögen kontinuierlich
 moduliert werden. Die Dosis fällt innerhalb weniger Millimeter um das
@@ -132,7 +132,7 @@ Prostata nach ventral und vergrößert das Rektumvolumen im Hochdosisbereich
 \citep{quantec} beziehen sich auf das Planungs-CT, sodass ein vom Plan
 abweichender Füllungszustand sie unbemerkt verletzen kann.
 
-\draft Devlin et al.\ konturierten Harnblase und Rektum retrospektiv auf 205
+Devlin et al.\ konturierten Harnblase und Rektum retrospektiv auf 205
 Prä-Bestrahlungs-CBCTs von Prostatapatienten und fanden, dass die tatsächlich
 erhaltene Dosis beider Organe auf den meisten Dosisniveaus höher als geplant
 war und ein erheblicher Anteil der Fraktionen die Grenzwerte für Rektum und
@@ -197,7 +197,7 @@ Rektumgas.}
 \section{Bildgeführte Strahlentherapie: Methoden und Grenzen}
 \label{sec:igrt}
 
-\draft Die bildgeführte Strahlentherapie (IGRT) überprüft vor jeder Fraktion
+Die bildgeführte Strahlentherapie (IGRT) überprüft vor jeder Fraktion
 die Lage von Zielvolumen und Risikoorganen \citep{kupelian2007,wang2022}. Die
 Verfahren bilden eine Stufenleiter mit zunehmender Information und zunehmenden
 Kosten: Planare kV- oder MV-Aufnahmen zeigen nur die knöcherne Anatomie;
@@ -258,7 +258,7 @@ Abläufe mit der in dieser Arbeit vorgeschlagenen Schnellprüfung.
 \section[Kosten und Verfügbarkeit kommerzieller KI-Software für Segmentierung und Adaptation]{Kosten und Verfügbarkeit kommerzieller\\ KI-Software für Segmentierung und Adaptation}
 \label{sec:cost}
 
-\draft Etwa die Hälfte aller Krebspatienten benötigt eine Strahlentherapie,
+Etwa die Hälfte aller Krebspatienten benötigt eine Strahlentherapie,
 doch der Zugang ist sehr ungleich verteilt. Die \emph{Lancet
 Oncology}-Kommission von 2015 bezifferte das Defizit in Ländern mit niedrigem
 und mittlerem Einkommen und schätzte die Kosten für seine Beseitigung bis 2035
@@ -273,7 +273,7 @@ und die Wartungskosten sind hoch \citep{wroe2020,ige2021}. Jede zusätzliche
 Ausgabe pro Patient oder pro Jahr konkurriert unmittelbar mit dem
 grundlegenden Zugang zur Behandlung.
 
-\draft Maßgeblich für diese Arbeit ist nicht der Preis eines
+Maßgeblich für diese Arbeit ist nicht der Preis eines
 Linearbeschleunigers, sondern der Preis kommerzieller Software für die
 automatische Segmentierung oder Planadaptation. Es gibt zwei Arten von
 Produkten:
@@ -313,7 +313,7 @@ in Anwesenheit von Ärztin oder Arzt und Medizinphysik
 \citep{byrne2022,zwart2022}.
 \end{enumerate}
 
-\draft Die in dieser Arbeit entwickelte Methode benötigt dagegen weder Lizenz
+Die in dieser Arbeit entwickelte Methode benötigt dagegen weder Lizenz
 noch neues Gerät. Sie läuft auf einem handelsüblichen PC: Die
 Inferenzzeiten in Abschnitt~\ref{sec:runtime} wurden auf einem Desktop-PC mit
 einer NVIDIA GeForce RTX 3090 gemessen; ein solcher PC kostet etwa
@@ -378,7 +378,7 @@ mindestens in den ersten fünf Fraktionen und danach wöchentlich aufgenommen.
 Anhand des CBCT werden die Lage der Prostata und der Füllungszustand von
 Harnblase und Rektum visuell beurteilt.
 
-\draft In der Praxis registriert die radiologisch-technische Assistentin oder der
+In der Praxis registriert die radiologisch-technische Assistentin oder der
 radiologisch-technische Assistent (RTA; offizielle Berufsbezeichnung heute
 medizinische Technologin bzw.\ medizinischer Technologe für Radiologie, MTR) an
 der Konsole das CBCT auf das
@@ -388,7 +388,7 @@ durch Gas oder Stuhl gedehnt, verlässt der Patient den Tisch, um zu trinken
 oder das Rektum zu entleeren, und das CBCT wird wiederholt. Diese Beurteilung ist subjektiv, hängt von der Erfahrung ab und
 erfolgt unter Zeitdruck.
 
-\draft kV-CBCT-Bilder sind verrauschter als das Planungs-CT und enthalten mehr
+kV-CBCT-Bilder sind verrauschter als das Planungs-CT und enthalten mehr
 Streustrahlung sowie Artefakte durch Gas und Bewegung; der Weichteilkontrast
 zwischen Prostata, Blasenwand und Rektum ist begrenzt. Die automatische
 Segmentierung ist im CBCT daher schwieriger als im CT, und auf CT trainierte
@@ -398,7 +398,7 @@ Modelle schneiden im CBCT schlechter ab als auf CBCT trainierte
 \section{Manuelle und halbautomatische Konturierung}
 \label{sec:manual-contouring}
 
-\draft Die manuelle Konturierung von Risikoorganen ist zeitaufwendig und
+Die manuelle Konturierung von Risikoorganen ist zeitaufwendig und
 unterliegt einer Interobserver-Variabilität \citep{isaksson2023}. Kommerzielle
 Deep-Learning-Werkzeuge zur Autokonturierung des Planungs-CT sind inzwischen
 weit verbreitet. In einer Evaluation eines solchen Werkzeugs auf CT erreichten
@@ -412,7 +412,7 @@ ausgelegt und werden in der Regel als lizenzierte Zusatzsoftware verkauft.
 \section{Deep Learning für die medizinische Bildsegmentierung}
 \label{sec:deep-learning}
 
-\draft Faltende neuronale Netze (CNNs) lernen Bildmerkmale direkt aus
+Faltende neuronale Netze (CNNs) lernen Bildmerkmale direkt aus
 annotierten Beispielen statt aus handgeschriebenen Regeln
 \citep{litjens2017,yamashita2018}. Eine Faltungsschicht schiebt kleine Filter
 (zum Beispiel $3\times3$ Pixel; Abbildung~\ref{fig:convolution}) über das Bild und erzeugt Merkmalskarten, die
@@ -425,7 +425,7 @@ Referenzsegmentierung möglichst nahekommt.
 Für die Segmentierung kombiniert das U-Net \citep{ronneberger2015} einen
 verkleinernden Encoder mit einem vergrößernden Decoder; Skip-Verbindungen
 reichen hochaufgelöste Merkmale vom Encoder an den Decoder weiter, sodass
-Organgrenzen erhalten bleiben. \draft Das U-Net wurde für kleine biomedizinische
+Organgrenzen erhalten bleiben. Das U-Net wurde für kleine biomedizinische
 Datensätze entwickelt und ist bis heute die Grundlage der meisten medizinischen
 Segmentierungsmodelle. Varianten sind 3D-U-Nets, Residual- und
 Attention-U-Nets sowie Transformer-basierte Architekturen \citep{rayed2024}.
@@ -447,7 +447,7 @@ Segmentierungsmaske aus.}
 \section{KI-Segmentierung von Harnblase und Rektum im CBCT}
 \label{sec:related-work}
 
-\draft Radici et al.\ evaluierten eine kommerzielle
+Radici et al.\ evaluierten eine kommerzielle
 Deep-Learning-Autosegmentierungssoftware auf CBCT-Bildern von zehn
 Prostatapatienten gegenüber Konsensuskonturen von vier Radioonkologen
 \citep{radici2024}. Mit dem auf CBCT trainierten Modell erreichten sie einen DSC
@@ -488,7 +488,7 @@ vergleichbar.}
 \section{2D- gegenüber 3D-Ansätzen}
 \label{sec:2d-vs-3d}
 
-\draft 3D-Netze nutzen den vollständigen volumetrischen Kontext, benötigen aber
+3D-Netze nutzen den vollständigen volumetrischen Kontext, benötigen aber
 mehr Grafikspeicher, mehr annotierte Volumina sowie längeres Training und
 längere Inferenz. 2D-Netze behandeln jede Schicht unabhängig; sie lassen sich
 mit kleineren Datensätzen und auf handelsüblicher Hardware trainieren, verlieren
@@ -500,7 +500,7 @@ benötigen jedoch mehrere Stunden Training pro Modell und eine deutlich längere
 Inferenz als ein kleines 2D-Netz. In dieser Arbeit dient nnU-Net als Referenz,
 an der der einfache 2D-Ansatz gemessen wird.
 
-\draft Für die hier gestellte enge Frage, ob die Füllung von Harnblase und
+Für die hier gestellte enge Frage, ob die Füllung von Harnblase und
 Rektum vor dem Einschalten des Strahls akzeptabel aussieht, ist eine
 vollständige 3D-Kontur nicht nötig. Die mediale Sagittalebene ist die Ansicht,
 in der RTA die Füllung bereits beurteilen, weil sie Harnblase, Prostata und
@@ -551,7 +551,7 @@ CBCT-Segmentierung.}
 \label{tab:2d-vs-3d}
 \end{table}
 
-\draft Wenige Schichten liefern das Organvolumen nicht direkt. Da die
+Wenige Schichten liefern das Organvolumen nicht direkt. Da die
 Blasenfläche auf den medialen Schichten eng mit dem Volumen zusammenhängt,
 schätzt eine in dieser Arbeit abgeleitete einfache lineare Formel das
 Blasenvolumen aus der Fläche mit einem medianen Fehler von etwa 10\,\%
@@ -561,7 +561,7 @@ Rektum ist der Zusammenhang deutlich schwächer.
 \section{Forschungslücke}
 \label{sec:gap}
 
-\draft Bestehende KI-Segmentierung für die Strahlentherapie des
+Bestehende KI-Segmentierung für die Strahlentherapie des
 Prostatakarzinoms zielt auf die vollständige 3D-Konturierung für die
 Bestrahlungsplanung oder die Online-Adaptation. Diese Lösungen sind proprietär
 und lizenzpflichtig und oft an neuere Gerätegenerationen gebunden; für viele

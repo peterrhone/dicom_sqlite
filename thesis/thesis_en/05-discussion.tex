@@ -8,7 +8,7 @@
 
 \section{Summary of the Main Findings}
 \label{sec:main-findings}
-\draft This work shows that a deliberately simple 2D U-Net, trained on medial
+This work shows that a deliberately simple 2D U-Net, trained on medial
 sagittal kV-CBCT slices on a single consumer PC, can delineate the bladder with
 high accuracy (DSC $0.92 \pm 0.08$, HD95 7.6\,mm) and the rectum with moderate
 accuracy (DSC $0.80 \pm 0.17$, HD95 13.0\,mm) in test patients without a hip
@@ -27,7 +27,7 @@ runs on a low-cost consumer PC and needs no change to the treatment machine.
 
 \section{Comparison with the Literature}
 \label{sec:literature-comparison}
-\draft The bladder result is in the same range as that of a commercial,
+The bladder result is in the same range as that of a commercial,
 CBCT-trained 3D model evaluated by Radici et al.\ (DSC 0.90)
 \citep{radici2024}, and close to commercial CT tools (0.94)
 \citep{madurobustos2023}. The rectum result is lower than the 0.86 reported by
@@ -43,7 +43,7 @@ the rectum into the sigmoid. Third, the rectal wall is poorly contrasted on
 kV-CBCT, so that even expert contours differ: inter-observer variability for
 the rectum on CBCT is itself considerable \citep{radici2024}.
 
-\draft On the five sagittal slices the gap between the 2D U-Net and nnU-Net
+On the five sagittal slices the gap between the 2D U-Net and nnU-Net
 was 0.05--0.06 DSC for the bladder and 0.07 for the rectum, and 2--4\,mm and
 about 4.5\,mm in HD95. Without a hip endoprosthesis the bladder gap shrank to
 0.02--0.03 DSC; for a filling check of the bladder this gap is small, for the
@@ -53,7 +53,7 @@ extensive augmentation, was almost as accurate as nnU-Net 3D. Much of the
 advantage therefore seems to come from the training recipe rather than from the
 third dimension.
 
-\draft These comparisons must be read with caution. This work reports a
+These comparisons must be read with caution. This work reports a
 per-slice DSC on 2D sagittal images, whereas the cited studies report
 volumetric 3D DSC. A per-slice DSC is more sensitive to small slices near the
 organ edge and tends to be lower than a volumetric DSC for the same
@@ -74,7 +74,7 @@ definitions.}
 
 \section{Quick and Dirty, but Fit for Purpose}
 \label{sec:fit-for-purpose}
-\draft The question that the operator must answer before each fraction is not
+The question that the operator must answer before each fraction is not
 ``what is the exact 3D contour of the rectum?'' but ``are bladder and rectum
 filled and positioned well enough to treat now?''. For this question, a DSC of
 0.9 for the bladder is more than adequate, because clinically relevant filling
@@ -82,7 +82,7 @@ deviations change the bladder area by tens of percent. For the rectum, the model
 distension by gas or stool, which is the main reason for intervening, even when
 its outline differs from the ground truth at the cranial end.
 
-\draft Commercial adaptive solutions answer a much larger question, namely how
+Commercial adaptive solutions answer a much larger question, namely how
 to re-plan the treatment for today's anatomy, and pay for it with
 a new multi-million-euro treatment machine or recurring licence fees, vendor
 lock-in, and 17--19 minutes of additional
@@ -92,7 +92,7 @@ they are the better tool. For the many departments that cannot, and for older
 linacs that will never receive such software, a simple advisory check is a
 realistic improvement over judgement by eye alone.
 
-\draft Depending on the available hardware, a department can choose either
+Depending on the available hardware, a department can choose either
 the 2D U-Net, which trains in 97\,min and runs in under a second even without
 a GPU, or the somewhat more accurate but more resource-intensive nnU-Net, which
 needs 5--6\,h of training and a GPU for practical inference times
@@ -104,7 +104,7 @@ endoprosthesis (Section~\ref{sec:learning-curve}) \citep{hestness2017}.
 
 \section{Relevance for Resource-Limited Settings}
 \label{sec:lmic}
-\draft Access to radiotherapy remains unequal worldwide, and the gap between
+Access to radiotherapy remains unequal worldwide, and the gap between
 high-income and low- and middle-income countries persists
 \citep{atun2015,abdelwahab2024}. Departments in these settings face high
 service costs, frequent downtime and a shortage of trained staff
@@ -118,7 +118,7 @@ software, and gives the RTT a simple visual aid rather
 than requiring a physician to re-contour. Its training can be repeated locally
 on a department's own images with the same consumer hardware.
 
-\draft Hypofractionation, which the 2024 Lancet Oncology Commission promotes
+Hypofractionation, which the 2024 Lancet Oncology Commission promotes
 as a way to treat more patients with existing machines \citep{abdelwahab2024},
 increases the dose per fraction and thereby the consequence of a single poorly
 filled fraction. A cheap pre-delivery check is therefore particularly relevant
@@ -126,12 +126,12 @@ where hypofractionation is being introduced to expand capacity.
 
 \section{Strengths}
 \label{sec:strengths}
-\draft The main strengths of this work are its simplicity and accessibility.
+The main strengths of this work are its simplicity and accessibility.
 Training of the one network for both organs took 97\,min on one consumer GPU,
 and inference takes 0.2\,s per CBCT on the GPU and 0.7\,s without a GPU. The method uses the medial sagittal plane, which is the
 view in which RTTs already judge filling, so its output is easy to interpret.
 
-\draft Methodologically, the patient-level split prevents leakage between
+Methodologically, the patient-level split prevents leakage between
 slices of the same patient, a common flaw in 2D studies, and nnU-Net trained
 on the same data as a reference shows how good the simple
 model is in absolute terms. Distances are reported in millimetres, which
@@ -143,17 +143,17 @@ available \citep{rhone_repo}.
 
 \section{Limitations}
 \label{sec:limitations}
-\draft \textbf{Single centre and single CBCT system.} All images come from one
+\textbf{Single centre and single CBCT system.} All images come from one
 department and one imaging system with a fixed protocol. Performance on other
 machines, especially older ones with different image quality, is unknown and
 must be tested before use elsewhere; local re-training may be necessary.
 
-\draft \textbf{2D instead of 3D.} Five sagittal slices do not represent the
+\textbf{2D instead of 3D.} Five sagittal slices do not represent the
 full organ. Lateral parts of the bladder and the cranial rectum are seen only
 partially. The method is therefore suitable as a check of filling and position,
 not as a basis for dose calculation.
 
-\draft \textbf{Ground truth.} The reference contours were drawn manually by a
+\textbf{Ground truth.} The reference contours were drawn manually by a
 medical physicist and reviewed by a specialist, i.e.\ they reflect one
 delineation per CBCT, and some of them contain errors that were found only
 during data cleaning. The reported accuracy is limited by the quality of the
@@ -161,19 +161,19 @@ reference, and some ``errors'' of the model are in fact corrections of the
 reference. Inter-observer variability was not measured; on CBCT it is itself
 considerable \citep{radici2024}, so the achievable agreement is below 1.
 
-\draft \textbf{No dosimetric validation yet.} Segmentation accuracy was not yet
+\textbf{No dosimetric validation yet.} Segmentation accuracy was not yet
 linked to the dose actually received by bladder and rectum, although this was
 foreseen in the ethics application. Without it, thresholds for advising the
 operator cannot yet be defined on dosimetric grounds.
 
-\draft \textbf{Only medial slices.} The model was trained only on slices close
+\textbf{Only medial slices.} The model was trained only on slices close
 to the midline, which always contain the organ. It has never seen a lateral
 slice without bladder or rectum and would be expected to predict organ-like
 structures there. It must therefore only be used on the slices it was trained
 for. Patients with altered pelvic anatomy (neobladder,
 rectal amputation) were not included and are outside the scope of the method.
 
-\draft \textbf{2D area as a surrogate of volume.} The primary purpose of the
+\textbf{2D area as a surrogate of volume.} The primary purpose of the
 check is to warn the operator of a marked deviation in bladder or rectum
 filling or position, not to measure volume. The secondary analysis nevertheless
 shows that for the bladder the midline area is a good surrogate of the 3D
@@ -184,26 +184,26 @@ rectum, the area and shape of the lumen on the midline (distension by gas or
 stool) are the relevant signal. Dose--volume constraints cannot be checked
 from the 2D output.
 
-\draft \textbf{Metal artefacts.} In the six test patients with a hip
+\textbf{Metal artefacts.} In the six test patients with a hip
 endoprosthesis, the DSC of the 2D U-Net fell from 0.92 to 0.70 for the bladder
 and from 0.80 to 0.65 for the rectum (per image), and these patients accounted
 for most of the poor results; nnU-Net lost less. Such CBCTs should be flagged
 to the operator, or more patients with prostheses included in training (14 of
 the 144 patients had one).
 
-\draft \textbf{Fairness of the comparison.} nnU-Net was trained on one split
+\textbf{Fairness of the comparison.} nnU-Net was trained on one split
 with the same 111 training patients as the 2D U-Net (which used 17 of them for internal validation) and
 without its usual five-fold ensemble, which would make it somewhat more
 accurate and five times slower; the 2D configuration was trained on a
 different GPU. Inference times were measured on one PC and depend on hardware
 and settings.
 
-\draft \textbf{No external test set and no prospective use.} All results are
+\textbf{No external test set and no prospective use.} All results are
 retrospective and from one centre, and the test set is internal.
 
 \section{Clinical Implications and Integration}
 \label{sec:clinical}
-\draft The intended use is an automatic advisory check at the treatment console
+The intended use is an automatic advisory check at the treatment console
 (Figure~\ref{fig:workflow}). After reconstruction, the CBCT is exported as DICOM
 from the scanner and read by a small program on a separate PC. The program
 segments bladder and rectum on the medial sagittal slices and compares them with
@@ -268,7 +268,7 @@ results of this work come from one centre and one CBCT system.
 \label{fig:workflow}
 \end{figure}
 
-\draft Integration options range from a stand-alone script reading the CBCT
+Integration options range from a stand-alone script reading the CBCT
 DICOM export, to a script using the Python scripting interface of RayStation. Any routine use would have to comply with the EU Medical Device
 Regulation; in-house software used within one health institution may fall under
 the exemption of Article~5(5) MDR, which still requires documentation, risk
@@ -286,7 +286,7 @@ triggers the warning is illustrative and still has to be defined.}
 
 \section{Outlook}
 \label{sec:outlook}
-\draft The next step is dosimetric validation: relating the predicted filling
+The next step is dosimetric validation: relating the predicted filling
 state to the dose actually received by bladder and rectum, as foreseen in the
 ethics application, in order to define evidence-based thresholds for the
 advisory signal. Further steps are prospective testing at the console, external

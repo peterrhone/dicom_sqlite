@@ -21,7 +21,7 @@ usable. Mean organ volume per patient did not differ significantly between the
 111 training and the 30 test patients (bladder 328 versus 299\,ml, $p=0.30$;
 rectum 74 versus 74\,ml, $p=0.96$; two-sided t-test).
 
-\draft Patient characteristics are summarised in Table~\ref{tab:patients}.
+Patient characteristics are summarised in Table~\ref{tab:patients}.
 
 For the comparison with nnU-Net, all 787 complete CBCT volumes of the 141
 patients were used; the 30 test patients had 176 CBCTs. Six of the 30 test
@@ -109,7 +109,7 @@ excluded from the distances.}
 \label{tab:results}
 \end{table}
 
-\draft The distributions of DSC and distances are skewed. For the bladder,
+The distributions of DSC and distances are skewed. For the bladder,
 73.5\,\% of the images reached a DSC above 0.9; 73 images (8.5\,\%) had a DSC
 below 0.7, 52 of them in patients with a prosthesis, and 26 (3.0\,\%) below
 0.1, of which 20 were empty predictions. The rectum distribution is broader and
@@ -201,7 +201,7 @@ ground truth; right: prediction.}
 \label{fig:val_rectum}
 \end{figure}
 
-\draft In the well-segmented cases, the predicted bladder outline follows the
+In the well-segmented cases, the predicted bladder outline follows the
 bladder wall closely and is smoother than the ground truth, which in some
 images shows a stepped outline from contour interpolation. Predicted rectum
 contours capture the rectal lumen including gas, but the cranial end of the
@@ -257,7 +257,7 @@ hip endoprosthesis.}
 \section{Simultaneous Segmentation of Both Organs}
 \label{sec:combined}
 Because one network predicts both organs on the same slice, its output is a
-joint delineation of bladder and rectum (Figure~\ref{fig:overlays}). \draft
+joint delineation of bladder and rectum (Figure~\ref{fig:overlays}). 
 This combined overlay is the form in which the result would be shown to the
 operator at the console.
 

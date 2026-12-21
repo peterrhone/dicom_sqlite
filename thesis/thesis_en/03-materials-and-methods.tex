@@ -43,7 +43,7 @@ of the Medical Faculty of Leipzig University (reference UID 096/24-ek). Consent
 to the use of anonymised treatment data for research is part of the hospital
 admission consent; no additional examinations were performed.
 
-\draft Data were pseudonymised at export from the treatment planning system;
+Data were pseudonymised at export from the treatment planning system;
 the key linking study IDs to patients remained in the department. All analyses
 were performed on anonymised data on a dedicated offline workstation, without
 transfer of identifiable data to third parties or cloud services.
@@ -124,7 +124,7 @@ to PTV2 (prostate, 2.72\,Gy per fraction) was delivered as SIB in 25 fractions
 with VMAT, using 6--10\,MV photons on a TrueBeam linear accelerator with HD120
 multileaf collimator (Varian Medical Systems).
 
-\draft Dose-volume objectives for bladder and rectum followed the
+Dose-volume objectives for bladder and rectum followed the
 departmental protocol, based on the QUANTEC recommendations
 (Table~\ref{tab:constraints}); how much of these organs lies in the treated
 region is the strongest predictor of the dose they receive \citep{wall2018}.
@@ -144,7 +144,7 @@ Bladder and rectum were manually contoured on each CBCT by a medical physicist
 and reviewed by a specialist in radiation oncology. These contours are the
 reference (ground truth) of this work.
 
-\draft Note that this imaging equipment is standard on linacs installed over
+Note that this imaging equipment is standard on linacs installed over
 the last 15 years \checkme{verify}; no additional hardware at the treatment
 machine was required for this study.
 
@@ -169,7 +169,7 @@ reference contour, a bladder contoured only in its lower half, or an organ not
 visible on the slice. Both tools are available in the project repository
 (\url{https://github.com/peterrhone/dicom_sqlite}) \citep{rhone_repo}.
 
-\draft The pipeline uses only free, open-source software (Python, NumPy,
+The pipeline uses only free, open-source software (Python, NumPy,
 pydicom, scikit-image, SQLite, PyTorch). Storing the slices in a single SQLite
 file keeps the dataset portable: it can be copied, inspected and versioned
 without a database server.
@@ -216,7 +216,7 @@ were used for fitting (Figure~\ref{fig:split}). This gave 2{,}577 slices of
 869 slices of 175 CBCTs for testing. The test patients were used only for the
 final evaluation.
 
-\draft Splitting by patient rather than by image is essential: the five
+Splitting by patient rather than by image is essential: the five
 slices of one CBCT, and the CBCTs of one patient on different days, are highly
 similar. A random split by image would let the model see almost identical
 images in training and test and would overestimate its accuracy.
@@ -240,7 +240,7 @@ resampled with nearest-neighbour interpolation. No flip was used, because a
 mirrored sagittal slice would swap anterior and posterior, which does not occur
 in the data. The internal validation and test slices were not augmented.
 
-\draft Augmentation simulates variation that occurs in practice: small
+Augmentation simulates variation that occurs in practice: small
 differences in patient positioning (rotation, shear), different body sizes
 (scaling) and image noise. It enlarges a modest single-centre dataset without
 additional annotation work.
@@ -286,7 +286,7 @@ yields two output channels, one for the bladder and one for the rectum. Each is
 converted into a probability by a sigmoid function and thresholded at 0.5, so
 one network segments both organs in a single pass.
 
-\draft The architecture was intentionally kept close to the original U-Net
+The architecture was intentionally kept close to the original U-Net
 without additional modules, so that it can be reproduced, trained and run with
 modest resources. The network has four encoder levels and a bottleneck with
 64--128--256--512--1024 filters and 31.0 million trainable parameters. The
@@ -353,7 +353,7 @@ The final model was trained on a single consumer desktop PC (Intel Core
 i9-14900K, 92\,GB RAM, NVIDIA GeForce RTX 3090 with 24\,GB VRAM, Ubuntu Linux)
 with Python 3.14, PyTorch 2.11 and CUDA 12.8.
 
-\draft No cloud computing, data-centre GPU or commercial software licence was
+No cloud computing, data-centre GPU or commercial software licence was
 used. Hardware is a one-off cost of a few thousand US dollars
 (Table~\ref{tab:costs}), with no licence or per-patient fees.
 
@@ -442,7 +442,7 @@ cranio-caudal direction, and $\tau = 3$\,mm. All metrics were implemented in
 Python with SciPy (\texttt{scipy.ndimage.distance\_transform\_edt}); the code is
 part of the published repository \citep{rhone_repo}.
 
-\draft The DSC measures the overlap of two areas and ranges from 0 (no
+The DSC measures the overlap of two areas and ranges from 0 (no
 overlap) to 1 (identical). Precision is the share of the predicted area that is
 correct; recall is the share of the true organ that was found. The HD is the
 largest distance between the two outlines and is therefore sensitive to single
